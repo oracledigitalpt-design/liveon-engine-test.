@@ -10,7 +10,7 @@ jobs:
   import:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
-    # Product-focused expansion with attribution
+    # High-definition product expansion with attribution
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
