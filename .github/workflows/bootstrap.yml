@@ -54,7 +54,10 @@ jobs:
           mkdir -p runtime/vendor
           cp node_modules/gsap/dist/gsap.min.js runtime/vendor/
           cp node_modules/three/build/three.module.js node_modules/three/build/three.core.js runtime/vendor/
-          cp node_modules/gsap/LICENSE* runtime/vendor/gsap-LICENSE.txt
+          cp node_modules/gsap/package.json runtime/vendor/gsap-package.json
+          cp node_modules/gsap/README.md runtime/vendor/gsap-README.md
+          head -c 1200 node_modules/gsap/dist/gsap.min.js
+          echo
           cp node_modules/three/LICENSE runtime/vendor/three-LICENSE.txt
           cat > runtime/cinematic.js <<'JS'
           import * as THREE from './vendor/three.module.js';
