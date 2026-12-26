@@ -1,0 +1,92 @@
+name: LIVEON Experimental Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: liveon-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: liveon
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract LIVEON v5
+        working-directory: .
+        run: |
+          unzip -t LIVEON-v5-GitHub.zip
+          mkdir -p liveon
+          unzip -q LIVEON-v5-GitHub.zip -d liveon
+          test -f liveon/AGENTS.md
+          test -f liveon/README.md
+          test -f liveon/XTHINKMESTRE.md
+          test -f liveon/package.json
+          cat liveon/AGENTS.md
+          cat liveon/README.md
+          cat liveon/XTHINKMESTRE.md
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Integrate reusable cinematic runtime
+        run: |
+          bash ../liveon-core/integrate.sh
+
+      - name: Unit tests and build
+        run: |
+          node --version
+          npm --version
+          python --version
+          npm test
+          npm run build
+
+      - name: Package cinematic assets into each pilot
+        run: |
+          for d in dist/*/; do
+            cp -r runtime/vendor "$d"
+            cp runtime/cinematic.js runtime/product-stage.js "$d"
+            mkdir -p "${d}assets"
+            cp assets/prepared/* "${d}assets/"
+            python -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); s=p.read_text(); tag="<script src=\"vendor/gsap.min.js\"></script><script type=\"module\" src=\"cinematic.js\"></script>"; p.write_text(s if "cinematic.js" in s else s.replace("</body>",tag+"</body>"))' "${d}index.html"
+          done
+
+      - name: Create pilot directory
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import html
+          root=Path('dist')
+          links=''.join(f'<p><a href="{html.escape(p.name)}/">{html.escape(p.name)}</a></p>' for p in sorted(root.iterdir()) if p.is_dir() and (p/'index.html').exists())
+          assert links, 'No built pilots'
+          (root/'index.html').write_text('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>LIVEON Experimental</title><style>body{background:#111;color:white;font:24px system-ui;padding:8vw}a{color:white}</style><h1>LIVEON / Experimental</h1>'+links)
+          PY
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: liveon/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
