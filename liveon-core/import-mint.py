@@ -24,7 +24,7 @@ for a in soup.find_all('a',href=True):
         links.add(href)
 print('Discovered explicit PNG download links:',len(links))
 assert links,'No explicit download links found; inspect collection manually'
-for link in sorted(links)[:120]:
+for link in sorted(links):
     key='mint-'+hashlib.sha256(link.encode()).hexdigest()[:16]
     if any(a['id']==key for a in manifest): continue
     try:
@@ -43,7 +43,7 @@ for link in sorted(links)[:120]:
         out=root/'ranch-hook'/'cutouts'/(key+'.webp');out.parent.mkdir(parents=True,exist_ok=True)
         im.save(out,quality=88)
         manifest.append(dict(id=key,category='ranch-hook',kind='cutout',file=str(out.relative_to(root)),license='CC0-1.0',source=url,download=link,sha256=hashlib.sha256(out.read_bytes()).hexdigest(),review='pending'))
-        time.sleep(1)
+        time.sleep(0.5)
     except Exception as e: print(key,repr(e))
 p.write_text(json.dumps(manifest,indent=2))
 assert any(a.get('kind')=='cutout' for a in manifest),'No cutouts imported'
