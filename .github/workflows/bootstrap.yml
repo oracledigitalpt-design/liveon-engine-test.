@@ -61,6 +61,28 @@ jobs:
           python -m playwright --version
           python -m playwright install --with-deps chromium
 
+      - name: Stabilize capture inputs without hiding visual layers
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('e2e/visual.py')
+          s = p.read_text()
+          old = "pg.wait_for_timeout(1500); pg.screenshot(path=f'e2e/{name}-{device}.png', animations='disabled', style='.shape{display:none!important}')"
+          new = """pg.evaluate("document.fonts.ready")
+                      pg.mouse.move(w / 2, h / 2)
+                      pg.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                      pg.wait_for_timeout(1500)
+                      pg.screenshot(path=f'e2e/{name}-{device}.png', animations='disabled')"""
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, new))
+          p = Path('e2e/regression.py')
+          s = p.read_text()
+          old = "sum(ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 24 else 0).histogram()[255:])"
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, old[4:-1] + "[0]"))
+          PY
+          python -m py_compile e2e/visual.py e2e/regression.py
+
       - name: Original visual tests
         run: python e2e/visual.py
 
