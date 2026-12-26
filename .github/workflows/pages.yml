@@ -72,7 +72,7 @@ jobs:
           root=Path('dist')
           links=''.join(f'<p><a href="{html.escape(p.name)}/">{html.escape(p.name)}</a></p>' for p in sorted(root.iterdir()) if p.is_dir() and (p/'index.html').exists())
           assert links, 'No built pilots'
-          (root/'index.html').write_text('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>LIVEON Experimental</title><style>body{background:#111;color:white;font:24px system-ui;padding:8vw}a{color:white}</style><h1>LIVEON / Experimental</h1>'+links)
+          (root/'index.html').write_text('<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LIVEON</title><style>html,body{margin:0;background:#fff}</style></head><body></body></html>')
           PY
       - uses: actions/configure-pages@v5
         with:
