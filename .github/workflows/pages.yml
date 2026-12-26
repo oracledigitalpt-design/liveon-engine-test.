@@ -72,7 +72,7 @@ jobs:
           root=Path('dist')
           links=''.join(f'<p><a href="{html.escape(p.name)}/">{html.escape(p.name)}</a></p>' for p in sorted(root.iterdir()) if p.is_dir() and (p/'index.html').exists())
           assert links, 'No built pilots'
-          (root/'index.html').write_text('<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LIVEON</title><style>html,body{margin:0;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;touch-action:none}</style></head><body><video src="scene.mp4" autoplay muted loop playsinline></video></body></html>')
+          (root/'index.html').write_text('<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LIVEON</title><style>html,body{margin:0;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;touch-action:none}</style></head><body><video id="scene" src="scene.mp4?v=3" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video><script>const v=document.getElementById("scene");v.muted=true;v.defaultMuted=true;const play=()=>v.play().catch(()=>{});v.addEventListener("canplay",play);document.addEventListener("pointerdown",play);document.addEventListener("touchend",play);play();</script></body></html>')
           PY
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
@@ -81,6 +81,8 @@ jobs:
           if [ -f ../scene.mov ]; then ffmpeg -y -i ../scene.mov -map 0:v:0 -map "0:a?" -c copy -movflags +faststart dist/scene.mp4; elif [ -f ../scene.mp4 ]; then cp ../scene.mp4 dist/scene.mp4; fi
           test -s dist/scene.mp4
           ffprobe -v error -show_entries stream=codec_name,width,height dist/scene.mp4
+          ffmpeg -y -ss 1 -i dist/scene.mp4 -frames:v 1 -q:v 2 dist/poster.jpg
+          test -s dist/poster.jpg
       - uses: actions/configure-pages@v5
         with:
           enablement: true
