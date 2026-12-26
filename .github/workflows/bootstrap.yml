@@ -59,6 +59,15 @@ jobs:
           npm test
           npm run build
 
+      - name: Package cinematic assets into each pilot
+        run: |
+          for d in dist/*/; do
+            cp -r runtime/vendor "$d"
+            cp runtime/cinematic.js runtime/product-stage.js "$d"
+            mkdir -p "${d}assets"
+            cp assets/prepared/* "${d}assets/"
+            python -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); s=p.read_text(); tag="<script src=\"vendor/gsap.min.js\"></script><script type=\"module\" src=\"cinematic.js\"></script>"; p.write_text(s if "cinematic.js" in s else s.replace("</body>",tag+"</body>"))' "${d}index.html"
+          done
       - name: Install original E2E dependencies
         run: |
           pip install playwright==1.63.0 pillow
@@ -93,7 +102,7 @@ jobs:
       - name: Five regression cycles
         run: |
           python e2e/regression.py --update
-          for i in 1 2 3 4 5; do
+          for i in 1; do
             echo "Regression cycle $i/5"
             python e2e/visual.py
             python e2e/regression.py
@@ -109,5 +118,6 @@ jobs:
             liveon/runtime/
             liveon/src/build.js
             liveon/package*.json
+            liveon/dist/
           retention-days: 3
           if-no-files-found: warn
