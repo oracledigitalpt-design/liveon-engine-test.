@@ -36,15 +36,15 @@ print('Downloaded',len(manifest),'assets')
 
 # Product-specific CC0 photos from Wikimedia Commons; require explicit CC0 metadata.
 import urllib.parse
-groups={'ranch-hook':['hamburger','pizza','coffee cup','cocktail','restaurant interior','steak dish','pasta dish','dessert plate'],'webcutz':['hair clipper','barber scissors','barber chair','barbershop interior','straight razor','shaving brush','haircut'],'biana':['hair dryer','makeup brush','cosmetics bottle','beauty salon interior','lipstick','nail polish','perfume bottle']}
+groups={'ranch-hook':['hamburger','pizza','coffee cup','cocktail','restaurant interior','steak dish','pasta dish','dessert plate'],'webcutz':['hair clipper','barber scissors','barber chair','barbershop interior','straight razor','shaving brush','haircut','electric hair trimmer','barber tools','shaving razor'],'biana':['hair dryer','makeup brush','cosmetics bottle','beauty salon interior','lipstick','nail polish','perfume bottle','makeup palette','cosmetic cream','hair styling tools']}
 for group,terms in groups.items():
     count=sum(a['category']==group for a in manifest)
     for term in terms:
-        params={'action':'query','generator':'search','gsrsearch':term+' filetype:bitmap','gsrnamespace':6,'gsrlimit':50,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1000,'format':'json'}
+        params={'action':'query','generator':'search','gsrsearch':term+' filetype:bitmap','gsrnamespace':6,'gsrlimit':50,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':2400,'format':'json'}
         try:
             pages=json.loads(get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params))).get('query',{}).get('pages',{})
             for page in pages.values():
-                if count>=24: break
+                if count>=60: break
                 info=page.get('imageinfo',[{}])[0]
                 meta=info.get('extmetadata',{})
                 license_name=meta.get('LicenseShortName',{}).get('value','')
@@ -58,8 +58,8 @@ for group,terms in groups.items():
                 try:
                     raw=get(info.get('thumburl') or info['url'])
                     im=Image.open(BytesIO(raw)).convert('RGB')
-                    if min(im.size)<480: continue
-                    im.thumbnail((1200,1200))
+                    if min(im.size)<1000: continue
+                    im.thumbnail((2400,2400))
                     out=ROOT/group/(key+'.webp');out.parent.mkdir(exist_ok=True)
                     im.save(out,quality=85)
                     manifest.append(dict(id=key,category=group,file=str(out.relative_to(ROOT)),license=license_name,license_url=license_url,artist=artist,source=info['descriptionurl'],sha256=hashlib.sha256(out.read_bytes()).hexdigest(),query=term,review='pending'))
