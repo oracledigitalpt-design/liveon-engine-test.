@@ -91,12 +91,36 @@ jobs:
            cut=remove(im,session=session).convert('RGBA')
            alpha=np.array(cut.getchannel('A'))
            assert (alpha<10).mean()>.05 and (alpha>240).mean()>.15, 'Invalid foreground mask'
+           from scipy.ndimage import binary_fill_holes, label, gaussian_filter
+           rgb=np.asarray(im)
+           # Dark neutral studio backdrop is connected to the outside of the pizza.
+           dark=(rgb.max(axis=2)<105)&((rgb.max(axis=2).astype(int)-rgb.min(axis=2))<35)
+           mask=(alpha>128)&~dark
+           labels,n=label(mask)
+           sizes=np.bincount(labels.ravel()); sizes[0]=0
+           mask=binary_fill_holes(labels==sizes.argmax())
+           clean=np.minimum(alpha, np.uint8(gaussian_filter(mask.astype(float),.8)*255))
+           cut.putalpha(Image.fromarray(clean))
+           assert all(clean[y,x]==0 for y,x in [(0,0),(0,clean.shape[1]-1),(clean.shape[0]-1,0),(clean.shape[0]-1,clean.shape[1]-1)])
+           print(name,'transparent fraction',float((clean<10).mean()))
            bbox=cut.getchannel('A').point(lambda x:255 if x>20 else 0).getbbox()
            assert bbox, 'Empty pizza'
            cut=cut.crop(bbox)
            cut.save('dist/catalog-assets/'+name+'.png')
            cut.save('dist/catalog-assets/'+name+'.webp',lossless=True,method=4)
           assert all(Path('dist/catalog-assets/'+n+'.webp').exists() for n in refs)
+          PY
+      - name: Verify published catalog alpha
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in Path('dist/catalog-assets').glob('*.png'):
+           im=Image.open(p)
+           assert im.mode=='RGBA', p
+           a=im.getchannel('A')
+           assert a.getextrema()==(0,255), p
+           print(p,im.size,a.getextrema())
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
