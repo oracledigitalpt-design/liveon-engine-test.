@@ -1,0 +1,3 @@
+# LIVEON — EXPERIMENTAL / NOT APPROVED FOR PRODUCTION
+
+2026-12-26. Preserve all assets and code. No new engines or production integrations until a single isolated cinematic pilot is visually approved by Gustavo. Existing test passes establish only their tested behavior, not artistic quality. Vision and Assembly remain unapproved. Reuse only individually verified assets with appropriate licenses. No paid services or image generation. Pilot must show coherent transparent assets, desktop/mobile interaction, actual screenshots and no scene leakage. No production deployment without explicit approval. This status supersedes any earlier claim of full homologation.
