@@ -141,6 +141,22 @@ jobs:
            im.save(p/f'icon-{size}.png')
           (p/'manifest.webmanifest').write_text(json.dumps(dict(name='LIVEON',short_name='LIVEON',start_url='./',scope='./',display='standalone',background_color='#ffffff',theme_color='#ffffff',icons=[dict(src=f'icon-{s}.png',sizes=f'{s}x{s}',type='image/png') for s in (192,512)])))
           PY
+      - name: Install permanent entry update guard
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path('dist')
+          rev=os.environ['GITHUB_SHA']
+          (p/'version.json').write_text(json.dumps({'revision':rev}))
+          guard="""<script>(function(){const rev=REV;let busy=false;async function check(){if(busy)return;busy=true;try{const u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());const r=await fetch(u,{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.revision&&v.revision!==rev){const dest=new URL('./',location.href);dest.searchParams.set('v',v.revision);if(location.href!==dest.href)location.replace(dest.href)}}catch(e){}finally{busy=false}}addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});addEventListener('focus',check);check()})();</script>""".replace('REV',json.dumps(rev))
+          for name in ('index.html','interactive.html','experience-r14.html'):
+           f=p/name
+           if f.exists():
+            h=f.read_text()
+            h=h.replace('<script>',guard+'<script>',1)
+            f.write_text(h)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
