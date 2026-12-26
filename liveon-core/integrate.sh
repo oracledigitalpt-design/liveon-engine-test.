@@ -30,3 +30,29 @@ mkdir -p assets/input assets/prepared
 python ../liveon-core/vision.py assets/input assets/prepared
 python -m py_compile ../liveon-core/vision.py
 node --check runtime/product-stage.js
+
+# Demonstration fixture, not customer photography.
+python - <<'PY'
+from PIL import Image,ImageDraw
+from pathlib import Path
+p=Path('assets/input')
+if not any(p.iterdir()):
+    for i,c in enumerate(('#bc9465','#778e87')):
+        im=Image.new('RGB',(800,800),'#222222')
+        d=ImageDraw.Draw(im);d.rounded_rectangle((230,100,570,700),radius=80,fill=c)
+        im.save(p/f'demo-{i}.png')
+PY
+python ../liveon-core/vision.py assets/input assets/prepared
+cat >> runtime/cinematic.js <<'JS'
+import {mountProductStage} from './product-stage.js';
+const manifest=await fetch('./assets/manifest.json').then(r=>{if(!r.ok)throw Error('Missing asset manifest');return r.json()});
+const product=document.createElement('section');
+product.setAttribute('aria-label','Apresentação de produtos');
+hero.after(product);
+mountProductStage(product,manifest.map(a=>({src:'./assets/'+a.file,title:a.source,alt:a.source})),gsap);
+JS
+cat >> runtime/engine.css <<'CSS'
+.liveon-product-stage{position:relative;display:grid;justify-items:center;gap:1rem;padding:2rem;touch-action:pan-y}
+.liveon-product-stage img{width:min(70vw,420px);height:300px;object-fit:contain}
+.liveon-product-stage button{margin:.5rem;padding:.7rem 1rem}
+CSS
