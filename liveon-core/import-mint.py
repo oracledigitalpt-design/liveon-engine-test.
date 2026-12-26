@@ -29,7 +29,7 @@ for link in sorted(links):
     if any(a['id']==key for a in manifest): continue
     try:
         if not rp.can_fetch(session.headers['User-Agent'],link) and urlparse(link).netloc=='mint.gg': continue
-        with session.get(link,timeout=25,stream=True) as res:
+        with session.get(link,timeout=20,stream=True) as res:
             res.raise_for_status()
             raw=bytearray()
             for chunk in res.iter_content(65536):
