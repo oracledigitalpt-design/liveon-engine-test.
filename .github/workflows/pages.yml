@@ -86,6 +86,11 @@ jobs:
           mkdir -p dist/frames
           ffmpeg -y -i dist/scene.mp4 -an -vsync 0 -c:v libwebp -lossless 1 dist/frames/%05d.webp
           python -c 'import json; from pathlib import Path; p=Path("dist"); files=sorted(str(x.relative_to(p)) for x in (p/"frames").glob("*.webp")); assert len(files)>1; (p/"frames.json").write_text(json.dumps(files))'
+      - name: Publish uncached interactive entry
+        run: |
+          cp dist/index.html dist/interactive.html
+          grep -q "<canvas" dist/interactive.html
+          test -s dist/frames.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true
