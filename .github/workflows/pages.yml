@@ -13,93 +13,35 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: liveon
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract LIVEON v5
-        working-directory: .
-        run: |
-          unzip -t LIVEON-v5-GitHub.zip
-          mkdir -p liveon
-          unzip -q LIVEON-v5-GitHub.zip -d liveon
-          test -f liveon/AGENTS.md
-          test -f liveon/README.md
-          test -f liveon/XTHINKMESTRE.md
-          test -f liveon/package.json
-          cat liveon/AGENTS.md
-          cat liveon/README.md
-          cat liveon/XTHINKMESTRE.md
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Integrate reusable cinematic runtime
-        run: |
-          bash ../liveon-core/integrate.sh
-
-      - name: Unit tests and build
-        run: |
-          node --version
-          npm --version
-          python --version
-          npm test
-          npm run build
-
-      - name: Package cinematic assets into each pilot
-        run: |
-          for d in dist/*/; do
-            cp -r runtime/vendor "$d"
-            cp runtime/cinematic.js runtime/product-stage.js "$d"
-            mkdir -p "${d}assets"
-            cp assets/prepared/* "${d}assets/"
-            python -c 'from pathlib import Path; import sys; p=Path(sys.argv[1]); s=p.read_text(); tag="<script src=\"vendor/gsap.min.js\"></script><script type=\"module\" src=\"cinematic.js\"></script>"; p.write_text(s if "cinematic.js" in s else s.replace("</body>",tag+"</body>"))' "${d}index.html"
-          done
-
-      - name: Create pilot directory
+      - run: pip install Pillow
+      - name: Compose independent food assets
         run: |
           python - <<'PY'
+          from PIL import Image
           from pathlib import Path
-          import html
-          root=Path('dist')
-          links=''.join(f'<p><a href="{html.escape(p.name)}/">{html.escape(p.name)}</a></p>' for p in sorted(root.iterdir()) if p.is_dir() and (p/'index.html').exists())
-          assert links, 'No built pilots'
-          (root/'index.html').write_text("<!doctype html><html lang=\"pt\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>LIVEON</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;overscroll-behavior:none}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}</style></head><body><canvas aria-label=\"Cena interativa\"></canvas><script>const c=document.querySelector(\"canvas\"),g=c.getContext(\"2d\",{alpha:false});let frames=[],target=0,pos=0,last=-1,dirty=true,drag=false,x=0,y=0;const poster=new Image();poster.src=\"poster.jpg\";poster.onload=()=>{dirty=true};function resize(){const d=Math.min(devicePixelRatio||1,2);c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);dirty=true}addEventListener(\"resize\",resize);resize();function draw(im,nextIm,mix=0){if(!im||!im.complete||!im.naturalWidth)return;const k=Math.min(c.width/im.naturalWidth,c.height/im.naturalHeight)*(innerWidth>innerHeight?0.98:0.98),w=im.naturalWidth*k,h=im.naturalHeight*k;const left=(c.width-w)/2,top=(c.height-h)/2;g.fillStyle='#d9dce0';g.fillRect(0,0,c.width,c.height);g.save();g.filter='blur(35px)';g.drawImage(im,0,0,Math.max(1,im.naturalWidth*0.035),im.naturalHeight,-40,-40,left+80,c.height+80);g.drawImage(im,im.naturalWidth*0.965,0,Math.max(1,im.naturalWidth*0.035),im.naturalHeight,left+w-40,-40,c.width-left-w+80,c.height+80);g.restore();g.drawImage(im,left,top,w,h);if(nextIm&&nextIm.complete&&nextIm.naturalWidth&&mix>0){g.globalAlpha=mix;g.drawImage(nextIm,left,top,w,h);g.globalAlpha=1}}let stops=[],stage=0,gesture=0,locked=false,gestureTime=0;function move(d){if(!stops.length||locked)return;const now=performance.now();if(now-gestureTime>180)gesture=0;gestureTime=now;gesture+=d;if(Math.abs(gesture)<32)return;const next=Math.max(0,Math.min(stops.length-1,stage+Math.sign(gesture)));gesture=0;if(next===stage)return;stage=next;target=stops[stage];locked=true;}c.addEventListener(\"pointerdown\",e=>{drag=true;x=e.clientX;y=e.clientY;c.setPointerCapture(e.pointerId)});c.addEventListener(\"pointermove\",e=>{if(!drag)return;const dx=e.clientX-x,dy=e.clientY-y;x=e.clientX;y=e.clientY;move(Math.abs(dx)>=Math.abs(dy)?dx:-dy)});for(const n of [\"pointerup\",\"pointercancel\",\"lostpointercapture\"])c.addEventListener(n,()=>drag=false);addEventListener(\"wheel\",e=>{e.preventDefault();move(Math.max(-120,Math.min(120,(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1))))},{passive:false});let prev=0;function tick(now=0){const dt=prev?Math.min(50,now-prev):16.67;prev=now;const delta=target-pos;pos+=Math.sign(delta)*Math.min(Math.max(Math.abs(delta)*(1-Math.exp(-dt/110)),dt*0.012),dt*0.030,Math.abs(delta));if(Math.abs(target-pos)<0.025){pos=target;locked=false;}const i=Math.floor(pos),im=frames[i];if(dirty||Math.abs(pos-last)>0.015){if(im&&im.complete&&im.naturalWidth){draw(im,frames[i+1],pos-i);last=pos;dirty=false}else if(last<0)draw(poster)}requestAnimationFrame(tick)}tick();fetch(\"frames.json\").then(r=>r.json()).then(async names=>{frames=names.map(()=>null);stops=Array.from({length:Math.ceil((names.length-1)/30)+1},(_,i)=>Math.min(names.length-1,i*30));let next=0;async function worker(){while(next<names.length){const i=next++,im=new Image();im.src=names[i];try{await im.decode();frames[i]=im;dirty=true}catch{}}}await Promise.all(Array.from({length:6},worker))});</script></body></html>")
+          out=Path('dist/food');out.mkdir(parents=True,exist_ok=True)
+          groups={'pizza':{'pizza':(0,0,.50,.74),'pepperoni':(.79,.055,1,.36),'basil':(.005,.73,.28,1),'tomato':(.28,.71,.47,1),'mozzarella':(.76,.37,.98,.71)},'fries':{'fries':(0,0,.43,1),'fry1':(.46,.02,.72,.18),'fry2':(.72,.02,.89,.31),'potato':(.73,.41,.99,.79),'fry3':(.38,.62,.58,.86)},'milkshake':{'milkshake':(.38,0,.64,1),'ice':(.25,.34,.37,.56),'chocolate':(.66,.64,.99,1),'cream':(.14,.01,.36,.30),'cocoa':(.68,.02,.98,.26)}}
+          for src,items in groups.items():
+           im=Image.open(src+'.png').convert('RGBA');w,h=im.size
+           for name,box in items.items():
+            x=im.crop(tuple(round(v*(w if i%2==0 else h)) for i,v in enumerate(box)))
+            x.thumbnail((1200,1200));x.save(out/(name+'.webp'),quality=92,method=4)
+            assert x.getchannel('A').getextrema()[0]<255, name+' lacks transparency'
+          Path('dist/index.html').write_text("<!doctype html><html lang=\"pt\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>CRAVE — LIVEON</title><style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#e96b17;color:#fff4db;font-family:Arial,sans-serif;touch-action:none;overscroll-behavior:none}main{position:fixed;inset:0;overflow:hidden;cursor:grab;background:radial-gradient(ellipse at 60% 48%,#ffb74b,#dc4911);transition:background .8s}main:active{cursor:grabbing}.scene{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}.word{position:absolute;top:50%;left:50%;font-weight:1000;font-size:clamp(90px,24vw,420px);letter-spacing:-.095em;white-space:nowrap;transform:translate(-50%,-55%);opacity:.85;line-height:.8}.hero,.piece{position:absolute;object-fit:contain;filter:drop-shadow(0 24px 22px #35100055);will-change:transform}.hero{width:min(57vw,72vh);height:76vh;left:50%;top:51%;transform:translate(-50%,-50%);z-index:2}.piece{width:clamp(65px,15vw,230px);height:25vh;z-index:3}.copy{position:absolute;bottom:8%;left:6%;z-index:5;max-width:260px}.copy b{font-size:clamp(24px,4vw,60px);line-height:.95;display:block;letter-spacing:-.05em}.copy p{font-size:13px;line-height:1.4}.brand{position:absolute;top:5%;left:6%;font-weight:900;letter-spacing:-.07em;font-size:32px;z-index:10}.hint{position:absolute;bottom:5%;right:6%;font-size:11px;letter-spacing:.15em;z-index:10}nav{position:absolute;top:6%;right:6%;z-index:10;display:flex;gap:20px}button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;opacity:.65}button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}@media(max-width:600px){.hero{width:85vw;height:57vh}.word{font-size:25vw}.piece{width:23vw;height:18vh}.copy{bottom:12%}nav{gap:9px;font-size:12px}.brand{font-size:25px}}</style><main><div class=\"brand\">CRAVE.</div><nav aria-label=\"Produtos\"></nav><div class=\"hint\">ARRASTA PARA EXPLORAR ↔</div></main><script>const main=document.querySelector('main'),nav=document.querySelector('nav');const data=[['PIZZA','Fogo. Sabor.','Pepperoni, mozzarella e manjericão.','radial-gradient(ellipse at 60% 48%,#ffb74b,#dc4911)','pizza',['pepperoni','basil','tomato','mozzarella']],['FRIES','Golden crunch.','Crocantes por fora. Irresistíveis por dentro.','radial-gradient(ellipse at 60% 48%,#f44c40,#9b071e)','fries',['fry1','fry2','potato','fry3']],['SHAKE','Chocolate overload.','Uma dose generosa de indulgência.','radial-gradient(ellipse at 60% 48%,#a66a42,#35140e)','milkshake',['ice','chocolate','cream','cocoa']]];const positions=[[12,22],[78,13],[80,62],[18,66]];const scenes=data.map((d,i)=>{const s=document.createElement('section');s.className='scene';s.innerHTML='<div class=\"word\">'+d[0]+'</div><img class=\"hero\" src=\"food/'+d[4]+'.webp\" alt=\"'+d[0]+'\"><div class=\"copy\"><b>'+d[1]+'</b><p>'+d[2]+'</p></div>';d[5].forEach((p,j)=>{const im=new Image();im.src='food/'+p+'.webp';im.className='piece';im.style.left=positions[j][0]+'%';im.style.top=positions[j][1]+'%';s.append(im)});main.prepend(s);const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>go(i);nav.append(b);return s});let pos=0,target=0,last=0,drag=false,x=0,y=0,acc=0,stamp=0;function go(i){target=Math.max(0,Math.min(2,i));main.style.background=data[target][3];[...nav.children].forEach((b,j)=>b.setAttribute('aria-current',j===target));}function gesture(d){const t=performance.now();if(t-stamp>180)acc=0;stamp=t;if(Math.abs(pos-target)>.08)return;acc+=d;if(Math.abs(acc)>45){go(target+Math.sign(acc));acc=0}}main.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;x=e.clientX;y=e.clientY;main.setPointerCapture(e.pointerId)});main.addEventListener('pointermove',e=>{if(!drag)return;let dx=x-e.clientX,dy=y-e.clientY;x=e.clientX;y=e.clientY;gesture(Math.abs(dx)>Math.abs(dy)?dx:dy)});['pointerup','pointercancel','lostpointercapture'].forEach(n=>main.addEventListener(n,()=>drag=false));addEventListener('wheel',e=>{e.preventDefault();gesture(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)},{passive:false});addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown'].includes(e.key))go(target+1);if(['ArrowLeft','ArrowUp'].includes(e.key))go(target-1)});function tick(t){const dt=Math.min(40,t-last||16);last=t;pos+=(target-pos)*(1-Math.exp(-dt/145));if(Math.abs(target-pos)<.001)pos=target;scenes.forEach((s,i)=>{const d=i-pos,a=Math.max(0,1-Math.abs(d));s.style.opacity=a;s.style.visibility=a>0?'visible':'hidden';s.style.transform='translateX('+d*100+'%)';s.querySelector('.hero').style.transform='translate(-50%,-50%) rotate('+d*35+'deg) scale('+(1-.2*Math.abs(d))+')';s.querySelectorAll('.piece').forEach((p,j)=>p.style.transform='translate('+d*(j%2?180:-180)+'px,'+d*(j<2?-100:100)+'px) rotate('+(j*19-25+d*95)+'deg)')});requestAnimationFrame(tick)}go(0);requestAnimationFrame(tick)</script></html>",encoding='utf-8')
+          Path('dist/interactive.html').write_text("<!doctype html><html lang=\"pt\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>CRAVE — LIVEON</title><style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#e96b17;color:#fff4db;font-family:Arial,sans-serif;touch-action:none;overscroll-behavior:none}main{position:fixed;inset:0;overflow:hidden;cursor:grab;background:radial-gradient(ellipse at 60% 48%,#ffb74b,#dc4911);transition:background .8s}main:active{cursor:grabbing}.scene{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}.word{position:absolute;top:50%;left:50%;font-weight:1000;font-size:clamp(90px,24vw,420px);letter-spacing:-.095em;white-space:nowrap;transform:translate(-50%,-55%);opacity:.85;line-height:.8}.hero,.piece{position:absolute;object-fit:contain;filter:drop-shadow(0 24px 22px #35100055);will-change:transform}.hero{width:min(57vw,72vh);height:76vh;left:50%;top:51%;transform:translate(-50%,-50%);z-index:2}.piece{width:clamp(65px,15vw,230px);height:25vh;z-index:3}.copy{position:absolute;bottom:8%;left:6%;z-index:5;max-width:260px}.copy b{font-size:clamp(24px,4vw,60px);line-height:.95;display:block;letter-spacing:-.05em}.copy p{font-size:13px;line-height:1.4}.brand{position:absolute;top:5%;left:6%;font-weight:900;letter-spacing:-.07em;font-size:32px;z-index:10}.hint{position:absolute;bottom:5%;right:6%;font-size:11px;letter-spacing:.15em;z-index:10}nav{position:absolute;top:6%;right:6%;z-index:10;display:flex;gap:20px}button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;opacity:.65}button[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}@media(max-width:600px){.hero{width:85vw;height:57vh}.word{font-size:25vw}.piece{width:23vw;height:18vh}.copy{bottom:12%}nav{gap:9px;font-size:12px}.brand{font-size:25px}}</style><main><div class=\"brand\">CRAVE.</div><nav aria-label=\"Produtos\"></nav><div class=\"hint\">ARRASTA PARA EXPLORAR ↔</div></main><script>const main=document.querySelector('main'),nav=document.querySelector('nav');const data=[['PIZZA','Fogo. Sabor.','Pepperoni, mozzarella e manjericão.','radial-gradient(ellipse at 60% 48%,#ffb74b,#dc4911)','pizza',['pepperoni','basil','tomato','mozzarella']],['FRIES','Golden crunch.','Crocantes por fora. Irresistíveis por dentro.','radial-gradient(ellipse at 60% 48%,#f44c40,#9b071e)','fries',['fry1','fry2','potato','fry3']],['SHAKE','Chocolate overload.','Uma dose generosa de indulgência.','radial-gradient(ellipse at 60% 48%,#a66a42,#35140e)','milkshake',['ice','chocolate','cream','cocoa']]];const positions=[[12,22],[78,13],[80,62],[18,66]];const scenes=data.map((d,i)=>{const s=document.createElement('section');s.className='scene';s.innerHTML='<div class=\"word\">'+d[0]+'</div><img class=\"hero\" src=\"food/'+d[4]+'.webp\" alt=\"'+d[0]+'\"><div class=\"copy\"><b>'+d[1]+'</b><p>'+d[2]+'</p></div>';d[5].forEach((p,j)=>{const im=new Image();im.src='food/'+p+'.webp';im.className='piece';im.style.left=positions[j][0]+'%';im.style.top=positions[j][1]+'%';s.append(im)});main.prepend(s);const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>go(i);nav.append(b);return s});let pos=0,target=0,last=0,drag=false,x=0,y=0,acc=0,stamp=0;function go(i){target=Math.max(0,Math.min(2,i));main.style.background=data[target][3];[...nav.children].forEach((b,j)=>b.setAttribute('aria-current',j===target));}function gesture(d){const t=performance.now();if(t-stamp>180)acc=0;stamp=t;if(Math.abs(pos-target)>.08)return;acc+=d;if(Math.abs(acc)>45){go(target+Math.sign(acc));acc=0}}main.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;x=e.clientX;y=e.clientY;main.setPointerCapture(e.pointerId)});main.addEventListener('pointermove',e=>{if(!drag)return;let dx=x-e.clientX,dy=y-e.clientY;x=e.clientX;y=e.clientY;gesture(Math.abs(dx)>Math.abs(dy)?dx:dy)});['pointerup','pointercancel','lostpointercapture'].forEach(n=>main.addEventListener(n,()=>drag=false));addEventListener('wheel',e=>{e.preventDefault();gesture(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)},{passive:false});addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown'].includes(e.key))go(target+1);if(['ArrowLeft','ArrowUp'].includes(e.key))go(target-1)});function tick(t){const dt=Math.min(40,t-last||16);last=t;pos+=(target-pos)*(1-Math.exp(-dt/145));if(Math.abs(target-pos)<.001)pos=target;scenes.forEach((s,i)=>{const d=i-pos,a=Math.max(0,1-Math.abs(d));s.style.opacity=a;s.style.visibility=a>0?'visible':'hidden';s.style.transform='translateX('+d*100+'%)';s.querySelector('.hero').style.transform='translate(-50%,-50%) rotate('+d*35+'deg) scale('+(1-.2*Math.abs(d))+')';s.querySelectorAll('.piece').forEach((p,j)=>p.style.transform='translate('+d*(j%2?180:-180)+'px,'+d*(j<2?-100:100)+'px) rotate('+(j*19-25+d*95)+'deg)')});requestAnimationFrame(tick)}go(0);requestAnimationFrame(tick)</script></html>",encoding='utf-8')
           PY
-      - name: Install FFmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-      - name: Include original video if uploaded
-        run: |
-          if [ -f ../scene.mov ]; then ffmpeg -y -i ../scene.mov -map 0:v:0 -map "0:a?" -c copy -movflags +faststart dist/scene.mp4; elif [ -f ../scene.mp4 ]; then cp ../scene.mp4 dist/scene.mp4; fi
-          test -s dist/scene.mp4
-          ffprobe -v error -show_entries stream=codec_name,width,height dist/scene.mp4
-          ffmpeg -y -ss 1 -i dist/scene.mp4 -frames:v 1 -q:v 2 dist/poster.jpg
-          test -s dist/poster.jpg
-          mkdir -p dist/frames
-          ffmpeg -y -i dist/scene.mp4 -an -vsync 0 -c:v libwebp -lossless 1 dist/frames/%05d.webp
-          python -c 'import json; from pathlib import Path; p=Path("dist"); files=sorted(str(x.relative_to(p)) for x in (p/"frames").glob("*.webp")); assert len(files)>1; (p/"frames.json").write_text(json.dumps(files))'
-      - name: Publish uncached interactive entry
-        run: |
-          cp dist/index.html dist/interactive.html
-          grep -q "<canvas" dist/interactive.html
-          test -s dist/frames.json
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: liveon/dist
+          path: dist
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
