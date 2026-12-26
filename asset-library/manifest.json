@@ -1,0 +1,258 @@
+[
+  {
+    "id": "aerial_wood_snips",
+    "category": "wood",
+    "file": "wood/aerial_wood_snips.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/aerial_wood_snips",
+    "sha256": "92b3ae28850464bfa70357d4b0c6f047893f911ff01ac4332659e737f3c26bc4"
+  },
+  {
+    "id": "american_walnut_veneer",
+    "category": "wood",
+    "file": "wood/american_walnut_veneer.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/american_walnut_veneer",
+    "sha256": "579f6f3597a1ac5c236880d9e608691de721bac60ba822db6ad8b8e9aeb81fb4"
+  },
+  {
+    "id": "angli_veneer",
+    "category": "wood",
+    "file": "wood/angli_veneer.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/angli_veneer",
+    "sha256": "3d0c1d35af1ddb6eac9bf633dd4b94b90c82f304c2586fdbdecef09a87aadf3f"
+  },
+  {
+    "id": "ash_veneer",
+    "category": "wood",
+    "file": "wood/ash_veneer.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/ash_veneer",
+    "sha256": "c7995a5d273ff16582bf9641da623b633b9a9e2045c818fcf78a24e0adb06df6"
+  },
+  {
+    "id": "bamboo_veneer",
+    "category": "wood",
+    "file": "wood/bamboo_veneer.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/bamboo_veneer",
+    "sha256": "ad2f78045ccb3372d07a9052a0f4a2571867962a86888ed3eaaae69f9e730326"
+  },
+  {
+    "id": "bamboo_wall",
+    "category": "wood",
+    "file": "wood/bamboo_wall.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/bamboo_wall",
+    "sha256": "1e4a4f150fe2dd892af4b4e4044045563a0eaba9c42979e841d3c8513f389f26"
+  },
+  {
+    "id": "bamboo_wall_02",
+    "category": "wood",
+    "file": "wood/bamboo_wall_02.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/bamboo_wall_02",
+    "sha256": "a4ff75c58da93182edb726e717b67a3855d74016f655435a71d5b764503b15b8"
+  },
+  {
+    "id": "bamboo_wall_03",
+    "category": "wood",
+    "file": "wood/bamboo_wall_03.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/bamboo_wall_03",
+    "sha256": "ca1e97fdb36d4274dbcbc4c193dd195fbef69384bcc108528edb7cba9b7f1189"
+  },
+  {
+    "id": "aerial_ground_rock",
+    "category": "stone",
+    "file": "stone/aerial_ground_rock.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/aerial_ground_rock",
+    "sha256": "5f789073249064c3d7aff20b3ed609af537ebab6bdbe5281837a8849dac856eb"
+  },
+  {
+    "id": "bicolour_gravel",
+    "category": "stone",
+    "file": "stone/bicolour_gravel.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/bicolour_gravel",
+    "sha256": "e57d5bf1832619a276606425ab0234036bc93544f7bcb003b38909bc743d1a0a"
+  },
+  {
+    "id": "brick_pavement",
+    "category": "stone",
+    "file": "stone/brick_pavement.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brick_pavement",
+    "sha256": "1e5621ac0c462922f6f96aeecad4fa7df13497e138a8866ebf4e2d8f8073a2ca"
+  },
+  {
+    "id": "brick_wall_04",
+    "category": "stone",
+    "file": "stone/brick_wall_04.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brick_wall_04",
+    "sha256": "fbe249d65d9992e819381057472ed72fea3f724ca329491c2f1bac8fc9bacdf8"
+  },
+  {
+    "id": "broken_wall",
+    "category": "stone",
+    "file": "stone/broken_wall.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/broken_wall",
+    "sha256": "c2cf8998522350c9b76e02b2d788318dd4007570126767d12ea5956c422fdd2a"
+  },
+  {
+    "id": "brown_mud",
+    "category": "stone",
+    "file": "stone/brown_mud.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brown_mud",
+    "sha256": "fe6c47914f66e0be6f6cca49257b2f56a6761bc28087bf96fd8a92d4c5bec9e9"
+  },
+  {
+    "id": "brown_mud_02",
+    "category": "stone",
+    "file": "stone/brown_mud_02.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brown_mud_02",
+    "sha256": "bd7ed0f19482617d8f32bebc63a661636d808eef5f5765287f4d63890051dc6d"
+  },
+  {
+    "id": "brown_mud_03",
+    "category": "stone",
+    "file": "stone/brown_mud_03.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brown_mud_03",
+    "sha256": "50dd65d6c538d8c7d68a72ef696a622da23468ebb740eba6eb10f776c3480c4c"
+  },
+  {
+    "id": "blue_metal_plate",
+    "category": "metal",
+    "file": "metal/blue_metal_plate.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/blue_metal_plate",
+    "sha256": "f357809e24626d088bf32a68035b39a88c7abae8dfd3ad32a64f72694f6d9d6b"
+  },
+  {
+    "id": "box_profile_metal_sheet",
+    "category": "metal",
+    "file": "metal/box_profile_metal_sheet.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/box_profile_metal_sheet",
+    "sha256": "91f9482807ca4c485e67792971b0ae19d3a760fa1d7fd3348ccb45c1445b8e72"
+  },
+  {
+    "id": "container_side",
+    "category": "metal",
+    "file": "metal/container_side.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/container_side",
+    "sha256": "2f79a3dc0e2650649c778cc4b834a8d70cfcf281cd3acb39762cd783e46e16cc"
+  },
+  {
+    "id": "corrugated_iron",
+    "category": "metal",
+    "file": "metal/corrugated_iron.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/corrugated_iron",
+    "sha256": "489f83e1c659c7fb0de599fb2711e656f3d0ba6da18bb00c65ae127f6efb2916"
+  },
+  {
+    "id": "corrugated_iron_02",
+    "category": "metal",
+    "file": "metal/corrugated_iron_02.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/corrugated_iron_02",
+    "sha256": "af20e045edd7be411e271ab30744c82d85a3fc7ad9179f4319811e870ee4f2ba"
+  },
+  {
+    "id": "corrugated_iron_03",
+    "category": "metal",
+    "file": "metal/corrugated_iron_03.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/corrugated_iron_03",
+    "sha256": "041848dac6ab9fb8603042fa3c31455e29a2072f5a237ebdd7c11d4223b810eb"
+  },
+  {
+    "id": "green_metal_rust",
+    "category": "metal",
+    "file": "metal/green_metal_rust.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/green_metal_rust",
+    "sha256": "90e832f9e14ceeff7756293a9329b4ed648153bad6248f02d54466db4ef26604"
+  },
+  {
+    "id": "metal_grate_rusty",
+    "category": "metal",
+    "file": "metal/metal_grate_rusty.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/metal_grate_rusty",
+    "sha256": "85c34398dce8a6c5113914317fa000eb0a8e2f55515a7865f2c2958984302902"
+  },
+  {
+    "id": "brown_leather",
+    "category": "fabric",
+    "file": "fabric/brown_leather.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brown_leather",
+    "sha256": "478b22785acb145b531dc31e211da2391876e5c5efbea43eebdc341895978dcd"
+  },
+  {
+    "id": "caban",
+    "category": "fabric",
+    "file": "fabric/caban.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/caban",
+    "sha256": "e386273b40b56845be586ff56f85af3a74a533338c168c2ec20ab56906916727"
+  },
+  {
+    "id": "cotton_jersey",
+    "category": "fabric",
+    "file": "fabric/cotton_jersey.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/cotton_jersey",
+    "sha256": "d199f28fee6d493d960ee225f26863e349cec3a1f59d9b40ce889af6146ce6e1"
+  },
+  {
+    "id": "crepe_satin",
+    "category": "fabric",
+    "file": "fabric/crepe_satin.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/crepe_satin",
+    "sha256": "e4a34ee1477d37412d1670f13162b0ae734967fe652042f1ab77b02c809b2ae1"
+  },
+  {
+    "id": "denim_fabric",
+    "category": "fabric",
+    "file": "fabric/denim_fabric.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/denim_fabric",
+    "sha256": "acf4f3753710b26d1e0dc9b5d36920889b8f05663974636c70b2dc724c9418b6"
+  },
+  {
+    "id": "denim_fabric_03",
+    "category": "fabric",
+    "file": "fabric/denim_fabric_03.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/denim_fabric_03",
+    "sha256": "a87c5a23eda1beb691f7772c1661542658e5a02815b43da19fccb8b267ae9ed0"
+  },
+  {
+    "id": "denim_fabric_04",
+    "category": "fabric",
+    "file": "fabric/denim_fabric_04.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/denim_fabric_04",
+    "sha256": "c8651f29a5e6a87db87f57e80fb1bd18a73006f7c514d0aa9f3a0e4d83a3971f"
+  },
+  {
+    "id": "denim_fabric_05",
+    "category": "fabric",
+    "file": "fabric/denim_fabric_05.webp",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/denim_fabric_05",
+    "sha256": "82f3952892b098aa4a45fb46af4cc1091e7285a90b39d4ad7d3c4f5f731a9b3c"
+  }
+]
