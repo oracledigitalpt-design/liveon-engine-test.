@@ -24,3 +24,9 @@ PY
 node --check runtime/cinematic.js
 node --check src/build.js
 
+
+cp ../liveon-core/product-stage.js runtime/product-stage.js
+mkdir -p assets/input assets/prepared
+python ../liveon-core/vision.py assets/input assets/prepared
+python -m py_compile ../liveon-core/vision.py
+node --check runtime/product-stage.js
