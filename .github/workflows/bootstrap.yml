@@ -1,0 +1,83 @@
+name: LIVEON v5 - Private E2E
+
+on:
+  push:
+    paths:
+      - '.github/workflows/bootstrap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liveon-private-e2e
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: liveon
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract LIVEON v5
+        working-directory: .
+        run: |
+          unzip -t LIVEON-v5-GitHub.zip
+          mkdir -p liveon
+          unzip -q LIVEON-v5-GitHub.zip -d liveon
+          test -f liveon/AGENTS.md
+          test -f liveon/README.md
+          test -f liveon/XTHINKMESTRE.md
+          test -f liveon/package.json
+          cat liveon/AGENTS.md
+          cat liveon/README.md
+          cat liveon/XTHINKMESTRE.md
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Unit tests and build
+        run: |
+          node --version
+          npm --version
+          python --version
+          npm test
+          npm run build
+
+      - name: Install original E2E dependencies
+        run: |
+          pip install playwright==1.63.0 pillow
+          python -m playwright --version
+          python -m playwright install --with-deps chromium
+
+      - name: Original visual tests
+        run: python e2e/visual.py
+
+      - name: Five regression cycles
+        run: |
+          python e2e/regression.py --update
+          for i in 1 2 3 4 5; do
+            echo "Regression cycle $i/5"
+            python e2e/visual.py
+            python e2e/regression.py
+          done
+
+      - name: Save private evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liveon-v5-capturas
+          path: liveon/e2e/
+          retention-days: 3
+          if-no-files-found: warn
