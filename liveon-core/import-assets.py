@@ -17,7 +17,9 @@ for category,terms in {'wood':['wood'],'stone':['marble','stone'],'metal':['meta
     for key in candidates[:8]:
         try:
             files=json.loads(get('https://api.polyhaven.com/files/'+key))
-            entry=files['diff']['1k']['jpg']
+            maps=[v for k,v in files.items() if 'diff' in k.lower() or 'albedo' in k.lower() or 'basecolor' in k.lower()]
+            entry=next((m['1k'][ext] for m in maps if '1k' in m for ext in ('jpg','png') if ext in m['1k']),None)
+            if not entry: raise ValueError('No color map: '+str(list(files)))
             raw=get(entry['url'])
             im=Image.open(BytesIO(raw)).convert('RGB')
             im.thumbnail((1024,1024))
