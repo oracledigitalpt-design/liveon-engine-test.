@@ -254,5 +254,35 @@
     "license": "CC0-1.0",
     "source": "https://polyhaven.com/a/denim_fabric_05",
     "sha256": "82f3952892b098aa4a45fb46af4cc1091e7285a90b39d4ad7d3c4f5f731a9b3c"
+  },
+  {
+    "id": "commons-195367959",
+    "category": "ranch-hook",
+    "file": "ranch-hook/commons-195367959.webp",
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bartender_at_Sylvarum_cocktail_bar,_Alicante.jpg",
+    "sha256": "158e2e8e98b6b580ba30aa892cc873dff754d5ec5b56343ce04f5426bdfa02df",
+    "query": "cocktail",
+    "review": "pending"
+  },
+  {
+    "id": "commons-153699145",
+    "category": "ranch-hook",
+    "file": "ranch-hook/commons-153699145.webp",
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gibson_cocktail.tif",
+    "sha256": "437d8362944e9199159e65116ce89a5ba4530c4694cc25163beeb42ca9844523",
+    "query": "cocktail",
+    "review": "pending"
+  },
+  {
+    "id": "commons-170906543",
+    "category": "ranch-hook",
+    "file": "ranch-hook/commons-170906543.webp",
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rainbow-paradise-cocktail-scaled-scaled-735x1102.webp",
+    "sha256": "6d0645f87e79e0fdc4f4b1bc3e5c904b926aa89f05b6ae34e1e1e85a1fe92c5f",
+    "query": "cocktail",
+    "review": "pending"
   }
 ]
