@@ -32,3 +32,34 @@ for category,terms in {'wood':['wood'],'stone':['marble','stone'],'metal':['meta
 (ROOT/'manifest.json').write_text(json.dumps(manifest,indent=2))
 assert manifest,'No assets downloaded'
 print('Downloaded',len(manifest),'assets')
+
+# Product-specific CC0 photos from Wikimedia Commons; require explicit CC0 metadata.
+import urllib.parse
+groups={'ranch-hook':['hamburger','pizza','coffee cup','cocktail','restaurant interior'],'webcutz':['hair clipper','barber scissors','barber chair','barbershop interior'],'biana':['hair dryer','makeup brush','cosmetics bottle','beauty salon interior']}
+for group,terms in groups.items():
+    count=0
+    for term in terms:
+        params={'action':'query','generator':'search','gsrsearch':term+' filetype:bitmap','gsrnamespace':6,'gsrlimit':20,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1000,'format':'json'}
+        try:
+            pages=json.loads(get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params))).get('query',{}).get('pages',{})
+            for page in pages.values():
+                if count>=24: break
+                info=page.get('imageinfo',[{}])[0]
+                meta=info.get('extmetadata',{})
+                if meta.get('LicenseShortName',{}).get('value')!='CC0': continue
+                key='commons-'+str(page['pageid'])
+                if any(a['id']==key for a in manifest): continue
+                try:
+                    raw=get(info.get('thumburl') or info['url'])
+                    im=Image.open(BytesIO(raw)).convert('RGB')
+                    if min(im.size)<480: continue
+                    im.thumbnail((1200,1200))
+                    out=ROOT/group/(key+'.webp');out.parent.mkdir(exist_ok=True)
+                    im.save(out,quality=85)
+                    manifest.append(dict(id=key,category=group,file=str(out.relative_to(ROOT)),license='CC0-1.0',source=info['descriptionurl'],sha256=hashlib.sha256(out.read_bytes()).hexdigest(),query=term,review='pending'))
+                    count+=1
+                    time.sleep(1)
+                except Exception as e: print(key,repr(e))
+        except Exception as e: print(term,repr(e))
+    print(group,count)
+(ROOT/'manifest.json').write_text(json.dumps(manifest,indent=2))
