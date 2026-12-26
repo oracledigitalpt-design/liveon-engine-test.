@@ -11,10 +11,11 @@ def get(url,limit=12000000):
         if len(data)>limit: raise ValueError('size limit')
         return data
 catalog=json.loads(get('https://api.polyhaven.com/assets?type=textures'))
-manifest=[]
+manifest=json.loads((ROOT/'manifest.json').read_text()) if (ROOT/'manifest.json').exists() else []
 for category,terms in {'wood':['wood'],'stone':['marble','stone'],'metal':['metal'],'fabric':['fabric','leather']}.items():
     candidates=[k for k,v in catalog.items() if any(t in (k+' '+str(v.get('tags',[]))).lower() for t in terms)]
     for key in candidates[:8]:
+        if any(a['id']==key for a in manifest): continue
         try:
             files=json.loads(get('https://api.polyhaven.com/files/'+key))
             maps=[v for k,v in files.items() if 'diff' in k.lower() or 'albedo' in k.lower() or 'basecolor' in k.lower()]
@@ -35,18 +36,23 @@ print('Downloaded',len(manifest),'assets')
 
 # Product-specific CC0 photos from Wikimedia Commons; require explicit CC0 metadata.
 import urllib.parse
-groups={'ranch-hook':['hamburger','pizza','coffee cup','cocktail','restaurant interior'],'webcutz':['hair clipper','barber scissors','barber chair','barbershop interior'],'biana':['hair dryer','makeup brush','cosmetics bottle','beauty salon interior']}
+groups={'ranch-hook':['hamburger','pizza','coffee cup','cocktail','restaurant interior','steak dish','pasta dish','dessert plate'],'webcutz':['hair clipper','barber scissors','barber chair','barbershop interior','straight razor','shaving brush','haircut'],'biana':['hair dryer','makeup brush','cosmetics bottle','beauty salon interior','lipstick','nail polish','perfume bottle']}
 for group,terms in groups.items():
-    count=0
+    count=sum(a['category']==group for a in manifest)
     for term in terms:
-        params={'action':'query','generator':'search','gsrsearch':term+' filetype:bitmap','gsrnamespace':6,'gsrlimit':20,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1000,'format':'json'}
+        params={'action':'query','generator':'search','gsrsearch':term+' filetype:bitmap','gsrnamespace':6,'gsrlimit':50,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1000,'format':'json'}
         try:
             pages=json.loads(get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params))).get('query',{}).get('pages',{})
             for page in pages.values():
                 if count>=24: break
                 info=page.get('imageinfo',[{}])[0]
                 meta=info.get('extmetadata',{})
-                if meta.get('LicenseShortName',{}).get('value')!='CC0': continue
+                license_name=meta.get('LicenseShortName',{}).get('value','')
+                if license_name not in ('CC0','CC BY 4.0','CC BY 3.0'): continue
+                license_url=meta.get('LicenseUrl',{}).get('value','')
+                if not license_url.startswith(('https://creativecommons.org/','http://creativecommons.org/')): continue
+                artist=meta.get('Artist',{}).get('value','')
+                if license_name!='CC0' and not artist: continue
                 key='commons-'+str(page['pageid'])
                 if any(a['id']==key for a in manifest): continue
                 try:
@@ -56,7 +62,7 @@ for group,terms in groups.items():
                     im.thumbnail((1200,1200))
                     out=ROOT/group/(key+'.webp');out.parent.mkdir(exist_ok=True)
                     im.save(out,quality=85)
-                    manifest.append(dict(id=key,category=group,file=str(out.relative_to(ROOT)),license='CC0-1.0',source=info['descriptionurl'],sha256=hashlib.sha256(out.read_bytes()).hexdigest(),query=term,review='pending'))
+                    manifest.append(dict(id=key,category=group,file=str(out.relative_to(ROOT)),license=license_name,license_url=license_url,artist=artist,source=info['descriptionurl'],sha256=hashlib.sha256(out.read_bytes()).hexdigest(),query=term,review='pending'))
                     count+=1
                     time.sleep(1)
                 except Exception as e: print(key,repr(e))
