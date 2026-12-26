@@ -1,5 +1,9 @@
 name: LIVEON CC0 asset library
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/assets.yml'
 permissions:
   contents: write
 jobs:
