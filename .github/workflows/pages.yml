@@ -76,7 +76,7 @@ jobs:
           PY
       - name: Include original video if uploaded
         run: |
-          if [ -f ../scene.mp4 ]; then cp ../scene.mp4 dist/scene.mp4; fi
+          if [ -f ../scene.mov ]; then ffmpeg -y -i ../scene.mov -map 0:v:0 -map "0:a?" -c copy -movflags +faststart dist/scene.mp4; elif [ -f ../scene.mp4 ]; then cp ../scene.mp4 dist/scene.mp4; fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
