@@ -257,3 +257,22 @@ main > .intro:not(.final-cta)::after{background:linear-gradient(to bottom,transp
 main > .intro.final-cta{background:#245e55!important}.final-cta h1 strong{color:#f5c9e2!important}
 .site-bar .wordmark{font-family:Georgia,serif;font-weight:700;font-style:italic;letter-spacing:-.06em}
 @media(max-width:760px){.site-bar .wordmark{font-size:clamp(25px,8vw,40px)}.intro .cover-copy h1{font-size:clamp(39px,11vw,75px)}.cover-place{font-size:clamp(9px,2.7vw,12px)}}
+
+/* BEACH REV02 — editorial hierarchy, full-bleed atmosphere and readable mobile art */
+main > .intro:not(.final-cta){background:radial-gradient(ellipse at 68% 58%,#83c8b3 0%,#4a9183 40%,#245e55 100%)!important}
+.site-bar .wordmark{font-family:var(--display);letter-spacing:-.065em}
+.scene[data-art="2"] .word span:first-child{font-size:min(14vw,25dvh)!important}
+.final-cta h1{font-size:clamp(54px,9vw,140px)!important;line-height:.96!important;letter-spacing:-.055em!important}
+.swipe-cue{color:#fff1d8!important;opacity:1!important;letter-spacing:.13em!important}
+@media(max-width:760px){
+ .intro .cover-copy h1{font-size:clamp(53px,14vw,84px)!important;line-height:.94!important}
+ .cover-place{font-size:clamp(10px,2.7vw,13px)!important;letter-spacing:.12em!important}
+ .cover-copy{top:12%!important}
+ .cover-text{font-size:clamp(12px,3.3vw,16px)!important;line-height:1.35!important}
+ .cover-image{top:37%!important;height:45%!important}
+ .scene[data-art="2"] .word span:first-child{font-size:15.5vw!important}
+ .scene[data-art] .mobile-story{bottom:max(5dvh,env(safe-area-inset-bottom))!important}
+ .final-cta h1{font-size:clamp(52px,13vw,88px)!important;width:90vw!important}
+ .swipe-cue{font-size:10px!important}
+}
+@media(max-width:760px) and (max-height:690px){.intro .cover-copy h1{font-size:clamp(40px,11vw,62px)!important}.cover-image{top:39%!important;height:36%!important}}
