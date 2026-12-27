@@ -1,0 +1,61 @@
+{
+  "project": "LacagemArt",
+  "status": "experimental",
+  "source": "user-supplied GLB files; metadata inspected from binary JSON chunks",
+  "scenes": [
+    {
+      "id": "helmet",
+      "hero": "motorcycle-helmet.glb",
+      "source": "https://vinish.dev/free-3d-models/",
+      "license": "CC BY 4.0",
+      "author": "vinish.dev",
+      "materials": [
+        "Cross_Graphic",
+        "Paint_Orange",
+        "Paint_White",
+        "Liner_Blue",
+        "Foam",
+        "Trim",
+        "Black_Plastic",
+        "Dark",
+        "Goggle_Lens",
+        "Strap_Orange",
+        "Decal_R"
+      ],
+      "note": "Actual model, not photographic evidence of business work."
+    },
+    {
+      "id": "motorcycle",
+      "hero": "sport-motorcycle-v1-lod0.glb",
+      "source": "https://tevy.dev",
+      "license": "CC0 1.0",
+      "materials": [
+        "sport-motorcycle_body0",
+        "glass",
+        "lamp",
+        "red",
+        "amber",
+        "mirror",
+        "screen",
+        "tint",
+        "gold",
+        "alloy",
+        "disc"
+      ],
+      "note": "Body texture is shared across multiple meshes; surface selection follows actual model topology."
+    },
+    {
+      "id": "wheel",
+      "hero": "wheel.glb",
+      "license": "unknown",
+      "materials": [
+        "unnamed single material"
+      ],
+      "note": "License verification required; no semantic subdivision present."
+    }
+  ],
+  "companionAssets": {
+    "status": "not integrated",
+    "note": "No independent generated photographs or four companion assets per scene; existing 3D models are the visual heroes. Full factory visual asset gate not passed."
+  }
+}

@@ -1,7 +1,7 @@
 # LacagemArt — XTHINKMESTRE / REBORN
 - Objective: rebuild the existing 3D commercial preview, retaining actual user-supplied helmet, motorcycle and wheel assets and preserving other LIVEON demos.
 - Repository: oracledigitalpt-design/liveon-engine-test.; branch demo/lacagemart-reborn; path previews/lacagemart.
-- Parent verified checkpoint: 7952f00ed327634b0b43f91dbee847e7bb120e30.
+- Parent verified checkpoint: 62443ebb91abbcf7657b5c8392d708570e6ed8e5.
 - Protected baseline: demo/lacagemart-custom, main and existing public preview; no changes outside this path.
 - Source: index.html and atelier.js. Assets: original motorcycle-helmet.glb, sport-motorcycle-v1-lod0.glb, wheel.glb; Roda .glb retained. Asset license not independently verified. Real models serve as visual heroes; no invented business imagery or contacts.
 - Build: static ES modules using Three.js 0.169.0 via jsDelivr; serve directory via python -m http.server 8000. No secrets or new paid services.
@@ -12,3 +12,6 @@
 - Update: 2026-12-27.
 
 - Isolated QA suite: previews/lacagemart/qa.mjs and .github/workflows/lacagemart-qa.yml; runs only on demo/lacagemart-reborn, no deploy. Test execution and artifacts pending verification. Use pinned Three.js and Playwright installed by CI.
+
+- Binary GLB JSON metadata inspected through GitHub: helmet 11 materials incl. liner and decal, motorcycle 11 material definitions across nine meshes, wheel one material. Added real semantic labels, reversible original decal visibility, texture safeguards, and credits. Helmet metadata CC BY 4.0, motorcycle CC0 1.0; wheel license unknown. Asset manifest added.
+- QA run 52171444978 failed during browser installation, not application runtime: ubuntu-latest resolved to unsupported Ubuntu 26.04 for Playwright 1.51.1. Pin runner Ubuntu 24.04 and rerun. No screenshots yet.
