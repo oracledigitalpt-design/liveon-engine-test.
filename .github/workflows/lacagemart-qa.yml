@@ -1,0 +1,45 @@
+name: LacagemArt isolated browser QA
+on:
+  push:
+    branches:
+      - demo/lacagemart-reborn
+    paths:
+      - 'previews/lacagemart/**'
+      - '.github/workflows/lacagemart-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser dependencies
+        run: |
+          npm install --no-save three@0.169.0 playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Syntax and binary integrity
+        run: |
+          cp previews/lacagemart/atelier.js /tmp/lacagemart.mjs
+          node --check /tmp/lacagemart.mjs
+          python - <<'PY'
+          import struct
+          from pathlib import Path
+          for name in ['motorcycle-helmet.glb','sport-motorcycle-v1-lod0.glb','wheel.glb']:
+              f=Path('previews/lacagemart')/name
+              b=f.read_bytes()
+              assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b),name
+              print(name,len(b),'valid header and length')
+          PY
+      - name: Run real model browser QA
+        run: |
+          python -m http.server 8000 >/tmp/lacagemart-http.log 2>&1 &
+          node previews/lacagemart/qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lacagemart-qa
+          path: qa-output/

@@ -1,7 +1,7 @@
 # LacagemArt — XTHINKMESTRE / REBORN
 - Objective: rebuild the existing 3D commercial preview, retaining actual user-supplied helmet, motorcycle and wheel assets and preserving other LIVEON demos.
 - Repository: oracledigitalpt-design/liveon-engine-test.; branch demo/lacagemart-reborn; path previews/lacagemart.
-- Parent verified checkpoint: 8f3f4dde6e59006de4391e5eb6d632e2c54ed723.
+- Parent verified checkpoint: 7952f00ed327634b0b43f91dbee847e7bb120e30.
 - Protected baseline: demo/lacagemart-custom, main and existing public preview; no changes outside this path.
 - Source: index.html and atelier.js. Assets: original motorcycle-helmet.glb, sport-motorcycle-v1-lod0.glb, wheel.glb; Roda .glb retained. Asset license not independently verified. Real models serve as visual heroes; no invented business imagery or contacts.
 - Build: static ES modules using Three.js 0.169.0 via jsDelivr; serve directory via python -m http.server 8000. No secrets or new paid services.
@@ -10,3 +10,5 @@
 - Next: run actual browser QA with all models and controls, validate material mapping/texture behavior, produce original visual assets where required, review screenshots, verify licensing, then isolate publication and check live revision. No production homologation.
 - Published URL (existing, not updated by this commit): https://oracledigitalpt-design.github.io/liveon-engine-test./lacagemart/
 - Update: 2026-12-27.
+
+- Isolated QA suite: previews/lacagemart/qa.mjs and .github/workflows/lacagemart-qa.yml; runs only on demo/lacagemart-reborn, no deploy. Test execution and artifacts pending verification. Use pinned Three.js and Playwright installed by CI.
