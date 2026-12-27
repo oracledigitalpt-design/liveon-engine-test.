@@ -276,3 +276,19 @@ main > .intro:not(.final-cta){background:radial-gradient(ellipse at 68% 58%,#83c
  .swipe-cue{font-size:10px!important}
 }
 @media(max-width:760px) and (max-height:690px){.intro .cover-copy h1{font-size:clamp(40px,11vw,62px)!important}.cover-image{top:39%!important;height:36%!important}}
+
+/* REV03 — mobile cover without collisions, independent of browser chrome */
+@media(max-width:760px){
+ main > .intro:not(.final-cta){height:100%;display:grid!important;grid-template-rows:minmax(58px,12%) auto minmax(0,1fr) auto auto;align-content:stretch;gap:clamp(7px,1.3dvh,13px);padding:0 6vw max(12px,env(safe-area-inset-bottom))!important}
+ main > .intro:not(.final-cta) .cover-copy{position:relative!important;grid-row:2;top:auto!important;left:auto!important;max-width:100%;width:100%;z-index:3}
+ main > .intro:not(.final-cta) .cover-copy h1{font-size:clamp(39px,11vw,68px)!important;line-height:.98!important;margin:0!important}
+ .cover-place{margin:0 0 9px!important;letter-spacing:.11em!important}
+ .cover-text{margin:9px 0 0!important;max-width:100%!important;font-size:clamp(12px,3.3vw,16px)!important;letter-spacing:0!important}
+ main > .intro:not(.final-cta) .cover-image{position:relative!important;grid-row:3;left:auto!important;right:auto!important;top:auto!important;align-self:stretch;width:100%!important;max-width:100%!important;height:100%!important;min-height:0;object-fit:contain!important;transform:none!important}
+ main>.intro:not(.final-cta) .swipe-cue{position:relative!important;grid-row:4;bottom:auto!important;left:auto!important;transform:none!important;justify-self:center;white-space:nowrap;margin:5px 0!important;z-index:4}
+ main > .intro:not(.final-cta) .demo-note{position:relative!important;grid-row:5;left:auto!important;right:auto!important;bottom:auto!important;align-self:end;margin:40px 0 0!important;font-size:9px!important;letter-spacing:.035em!important;line-height:1.2}
+ main > .intro:not(.final-cta) .cover-actions{position:absolute!important;left:6vw!important;right:6vw!important;bottom:max(24px,calc(env(safe-area-inset-bottom) + 22px))!important;gap:24px!important;z-index:5}
+ main > .intro:not(.final-cta) .cover-actions button{font-size:14px!important;min-height:36px!important;white-space:nowrap}
+ .cover-mark{display:none!important}
+}
+@media(max-width:760px) and (max-height:580px){main > .intro:not(.final-cta) .cover-copy h1{font-size:clamp(30px,8.5vw,47px)!important}.cover-text{font-size:11px!important}.cover-place{font-size:9px!important;margin-bottom:5px!important}}
