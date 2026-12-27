@@ -247,6 +247,8 @@ jobs:
           curl -fsSL https://codeload.github.com/oracledigitalpt-design/take-a-break-liveon/tar.gz/b38c4f4778504837708bcc949b24fe9b414896e2 | tar -xz --strip-components=1 -C /tmp/m-cafe-source
           cp -a /tmp/m-cafe-source/dist/. dist/m-cafe-preview/
           python previews/m-cafe-preview/adapt.py
+      - name: Package isolated LacagemArt studio
+        run: mkdir -p dist/lacagemart && cp previews/lacagemart/index.html previews/lacagemart/*.glb dist/lacagemart/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
