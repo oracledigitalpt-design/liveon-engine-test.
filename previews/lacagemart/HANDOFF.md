@@ -1,1 +1,10 @@
-Rebuilt from Brasita index.html: original sequence, gesture lock, critically damped spring, SoundMotion; adapted scene rendering to three preloaded GLBs and separate atelier. Previous revision 07c1cfdc0d23a1f23717b6381106481d8ad51df6. Branding conceptual, browser QA and decal/interior features pending.
+# LacagemArt — LIVEON Engine continuity
+- Branch: fix/lacagemart-liveon-engine; path previews/lacagemart; protected main and demo/lacagemart-reborn.
+- Parent checkpoint: 1a5042324915d077471d6978045c6dcdfef96dda.
+- Verified previous QA: demo/lacagemart-reborn ef0a6d397d8da63b6b07d56867304525446525b0; run 52172025561 success (three GLB models, browser controls, six viewport widths). No visual approval.
+- Root cause in published baseline: GLTFLoader lacks EXT_meshopt_compression and KHR_texture_basisu support for supplied motorcycle model.
+- Source of reusable engine: factory/reference/experience.html and catalog.html; exact SoundMotion and gesture gating, critically damped spring, three-scene cinematic narrative, separate interactive atelier; not a Brasita clone.
+- Next: migrate verified 3D atelier, local pinned Three.js decoders, adapt actual reusable engine, run isolated QA and inspect result before deploying.
+- Existing GLBs preserved, no new purchases. Wheel license not yet verified. No generated companion assets, physical iOS QA or aesthetic approval.
+- Published URL (old version): https://oracledigitalpt-design.github.io/liveon-engine-test./lacagemart/
+- Update 2026-12-27.
