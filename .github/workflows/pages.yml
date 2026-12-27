@@ -181,6 +181,29 @@ jobs:
            assert (p/'food'/f'{name}.webp').is_file(), name
           assert (p/'fonts/type.css').is_file()
           PY
+      - name: Include isolated Beach Pizza Cascais preview
+        run: |
+          mkdir -p dist/beach-pizza
+          cp -a previews/beach-pizza/. dist/beach-pizza/
+          cp -a dist/food dist/catalog-assets dist/beach-pizza/
+          cp -a previews/brasita/fonts dist/beach-pizza/
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          p=Path('dist/beach-pizza')
+          for size in (192,512):
+           im=Image.new('RGB',(size,size),'#559f90')
+           d=ImageDraw.Draw(im)
+           font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(size*.145))
+           d.text((size/2,size*.43),'BEACH',font=font,fill='#fff1d8',anchor='mm')
+           d.text((size/2,size*.60),'PIZZA',font=font,fill='#fff1d8',anchor='mm')
+           im.save(p/f'icon-{size}.png')
+          for name in ('margherita','pepperoni','portuguesa','frango','quatro-queijos'):
+           assert (p/'catalog-assets'/f'{name}.webp').is_file(), name
+          for name in ('basil','tomato','mozzarella','pepperoni'):
+           assert (p/'food'/f'{name}.webp').is_file(), name
+          assert (p/'fonts/type.css').is_file()
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
