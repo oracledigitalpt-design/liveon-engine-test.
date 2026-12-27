@@ -1,0 +1,61 @@
+{
+  "scenes": [
+    [
+      "PIZZA",
+      "Fogo. Sabor.",
+      "Pepperoni, mozzarella e manjericão.",
+      "radial-gradient(ellipse at 60% 48%,#ffb74b,#dc4911)",
+      "pizza",
+      [
+        "pepperoni",
+        "basil",
+        "tomato",
+        "mozzarella"
+      ]
+    ],
+    [
+      "FRIES",
+      "Golden crunch.",
+      "Crocantes por fora.",
+      "radial-gradient(ellipse at 60% 48%,#f44c40,#9b071e)",
+      "fries",
+      [
+        "fry1",
+        "fry2",
+        "potato",
+        "fry3"
+      ]
+    ],
+    [
+      "SHAKE",
+      "Chocolate overload.",
+      "Uma dose de indulgência.",
+      "radial-gradient(ellipse at 60% 48%,#a66a42,#35140e)",
+      "milkshake",
+      [
+        "ice",
+        "chocolate",
+        "cream",
+        "cocoa"
+      ]
+    ]
+  ],
+  "items": [
+    [
+      "Margherita",
+      "A clássica italiana.",
+      "Tomate, mozzarella e manjericão.",
+      1090,
+      "margherita",
+      "#ffffff"
+    ],
+    [
+      "Pepperoni",
+      "Intensa e generosa.",
+      "Pepperoni e mozzarella.",
+      1290,
+      "pepperoni",
+      "#ffffff"
+    ]
+  ]
+}
