@@ -57,5 +57,135 @@
       "pepperoni",
       "#ffffff"
     ]
+  ],
+  "brand": "Demonstração gastronómica",
+  "intro": [
+    "DESCOBRE",
+    "O SABOR",
+    "À TUA MESA."
+  ],
+  "closing": [
+    "ESCOLHE",
+    "A TUA",
+    "PRÓXIMA REFEIÇÃO."
+  ],
+  "words": [
+    [
+      "HOT",
+      "SLICE"
+    ],
+    [
+      "GOLDEN",
+      "CRUNCH"
+    ],
+    [
+      "CHOCOLATE",
+      "SHAKE"
+    ]
+  ],
+  "stories": [
+    [
+      "Uma fatia de prazer.",
+      "Descobre os sabores da nossa seleção.",
+      "Escolhe a tua favorita."
+    ],
+    [
+      "O lado crocante.",
+      "Completa a tua refeição.",
+      "Descobre os acompanhamentos."
+    ],
+    [
+      "Um final doce.",
+      "Saboreia uma pausa cremosa.",
+      "Explora as bebidas."
+    ]
+  ],
+  "editorial": [
+    [
+      [
+        "Descobre",
+        "Uma seleção de pizzas."
+      ],
+      [
+        "Saboreia",
+        "Uma seleção de pizzas."
+      ],
+      [
+        "Escolhe",
+        "Uma seleção de pizzas."
+      ],
+      [
+        "Explora",
+        "Uma seleção de pizzas."
+      ],
+      [
+        "Combina",
+        "Uma seleção de pizzas."
+      ],
+      [
+        "Desfruta",
+        "Uma seleção de pizzas."
+      ]
+    ],
+    [
+      [
+        "Descobre",
+        "Uma seleção de acompanhamentos."
+      ],
+      [
+        "Saboreia",
+        "Uma seleção de acompanhamentos."
+      ],
+      [
+        "Escolhe",
+        "Uma seleção de acompanhamentos."
+      ],
+      [
+        "Explora",
+        "Uma seleção de acompanhamentos."
+      ],
+      [
+        "Combina",
+        "Uma seleção de acompanhamentos."
+      ],
+      [
+        "Desfruta",
+        "Uma seleção de acompanhamentos."
+      ]
+    ],
+    [
+      [
+        "Descobre",
+        "Uma seleção de bebidas."
+      ],
+      [
+        "Saboreia",
+        "Uma seleção de bebidas."
+      ],
+      [
+        "Escolhe",
+        "Uma seleção de bebidas."
+      ],
+      [
+        "Explora",
+        "Uma seleção de bebidas."
+      ],
+      [
+        "Combina",
+        "Uma seleção de bebidas."
+      ],
+      [
+        "Desfruta",
+        "Uma seleção de bebidas."
+      ]
+    ]
+  ],
+  "productHeadings": [
+    "A essência italiana",
+    "Intensidade em cada fatia"
+  ],
+  "preparation": [
+    "",
+    ""
   ]
 }
