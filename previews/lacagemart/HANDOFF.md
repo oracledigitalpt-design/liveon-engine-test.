@@ -1,0 +1,1 @@
+LIVEON experimental adaptation: actual three GLBs retained. Reused SoundMotion functions from factory/reference/experience.html, editorial typography, gesture-started three-scene sequence and 3D orbit. Parent 447d73a2c92bf0e6deac494cc7399190bfddf44b. Browser QA, branding verification, decals and interior mapping pending. No production approval.
