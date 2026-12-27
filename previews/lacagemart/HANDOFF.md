@@ -1,10 +1,13 @@
-# LacagemArt — LIVEON Engine continuity
+# LacagemArt — LIVEON Engine R1
 - Branch: fix/lacagemart-liveon-engine; path previews/lacagemart; protected main and demo/lacagemart-reborn.
-- Parent checkpoint: 1a5042324915d077471d6978045c6dcdfef96dda.
-- Verified previous QA: demo/lacagemart-reborn ef0a6d397d8da63b6b07d56867304525446525b0; run 52172025561 success (three GLB models, browser controls, six viewport widths). No visual approval.
+- Parent checkpoint: 1a5042324915d077471d6978045c6dcdfef96dda. Latest functional packaging checkpoint: 79d980c74aea87b88c6aadc3bbafc588ff486c0d.
+- Previous verified QA: demo/lacagemart-reborn ef0a6d397d8da63b6b07d56867304525446525b0; run 52172025561 success (three GLB models, browser controls, six viewport widths). No visual approval.
 - Root cause in published baseline: GLTFLoader lacks EXT_meshopt_compression and KHR_texture_basisu support for supplied motorcycle model.
-- Source of reusable engine: factory/reference/experience.html and catalog.html; exact SoundMotion and gesture gating, critically damped spring, three-scene cinematic narrative, separate interactive atelier; not a Brasita clone.
-- Next: migrate verified 3D atelier, local pinned Three.js decoders, adapt actual reusable engine, run isolated QA and inspect result before deploying.
-- Existing GLBs preserved, no new purchases. Wheel license not yet verified. No generated companion assets, physical iOS QA or aesthetic approval.
-- Published URL (old version): https://oracledigitalpt-design.github.io/liveon-engine-test./lacagemart/
+- Core: factory/reference/experience.html; reused original SoundMotion synthesis, timing, gesture/momentum gating and critically damped spring in liveon-core.js. Adapted to real three-dimensional objects, not a Brasita clone.
+- Atelier: migrated previously tested material editor, model selection, texture retention/uniform lacquer, per-zone color/intensity/finish, compare/reset, camera views, configuration and image export. No new promises of paint-zone segmentation.
+- Assets: retained original GLB files in this path. Added asset-manifest.json. No generated photographic companions, wheel license not verified. Local Bodoni Moda/DM Sans/Barlow Condensed fonts reused.
+- Build: .github/workflows/pages.yml packages the LacagemArt path only with pinned Three.js 0.169.0, local Meshopt/KTX2 decoder resources, source modules, manifest, version.json and icons. No additional paid services. No offline service worker.
+- QA: isolated workflow .github/workflows/lacagemart-qa.yml. Browser run 52188059563 started against cf55bf682be12b970201eae52874eca5edeb4997; syntax and GLB binary integrity passed, runtime results pending as of checkpoint. Covers 375/390/430/768/1280/1440, all models and controls, full cinematic sequence/replay/skip. Packaging changes after this run; actual Pages deployment must be verified.
+- Remaining: runtime QA, review captured screenshots, verify actual public preview and revision, physical iOS WebGL/SoundMotion test, visual approval. Full photographic asset gate not passed. No claim of production homologation.
+- Published URL (old version until deploy confirmed): https://oracledigitalpt-design.github.io/liveon-engine-test./lacagemart/
 - Update 2026-12-27.
