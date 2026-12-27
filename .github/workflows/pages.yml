@@ -157,6 +157,8 @@ jobs:
             h=h.replace('<script>',guard+'<script>',1)
             f.write_text(h)
           PY
+      - name: Include isolated Brasita preview
+        run: mkdir -p dist/brasita && cp -a previews/brasita/. dist/brasita/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
