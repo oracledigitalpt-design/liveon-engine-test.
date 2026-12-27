@@ -241,6 +241,12 @@ jobs:
             im.save(root/f'icon-{size}.png')
            assert (root/'index.html').is_file() and (root/'catalog.html').is_file()
           PY
+      - name: Package isolated M Cafe concept
+        run: |
+          mkdir -p /tmp/m-cafe-source dist/m-cafe-preview
+          curl -fsSL https://codeload.github.com/oracledigitalpt-design/take-a-break-liveon/tar.gz/b38c4f4778504837708bcc949b24fe9b414896e2 | tar -xz --strip-components=1 -C /tmp/m-cafe-source
+          cp -a /tmp/m-cafe-source/dist/. dist/m-cafe-preview/
+          python previews/m-cafe-preview/adapt.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

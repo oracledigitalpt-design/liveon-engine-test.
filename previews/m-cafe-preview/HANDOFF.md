@@ -1,0 +1,2 @@
+# M CAFÉ concept
+Pinned TAKE A BREAK source b38c4f4778504837708bcc949b24fe9b414896e2. Original untouched. Independent preview packaging, adapted menu selection and branding. Existing photos illustrative, not actual M CAFÉ. Pending: visual QA, complete menu descriptions, allergens, Start Your Way builder, new brand-specific photography. No real orders. Publication pending workflow. No additional costs.
