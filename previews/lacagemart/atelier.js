@@ -1,0 +1,26 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=id=>document.getElementById(id), products=[['Capacete','motorcycle-helmet.glb'],['Mota','sport-motorcycle-v1-lod0.glb'],['Jante','wheel.glb']];
+let renderer,model,parts=[],active=0,token=0,comparison=false, audio;
+const status=$('status'), stage=$('stage');
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){status.textContent='WebGL indisponível neste dispositivo.';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.toneMapping=T.ACESFilmicToneMapping;stage.append(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,1,.01,100),orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.enablePan=false;
+const pm=new T.PMREMGenerator(renderer),room=new RoomEnvironment();scene.environment=pm.fromScene(room,.04).texture;room.dispose();pm.dispose();
+scene.add(new T.HemisphereLight(0xffffff,0x444444,2));const light=new T.DirectionalLight(0xffffff,3);light.position.set(3,5,4);scene.add(light);
+new ResizeObserver(()=>{let w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(stage);
+function sound(){try{audio??=new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(220,t+.12);g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(audio.destination);o.start();o.stop(t+.16)}catch{}}
+function dispose(o){o.traverse(m=>{if(m.isMesh){m.geometry.dispose();[].concat(m.material).forEach(a=>a.dispose())}})}
+function sync(){let p=parts[+$('zone').value];if(p)$('color').value='#'+p.current.color.getHexString()}
+function renderMaterials(){for(const p of parts)p.material.copy(comparison?p.original:p.current)}
+async function load(i){let t=++token;status.textContent='A carregar '+products[i][0]+'…';try{let g=await new GLTFLoader().loadAsync(products[i][1]);if(t!==token){dispose(g.scene);return}if(model){scene.remove(model);dispose(model);parts.forEach(p=>{p.original.dispose();p.current.dispose()})}model=g.scene;parts=[];active=i;comparison=false;$('compare').textContent='Ver original';model.traverse(m=>{if(!m.isMesh)return;let arr=[].concat(m.material).map((a,j)=>{let b=a.clone();if(b.color&&'roughness'in b)parts.push({material:b,original:b.clone(),current:b.clone(),label:(m.name||'Malha')+' / '+(a.name||j+1)});return b});m.material=Array.isArray(m.material)?arr:arr[0]});const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),scale=2.8/Math.max(size.x,size.y,size.z);model.scale.multiplyScalar(scale);model.position.sub(center.multiplyScalar(scale));scene.add(model);camera.position.set(3,1.7,5);orbit.target.set(0,0,0);orbit.minDistance=2;orbit.maxDistance=12;orbit.update();$('zone').replaceChildren(...parts.map((p,j)=>new Option(p.label,j)));sync();$('name').textContent=products[i][0];$('word').textContent=products[i][0].toUpperCase();document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===i)));status.textContent=parts.length+' superfícies de material · pré-visualização experimental'}catch(e){if(t===token)status.textContent='Não foi possível carregar o modelo. Tente novamente.';console.error(e)}}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sound();load(+b.dataset.p)});$('zone').onchange=sync;
+$('color').oninput=e=>{let p=parts[+$('zone').value];if(p){p.current.color.set(e.target.value);comparison=false;$('compare').textContent='Ver original';renderMaterials()}};
+const finishes={mate:[.9,0],brilho:[.15,.1],metal:[.22,.95],satin:[.45,.25]};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{let p=parts[+$('zone').value];if(!p)return;[p.current.roughness,p.current.metalness]=finishes[b.dataset.f];comparison=false;$('compare').textContent='Ver original';renderMaterials();sound()});
+$('reset').onclick=()=>{parts.forEach(p=>p.current.copy(p.original));comparison=false;$('compare').textContent='Ver original';renderMaterials();sync();sound()};
+$('compare').onclick=()=>{comparison=!comparison;renderMaterials();$('compare').textContent=comparison?'Ver personalizado':'Ver original';sound()};
+$('export').onclick=()=>{if(!model)return;let data={produto:products[active][0],superficies:parts.map(p=>({zona:p.label,cor:'#'+p.current.color.getHexString(),rugosidade:p.current.roughness,metal:p.current.metalness}))};let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='lacagemart-configuracao.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+renderer.setAnimationLoop(()=>{orbit.update();renderer.render(scene,camera)});load(0);
