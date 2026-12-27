@@ -247,8 +247,31 @@ jobs:
           curl -fsSL https://codeload.github.com/oracledigitalpt-design/take-a-break-liveon/tar.gz/b38c4f4778504837708bcc949b24fe9b414896e2 | tar -xz --strip-components=1 -C /tmp/m-cafe-source
           cp -a /tmp/m-cafe-source/dist/. dist/m-cafe-preview/
           python previews/m-cafe-preview/adapt.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Package isolated LacagemArt studio
-        run: mkdir -p dist/lacagemart && cp previews/lacagemart/index.html previews/lacagemart/*.glb dist/lacagemart/
+        run: |
+          mkdir -p dist/lacagemart/vendor/three/examples
+          cp previews/lacagemart/index.html previews/lacagemart/atelier.js previews/lacagemart/liveon-core.js previews/lacagemart/manifest.webmanifest previews/lacagemart/*.glb dist/lacagemart/
+          cp -a previews/brasita/fonts dist/lacagemart/
+          npm install --prefix /tmp/lacagemart-vendor --no-save --ignore-scripts --no-audit --no-fund three@0.169.0
+          cp -a /tmp/lacagemart-vendor/node_modules/three/build dist/lacagemart/vendor/three/
+          cp -a /tmp/lacagemart-vendor/node_modules/three/examples/jsm dist/lacagemart/vendor/three/examples/
+          printf '%s\n' '{"revision":"engine-r1"}' > dist/lacagemart/version.json
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          p=Path('dist/lacagemart')
+          for size in (192,512):
+              im=Image.new('RGB',(size,size),'#efeeeb')
+              d=ImageDraw.Draw(im)
+              font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(size*.28))
+              d.text((size/2,size/2),'LA.',font=font,fill='#1a1b1a',anchor='mm')
+              im.save(p/f'icon-{size}.png')
+          for f in ('index.html','atelier.js','liveon-core.js','manifest.webmanifest','version.json','motorcycle-helmet.glb','sport-motorcycle-v1-lod0.glb','wheel.glb','vendor/three/build/three.module.js','vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm','fonts/type.css'):
+              assert (p/f).is_file(), f
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
