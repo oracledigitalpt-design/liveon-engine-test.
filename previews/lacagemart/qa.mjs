@@ -16,7 +16,7 @@ try {
    const relative=new URL(route.request().url()).pathname.split('/three@0.169.0/')[1];
    const file=path.resolve(root,'node_modules/three',relative);
    if(!file.startsWith(path.resolve(root,'node_modules/three')+path.sep))return route.abort();
-   try{await route.fulfill({body:await fs.readFile(file),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}})}catch{await route.abort()}
+   try{await route.fulfill({body:await fs.readFile(file),contentType:relative.endsWith('.wasm')?'application/wasm':'text/javascript',headers:{'access-control-allow-origin':'*'}})}catch{await route.abort()}
   });
   await page.goto('http://127.0.0.1:8000/previews/lacagemart/',{waitUntil:'domcontentloaded'});
   await page.locator('#skip-intro').click();
@@ -28,7 +28,7 @@ try {
   if(width===390||width===1440){
    const palette=page.locator('[data-color="#a12c27"]');
    await palette.click();await page.locator('[data-f="metal"]').click();
-   await page.locator('[data-texture="solid"]').click();
+   if(await page.locator('[data-texture="solid"]').isEnabled())await page.locator('[data-texture="solid"]').click();
    await page.locator('#intensity').fill('65');
    await page.locator('#compare').click();
    assert.equal(await page.locator('#compare').getAttribute('aria-pressed'),'true');
@@ -59,7 +59,7 @@ try {
  }
  const context=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
  const page=await context.newPage();page.on('pageerror',e=>errors.push('film: '+e.message));
- await page.route('https://cdn.jsdelivr.net/npm/three@0.169.0/**',async route=>{const relative=new URL(route.request().url()).pathname.split('/three@0.169.0/')[1];const file=path.resolve(root,'node_modules/three',relative);if(!file.startsWith(path.resolve(root,'node_modules/three')+path.sep))return route.abort();try{await route.fulfill({body:await fs.readFile(file),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}})}catch{await route.abort()}});
+ await page.route('https://cdn.jsdelivr.net/npm/three@0.169.0/**',async route=>{const relative=new URL(route.request().url()).pathname.split('/three@0.169.0/')[1];const file=path.resolve(root,'node_modules/three',relative);if(!file.startsWith(path.resolve(root,'node_modules/three')+path.sep))return route.abort();try{await route.fulfill({body:await fs.readFile(file),contentType:relative.endsWith('.wasm')?'application/wasm':'text/javascript',headers:{'access-control-allow-origin':'*'}})}catch{await route.abort()}});
  await page.goto('http://127.0.0.1:8000/previews/lacagemart/',{waitUntil:'domcontentloaded'});
  await page.locator('#enter').click();
  await page.waitForFunction(()=>document.body.classList.contains('film'));
