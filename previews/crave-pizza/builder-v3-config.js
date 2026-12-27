@@ -1,5 +1,5 @@
 /* CRAVE PIZZA illustrative configuration; independent of the renderer */
-(function(g){const schema={brand:'Crave Pizza',product:'Pizza personalizada',baseCents:790,groups:[
+(function(g){const schema={brand:'Crave Pizza',product:'Pizza personalizada',baseCents:790,defaultSize:'M',sizes:[{id:'S',label:'Pequena',cents:690,scale:.72},{id:'M',label:'Média',cents:790,scale:.84},{id:'L',label:'Grande',cents:990,scale:.94},{id:'XL',label:'Extra grande',cents:1190,scale:1}],groups:[
 {id:'base',title:'A base perfeita.',hint:'Escolhe a massa da tua pizza.',tab:'Massa',mode:'single',options:[['classic','Tradicional',0,'#e7b879'],['thin','Fina e crocante',50,'#c99358'],['thick','Alta e fofa',100,'#edc68d']]},
 {id:'sauce',title:'O sabor começa aqui.',hint:'O molho espalha-se sobre a massa.',tab:'Molho',mode:'single',optional:true,options:[['tomato','Tomate italiano',0,'#a62d17'],['white','Alho e creme',80,'#f1dfb1'],['bbq','Barbecue',80,'#73301d']]},
 {id:'cheese',title:'Mais queijo, por favor.',hint:'Escolhe o queijo que dá vida à receita.',tab:'Queijo',mode:'multi',options:[['mozzarella','Mozzarella',0,'#f5e1b0'],['cheddar','Cheddar',90,'#e9a23c'],['gouda','Gouda',90,'#f2ce79']]},
