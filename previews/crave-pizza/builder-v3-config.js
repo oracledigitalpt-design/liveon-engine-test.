@@ -5,4 +5,4 @@
 {id:'cheese',title:'Mais queijo, por favor.',hint:'Escolhe o queijo que dá vida à receita.',tab:'Queijo',mode:'multi',options:[['mozzarella','Mozzarella',0,'#f5e1b0'],['cheddar','Cheddar',90,'#e9a23c'],['gouda','Gouda',90,'#f2ce79']]},
 {id:'toppings',title:'Agora, a tua assinatura.',hint:'Adiciona ou retira os teus ingredientes favoritos.',tab:'Ingredientes',mode:'multi',options:[['pepperoni','Pepperoni',150,'#a82a21'],['basil','Manjericão',70,'#37802d'],['tomato','Tomate fresco',80,'#d94b32'],['onion','Cebola roxa',70,'#b17bb1'],['mushroom','Cogumelos',100,'#b19b7e'],['olive','Azeitonas',90,'#393b29'],['pepper','Pimento',80,'#d9a333'],['chicken','Frango',170,'#ce9e63'],['ham','Fiambre',140,'#d99187'],['corn','Milho',70,'#f1c74a']]}]};
 
-for(const group of schema.groups)for(const o of group.options)o[4]='builder-v3-assets/'+(group.id==='toppings'?'topping':group.id)+'-'+o[0]+'.png';g.CraveBuilderConfig=schema;})(window);
+for(const group of schema.groups)for(const o of group.options)o[4]='builder-v3-art/'+(group.id==='toppings'?'topping':group.id)+'-'+o[0]+'.png';g.CraveBuilderConfig=schema;})(window);

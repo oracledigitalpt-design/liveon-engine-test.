@@ -1,0 +1,19 @@
+{
+  "revision": "3.5",
+  "source": "Original procedural raster illustrations; improved material shading, independent transparent sprites, no finished pizza photograph",
+  "assets": {
+    "base": 3,
+    "sauce": 3,
+    "cheese": 3,
+    "toppings": 10
+  },
+  "resolution": {
+    "base": 448,
+    "sauce": 352,
+    "cheese": 144,
+    "toppings": 160
+  },
+  "format": "indexed PNG with alpha tRNS",
+  "preserved": "builder-v3-assets and all previous commits",
+  "limitations": "Not ImageGen or photography; visual review and device QA required."
+}
