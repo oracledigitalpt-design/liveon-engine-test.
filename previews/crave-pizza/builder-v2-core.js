@@ -1,0 +1,4 @@
+/* LIVEON Builder Core — v2 experimental, reusable price model */
+(function(g){'use strict';function createModel(config){const selected={};for(const g of config.groups)selected[g.id]=g.mode==='single'?g.options[0][0]:[];return {selected,choose(g,id){if(!g.options.some(o=>o[0]===id))return;if(g.mode==='single')selected[g.id]=id;else{const a=selected[g.id],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}},active(g,id){return g.mode==='single'?selected[g.id]===id:selected[g.id].includes(id)},order(){const opts=config.groups.flatMap(g=>g.options.filter(o=>this.active(g,o[0])));return {name:config.product+' — '+opts.map(o=>o[1]).join(', '),detail:opts.map(o=>o[1]).join(' · '),unitCents:config.baseCents+opts.reduce((s,o)=>s+o[2],0),quantity:1}},reset(){for(const g of config.groups)selected[g.id]=g.mode==='single'?g.options[0][0]:[]}}}
+
+g.LiveonBuilderCore={createModel,version:'2.0.0'};})(window);

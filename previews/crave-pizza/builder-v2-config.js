@@ -1,0 +1,8 @@
+/* CRAVE PIZZA illustrative configuration; independent of the renderer */
+(function(g){const schema={brand:'Crave Pizza',product:'Pizza personalizada',baseCents:790,groups:[
+{id:'base',title:'A base perfeita.',hint:'Escolhe a massa da tua pizza.',tab:'Massa',mode:'single',options:[['classic','Tradicional',0,'#e7b879'],['thin','Fina e crocante',50,'#c99358'],['thick','Alta e fofa',100,'#edc68d']]},
+{id:'sauce',title:'O sabor começa aqui.',hint:'O molho espalha-se sobre a massa.',tab:'Molho',mode:'single',options:[['tomato','Tomate italiano',0,'#a62d17'],['white','Alho e creme',80,'#f1dfb1'],['bbq','Barbecue',80,'#73301d']]},
+{id:'cheese',title:'Mais queijo, por favor.',hint:'Escolhe o queijo que dá vida à receita.',tab:'Queijo',mode:'single',options:[['mozzarella','Mozzarella',0,'#f5e1b0','food/mozzarella.webp'],['cheddar','Cheddar',90,'#e9a23c'],['gouda','Gouda',90,'#f2ce79']]},
+{id:'toppings',title:'Agora, a tua assinatura.',hint:'Adiciona ou retira os teus ingredientes favoritos.',tab:'Ingredientes',mode:'multi',options:[['pepperoni','Pepperoni',150,'#a82a21','food/pepperoni.webp'],['basil','Manjericão',70,'#37802d','food/basil.webp'],['tomato','Tomate fresco',80,'#d94b32','food/tomato.webp'],['onion','Cebola roxa',70,'#b17bb1','builder-v2-assets/onion.webp'],['mushroom','Cogumelos',100,'#b19b7e'],['olive','Azeitonas',90,'#393b29'],['pepper','Pimento',80,'#d9a333'],['chicken','Frango',170,'#ce9e63'],['ham','Fiambre',140,'#d99187'],['corn','Milho',70,'#f1c74a']]}]};
+
+g.CraveBuilderConfig=schema;})(window);

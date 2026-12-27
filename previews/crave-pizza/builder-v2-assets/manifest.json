@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "status": "experimental; no visual approval",
+  "offering": "illustrative CRAVE configuration, no real menu or ordering",
+  "base": {
+    "path": "catalog-assets/quatro-queijos.webp",
+    "source": "existing CRAVE catalog photo, existing workflow alpha export",
+    "usage": "reused photographic base; sauce and cheese are color approximations, not new independent photographs"
+  },
+  "ingredients": [
+    {
+      "id": "pepperoni",
+      "path": "food/pepperoni.webp"
+    },
+    {
+      "id": "basil",
+      "path": "food/basil.webp"
+    },
+    {
+      "id": "tomato",
+      "path": "food/tomato.webp"
+    },
+    {
+      "id": "onion",
+      "path": "builder-v2-assets/onion.webp",
+      "source": "existing Brasita onion cutout copied by immutable Git blob"
+    }
+  ],
+  "fallback": [
+    "mushroom",
+    "olive",
+    "pepper",
+    "chicken",
+    "ham",
+    "corn"
+  ],
+  "limitation": "New dedicated photographic assets for 3 doughs, 3 sauces, 3 cheeses and 6 toppings not integrated; existing alpha assets not newly visually validated. All photos illustrative. Browser QA pending.",
+  "safety": "V1 and Receipt unchanged. Independent URL. Simulated checkout."
+}
