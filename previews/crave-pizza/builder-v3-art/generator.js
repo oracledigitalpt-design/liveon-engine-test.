@@ -10,15 +10,15 @@ for(const [id,rim,base,seed] of [['classic',.15,[229,216,190],11],['thin',.09,[2
 assets['base-'+id]=raster(448,(x,y,n)=>{const a=Math.atan2(y,x),r=Math.hypot(x,y),outline=.905+.012*Math.sin(5*a+.7)+.007*Math.sin(13*a)+.008*Math.sin(3*a+1),d=r-outline,inner=outline-rim+.017*Math.sin(9*a+.4),w=r-inner,t=clamp(w/rim),ridge=bell((w-rim*.47)/(rim*.37)),grain=tex(x,y,seed),fold=noise(x*12,y*12,seed+21),fine=noise(x*115,y*115,seed+19);
 let c=shade(base,(grain-.5)*36+(fold-.5)*21+(fine-.5)*13);
 const light=(-x-y)*.5,depth=bell(w/.022),outer=clamp((r-(outline-.023))/.023);
-c=shade(c,ridge*(20+light*25)-depth*(17+Math.max(0,light)*12)-outer*(29-light*13));
+c=shade(c,ridge*(28+light*38)-depth*(17+Math.max(0,light)*12)-outer*(29-light*13));
 const wrinkles=Math.sin(r*115+a*8+noise(x*10,y*10,seed+2)*7);
 c=shade(c,wrinkles*4*bell((w-rim*.15)/(.03+rim*.09)));
 const flour=noise(x*49,y*49,seed+7);c=color(c,[254,247,233],clamp((flour-.55)*1.6)*.60);
 const blister=noise(x*36,y*36,seed+13);if(r>inner-.01&&blister>.73)c=color(c,[187,144,101],clamp((blister-.73)*2.1)*.52);
-const pore=noise(x*97,y*97,seed+10);if(pore<.18)c=shade(c,-18*(.18-pore)/.18);
+const pore=noise(x*97,y*97,seed+10);if(pore<.28)c=shade(c,-37*(.28-pore)/.28); c=shade(c,(noise(x*180,y*180,seed+88)-.5)*12);
 return [...c,255*edge(d,n*.5)]});}
 for(const [id,base,hi,seed] of [['tomato',[143,25,11],[247,94,34],40],['white',[218,200,156],[255,245,219],50],['bbq',[96,35,22],[167,83,42],60]]){
-assets['sauce-'+id]=raster(352,(x,y,n)=>{const r=Math.hypot(x,y),a=Math.atan2(y,x),outline=.91+.013*Math.sin(9*a)+.009*Math.sin(17*a+2),k=tex(x,y,seed),sp=Math.sin(r*34-a*1.9+(noise(x*5,y*5,seed)-.5)*1.3);let c=color(base,hi,clamp(.24+(k-.5)*1.1+sp*.29));c=shade(c,Math.max(0,sp-.73)*74*clamp(.7-x*.3-y*.25)+(noise(x*75,y*75,seed+9)-.5)*13);if(noise(x*46,y*46,seed+11)<.18)c=shade(c,-23);if(id==='tomato'&&noise(x*42,y*42,seed+12)>.73)c=color(c,[255,149,67],.27);if(id==='tomato'&&hash(Math.floor(x*150),Math.floor(y*150),seed)>.985)c=color(c,[237,181,104],.65);return [...c,255*edge(r-outline,n*.5)]});}
+assets['sauce-'+id]=raster(352,(x,y,n)=>{const r=Math.hypot(x,y),a=Math.atan2(y,x),outline=.91+.013*Math.sin(9*a)+.009*Math.sin(17*a+2),k=tex(x,y,seed),sp=Math.sin(r*34-a*1.9+(noise(x*5,y*5,seed)-.5)*5.5+noise(x*13,y*13,seed+5)*1.8);let c=color(base,hi,clamp(.24+(k-.5)*1.1+sp*.17));c=shade(c,Math.max(0,sp-.73)*40*clamp(.7-x*.3-y*.25)+(noise(x*75,y*75,seed+9)-.5)*13);if(noise(x*46,y*46,seed+11)<.18)c=shade(c,-23);if(id==='tomato'&&noise(x*42,y*42,seed+12)>.73)c=color(c,[255,149,67],.27);if(id==='tomato'&&hash(Math.floor(x*150),Math.floor(y*150),seed)>.985)c=color(c,[237,181,104],.65);return [...c,255*edge(r-outline,n*.5)]});}
 for(const [id,base,seed] of [['mozzarella',[247,239,216],71],['cheddar',[239,156,40],72],['gouda',[244,211,131],73]]){
 assets['cheese-'+id]=raster(144,(x,y,n)=>{let best=1,c=[0,0,0];for(let j=0;j<5;j++){const a=[-.48,.45,1.0,-.8,.12][j],cx=[-.27,.24,.14,-.38,.26][j],cy=[-.30,-.20,.31,.25,.02][j],u=(x-cx)*Math.cos(a)+(y-cy)*Math.sin(a),v=-(x-cx)*Math.sin(a)+(y-cy)*Math.cos(a),q=ell(u,v,.46,.085+.014*j)+.045*Math.sin(u*19+j);if(q<best){best=q;c=shade(base,(tex(x*2,y*2,seed+j)-.5)*22+16-39*clamp((v+.075)/.15)+12*bell((v+.04)/.025));}}return [...c,255*edge(best,n*.11)]});}
 const toppings=['pepperoni','basil','tomato','onion','mushroom','olive','pepper','chicken','ham','corn'];
@@ -33,7 +33,7 @@ else if(id==='pepper'){const rr=Math.hypot(x*.86,y*1.1);d=Math.max(rr-.77,.51-rr
 else if(id==='chicken'){d=ell(x,y,.75,.49)+.13*Math.sin(a*5)+.07*Math.sin(a*11);c=shade([196,145,88],(k-.5)*66+18+12*(-x-y)+10*Math.sin(x*49+y*8));if(Math.sin((x+y*.6)*21)>.84)c=shade(c,-55);c=color(c,[238,204,146],clamp((fine-.48)*.8));}
 else if(id==='ham'){d=ell(x,y,.76,.63)+.09*Math.sin(a*7);c=shade([216,133,132],(k-.5)*46+16*Math.sin(x*14+y*10+noise(x*4,y*4,seed)*4)+10*(-x-y));if(fine>.7)c=color(c,[245,195,174],.49);}
 else if(id==='corn'){d=ell(x,y,.55,.72)+.06*Math.sin(a*5);c=shade([244,180,38],(k-.5)*36+35*Math.max(0,-x-y)-17*clamp(r-.4));c=color(c,[255,223,105],Math.exp(-((x+.2)*(x+.2)+(y+.2)*(y+.2))/.08)*.75);}
-return [...c,255*edge(d,n*.35)]});}
+const micro=noise(x*110,y*110,seed+43), relief=noise(x*34-.025,y*34-.025,seed+44)-noise(x*34+.025,y*34+.025,seed+44); c=shade(c,(micro-.5)*24+relief*105); if(id==='mushroom'){const gill=Math.pow(Math.abs(Math.sin(Math.atan2(y+.16,x)*48+noise(x*12,y*12,seed)*2)),8);if(y>-.12&&y<.22)c=color(c,[103,70,48],gill*.65);c=shade(c,Math.sin(x*63+y*11)*4)} if(id==='tomato'){const gel=noise(x*19,y*19,seed+32);c=color(c,[255,180,112],Math.max(0,gel-.68)*1.5);c=shade(c,Math.max(0,micro-.82)*100)} if(id==='basil')c=shade(c,Math.sin(y*42+x*20)*3+Math.max(0,relief)*70); if(id==='pepperoni')c=shade(c,Math.max(0,micro-.75)*90); return [...c,255*edge(d,n*.35)]});}
 return assets}
 
 function png({n,data}){
