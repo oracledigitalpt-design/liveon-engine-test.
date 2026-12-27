@@ -159,6 +159,28 @@ jobs:
           PY
       - name: Include isolated Brasita preview
         run: mkdir -p dist/brasita && cp -a previews/brasita/. dist/brasita/
+      - name: Include isolated Crave Pizza portfolio preview
+        run: |
+          mkdir -p dist/crave-pizza
+          cp -a previews/crave-pizza/. dist/crave-pizza/
+          cp -a dist/food dist/catalog-assets dist/crave-pizza/
+          cp -a previews/brasita/fonts dist/crave-pizza/
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          p=Path('dist/crave-pizza')
+          for size in (192,512):
+           im=Image.new('RGB',(size,size),'#38100a')
+           d=ImageDraw.Draw(im)
+           font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(size*.24))
+           d.text((size/2,size/2),'CRAVE',font=font,fill='#fff3dc',anchor='mm')
+           im.save(p/f'icon-{size}.png')
+          for name in ('margherita','pepperoni','portuguesa','frango','quatro-queijos'):
+           assert (p/'catalog-assets'/f'{name}.webp').is_file(), name
+          for name in ('basil','tomato','mozzarella','pepperoni'):
+           assert (p/'food'/f'{name}.webp').is_file(), name
+          assert (p/'fonts/type.css').is_file()
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
