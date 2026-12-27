@@ -1,0 +1,38 @@
+{
+  "version": "3.0.0",
+  "status": "experimental",
+  "source": "Original procedural raster illustrations generated for this prototype; not photographs or ImageGen output.",
+  "perspective": "90 degrees",
+  "alpha": "RGBA PNG; 19 independent assets",
+  "initial": "dough only; no sauce or cheese preselected",
+  "assets": {
+    "base": [
+      "classic",
+      "thin",
+      "thick"
+    ],
+    "sauce": [
+      "tomato",
+      "white",
+      "bbq"
+    ],
+    "cheese": [
+      "mozzarella",
+      "cheddar",
+      "gouda"
+    ],
+    "topping": [
+      "pepperoni",
+      "basil",
+      "tomato",
+      "onion",
+      "mushroom",
+      "olive",
+      "pepper",
+      "chicken",
+      "ham",
+      "corn"
+    ]
+  },
+  "notes": "No finished-product images. Sprite generation source retained. PNG files are uncompressed DEFLATE, lazy-loaded by group; compression optimization and visual browser approval pending. Prices illustrative. No live orders."
+}

@@ -1,0 +1,28 @@
+function makeKit(){
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,S=t=>t*t*(3-2*t),bell=x=>Math.exp(-x*x);
+function hash(x,y,s){let h=Math.imul(x+131,374761393)^Math.imul(y+719,668265263)^Math.imul(s+19,1274126177);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295}
+function noise(x,y,s){const a=Math.floor(x),b=Math.floor(y),u=S(x-a),v=S(y-b);return mix(mix(hash(a,b,s),hash(a+1,b,s),u),mix(hash(a,b+1,s),hash(a+1,b+1,s),u),v)}
+function tex(x,y,s){return .48*noise(x*5,y*5,s)+.27*noise(x*19,y*19,s+1)+.16*noise(x*65,y*65,s+2)+.09*noise(x*170,y*170,s+3)}
+const shade=(c,k)=>c.map(v=>clamp(v+k,0,255)),color=(a,b,t)=>a.map((v,i)=>mix(v,b[i],clamp(t))),ell=(x,y,rx,ry)=>Math.hypot(x/rx,y/ry)-1,edge=(d,px)=>clamp(.5-d*px);
+function raster(n,fn){const data=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const q=fn((x+.5)/n*2-1,(y+.5)/n*2-1,n);const i=(y*n+x)*4;for(let j=0;j<4;j++)data[i+j]=Math.round(clamp(q[j],0,255))}return {n,data}}
+const assets={};
+for(const [id,rim,base,seed] of [['classic',.15,[230,199,151],11],['thin',.09,[216,180,128],21],['thick',.23,[237,209,166],31]]){
+assets['base-'+id]=raster(320,(x,y,n)=>{const a=Math.atan2(y,x),r=Math.hypot(x,y),outline=.905+.012*Math.sin(7*a+.7)+.009*Math.sin(13*a)+.008*Math.sin(3*a+1),d=r-outline,k=tex(x,y,seed),inner=outline-rim+.012*Math.sin(9*a),ring=bell((r-(inner+rim*.48))/(rim*.38)),es=clamp((r-(outline-.035))/.035);let c=shade(base,(k-.5)*53+ring*(12-14*(x+y))-27*es);c=color(c,[250,239,214],clamp((noise(x*34,y*34,seed+7)-.53)*2.1)*.52);const pore=noise(x*76,y*76,seed+10);if(pore<.19)c=shade(c,-25*(.19-pore)/.19);const blister=noise(x*29,y*29,seed+13);if(r>inner-.01&&blister>.73)c=color(c,[159,101,57],clamp((blister-.73)*2.5)*.67);c=shade(c,-bell((r-inner)/.027)*(12+10*(x+y)));return [...c,255*edge(d,n*.5)]});}
+for(const [id,base,hi,seed] of [['tomato',[157,36,19],[235,99,48],40],['white',[218,200,156],[255,245,219],50],['bbq',[96,35,22],[167,83,42],60]]){
+assets['sauce-'+id]=raster(280,(x,y,n)=>{const r=Math.hypot(x,y),a=Math.atan2(y,x),outline=.91+.013*Math.sin(9*a)+.009*Math.sin(17*a+2),k=tex(x,y,seed),sp=Math.sin(r*34-a*1.9+(noise(x*5,y*5,seed)-.5)*1.3);let c=color(base,hi,clamp(.24+(k-.5)*1.1+sp*.19));c=shade(c,Math.max(0,sp-.79)*36*clamp(.7-x*.3-y*.25)+(noise(x*75,y*75,seed+9)-.5)*23);if(noise(x*46,y*46,seed+11)<.18)c=shade(c,-23);if(id==='tomato'&&hash(Math.floor(x*150),Math.floor(y*150),seed)>.985)c=color(c,[237,181,104],.65);return [...c,255*edge(r-outline,n*.5)]});}
+for(const [id,base,seed] of [['mozzarella',[246,229,187],71],['cheddar',[238,154,45],72],['gouda',[244,206,113],73]]){
+assets['cheese-'+id]=raster(96,(x,y,n)=>{let best=1,c=[0,0,0];for(let j=0;j<5;j++){const a=[-.48,.45,1.0,-.8,.12][j],cx=[-.27,.24,.14,-.38,.26][j],cy=[-.30,-.20,.31,.25,.02][j],u=(x-cx)*Math.cos(a)+(y-cy)*Math.sin(a),v=-(x-cx)*Math.sin(a)+(y-cy)*Math.cos(a),q=ell(u,v,.46,.085+.014*j)+.045*Math.sin(u*19+j);if(q<best){best=q;c=shade(base,(tex(x*2,y*2,seed+j)-.5)*38+13-24*clamp((v+.075)/.15));}}return [...c,255*edge(best,n*.11)]});}
+const toppings=['pepperoni','basil','tomato','onion','mushroom','olive','pepper','chicken','ham','corn'];
+for(let index=0;index<toppings.length;index++){const id=toppings[index],seed=91+index*11;assets['topping-'+id]=raster(112,(x,y,n)=>{const r=Math.hypot(x,y),a=Math.atan2(y,x),k=tex(x,y,seed),fine=noise(x*48,y*48,seed+2);let d=1,c=[0,0,0];
+if(id==='pepperoni'){d=r-(.78+.018*Math.sin(a*7)+.013*Math.sin(a*13));c=shade([157,44,31],(k-.5)*74+12-20*clamp((r-.62)/.18));const speck=noise(x*37,y*37,seed+7);if(speck>.67)c=color(c,[235,191,139],clamp((speck-.67)*4.5));if(fine<.22)c=shade(c,-36);if(r>.72)c=shade(c,-12);}
+else if(id==='basil'){d=ell(x,y,.49,.87)+.06*Math.sin(y*18)+.035*Math.sin(a*7);c=shade([61,119,38],(k-.5)*85+12*(1-x-y));const vein=Math.exp(-Math.abs(x-.035*Math.sin(y*4))*39),branches=Math.exp(-Math.abs(Math.sin((y+Math.abs(x)*.92)*16))*10)*clamp(1-Math.abs(x)*1.7);c=color(c,[166,192,83],clamp(vein*.72+branches*.3));}
+else if(id==='tomato'){d=r-.8;c=shade([194,56,31],(k-.5)*52);c=color(c,[238,117,64],bell((r-.69)/.075)*.75);const seg=Math.abs(Math.sin(a*5+.3));if(r>.18&&r<.64&&seg>.34)c=color(c,[238,145,91],.32+fine*.27);if(r>.22&&r<.65&&seg>.55&&noise(x*27,y*27,seed+9)>.71)c=color(c,[250,214,155],.85);}
+else if(id==='onion'){const rr=Math.hypot(x*.94,y*1.06),outer=.78+.018*Math.sin(a*7),inner=.52+.018*Math.cos(a*4);d=Math.max(rr-outer,inner-rr);c=color([125,62,133],[237,204,226],clamp(.25+.55*Math.pow(Math.sin((rr-inner)*39),2)+(k-.5)*.55));}
+else if(id==='mushroom'){const cap=ell(x,y+.21,.76,.53),stem=ell(x,y-.34,.27,.54);d=Math.min(cap,stem);c=cap<stem?shade([171,144,111],(k-.5)*68+13):shade([227,209,175],(k-.5)*48);if(cap<stem&&y>.02)c=color(c,[108,74,56],.3+.3*Math.pow(Math.sin(a*25),2));}
+else if(id==='olive'){const rr=Math.hypot(x*.96,y*1.04);d=Math.max(rr-.72,.29-rr);c=shade([48,54,38],(k-.5)*58+20*Math.max(0,-x-y)-15*bell((rr-.3)/.1));}
+else if(id==='pepper'){const rr=Math.hypot(x*.86,y*1.1);d=Math.max(rr-.77,.51-rr,Math.cos(a-.7)-.72);c=shade([222,163,39],(k-.5)*66+25*Math.max(0,-x-y)-22*clamp((rr-.68)/.1));}
+else if(id==='chicken'){d=ell(x,y,.75,.49)+.13*Math.sin(a*5)+.07*Math.sin(a*11);c=shade([198,145,85],(k-.5)*80+22);if(Math.sin((x+y*.6)*21)>.84)c=shade(c,-41);c=color(c,[238,204,146],clamp((fine-.48)*.8));}
+else if(id==='ham'){d=ell(x,y,.76,.63)+.09*Math.sin(a*7);c=shade([205,126,126],(k-.5)*56+15*Math.sin(x*11+y*8));if(fine>.7)c=color(c,[245,195,174],.49);}
+else if(id==='corn'){d=ell(x,y,.55,.72)+.06*Math.sin(a*5);c=shade([239,178,38],(k-.5)*45+25*Math.max(0,-x-y));c=color(c,[255,223,105],Math.exp(-((x+.2)*(x+.2)+(y+.2)*(y+.2))/.08)*.75);}
+return [...c,255*edge(d,n*.35)]});}
+return assets}
