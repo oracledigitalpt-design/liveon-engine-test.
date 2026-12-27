@@ -61,3 +61,21 @@ button:focus-visible,a:focus-visible { outline:2px solid var(--brand); outline-o
  #stage .pizza-stage #photo{width:100%!important;left:0!important}
  #stage aside{padding-top:0!important}
 }
+
+/* REV03 — header controls occupy separate, collision-free zones */
+header{box-sizing:border-box!important}
+header .catalog-home{min-width:0;flex:1}
+header #basket{flex:none;min-width:44px}
+@media(max-width:760px){
+ header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 6vw!important;min-height:64px;height:auto!important}
+ header .catalog-home{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0!important;align-items:start}
+ header .catalog-wordmark{display:block;font-size:clamp(24px,7vw,34px)!important;line-height:1.12!important}
+ header #replay{display:flex!important;min-height:32px!important;font-size:12px!important;line-height:1.2!important;justify-self:start}
+ header #replay svg{width:14px;height:14px;flex:none}
+ header #basket{justify-self:end;align-self:center;margin:0!important;padding:8px!important;gap:4px}
+ #stage{padding-top:8px!important}
+ #stage #word{width:100%!important;max-width:100%!important;overflow-wrap:normal!important;text-wrap:balance!important;line-height:1.1!important}
+ #stage .pizza-stage{height:clamp(190px,36dvh,350px)!important}
+ #stage aside{gap:4px 12px!important}
+ #stage #price{font-size:clamp(32px,9vw,48px)!important}
+}
