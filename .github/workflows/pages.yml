@@ -204,6 +204,43 @@ jobs:
            assert (p/'food'/f'{name}.webp').is_file(), name
           assert (p/'fonts/type.css').is_file()
           PY
+      - name: Package independent portfolio
+        run: |
+          mkdir -p dist/bruto dist/dirt-bite dist/mare-pizza
+          curl -fsSL https://codeload.github.com/oracledigitalpt-design/brasita-brasa-preview/tar.gz/8fef25af60ec22f8d74f9e8aadd9e8d1bc91aeb1 | tar -xz --strip-components=1 -C dist/bruto
+          curl -fsSL https://codeload.github.com/oracledigitalpt-design/true-munchies-preview/tar.gz/38c363dd80bb38c902a41fd372905f8e5f6b83da | tar -xz --strip-components=1 -C dist/dirt-bite
+          cp -a dist/beach-pizza/. dist/mare-pizza/
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          for slug,old,brand,color in [('bruto','brasita','Bruto','#702a1e'),('mare-pizza','beach pizza','Maré Pizza','#559f90'),('dirt-bite','true munchies','Dirt Bite','#3b2420')]:
+           root=Path('dist')/slug
+           (root/'README.md').unlink(missing_ok=True)
+           for p in root.iterdir():
+            if p.suffix not in ('.html','.js','.css','.webmanifest','.json'): continue
+            s=p.read_text()
+            s=re.sub(r'<a\b[^>]*href="(?:https?://|tel:|mailto:)[^"]*"[^>]*>.*?</a>','',s,flags=re.I|re.S)
+            s=re.sub(r'Na Alma Veg, Rua João da Silva 109, Carcavelos','Feito artesanalmente',s,flags=re.I)
+            s=re.sub(r'Marina de Cascais · Desde 1997','Pizzaria artesanal',s,flags=re.I)
+            s=re.sub(r'Lumiar, Lisboa|Carcavelos, Lisboa|no Lumiar|em Carcavelos|· CARCAVELOS|· CASCAIS','',s,flags=re.I)
+            s=re.sub(r'\+351[\s\d]{9,15}|truemunchiess@gmail\.com','',s,flags=re.I)
+            s=re.sub(re.escape(old),lambda m:brand.upper() if m[0].isupper() else brand.lower() if m[0].islower() else brand,s,flags=re.I)
+            for a,b in [('trueMunchies','dirtBite'),('true-munchies','dirt-bite'),('beach-pizza','mare-pizza'),('La Huerta Parrillera','Verde Bruto'),('La Clásica','Bruto Original'),('La Parrillera','Bruto Fogo'),('El Pastor','Bruto Borrego'),('>tm.</','>db.</')]:
+             s=s.replace(a,b)
+            s=re.sub(r'Demonstração independente · (Imagens ilustrativas|Menu ilustrativo)','Original by PLUGUZ',s,flags=re.I)
+            s=s.replace('Demonstração independente · Nenhum pedido real será enviado.','Nenhum pedido real será enviado.')
+            s=re.sub(r'Demonstração independente · Seleção da ementa · Disponibilidade e valores sujeitos a confirmação pela [^.]+\.','Original by PLUGUZ',s)
+            s=s.replace('Preços e menu ilustrativos · Demonstração de portfólio','Original by PLUGUZ')
+            p.write_text(s)
+           for size in (192,512):
+            im=Image.new('RGB',(size,size),color)
+            d=ImageDraw.Draw(im)
+            font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(size*.13))
+            d.text((size/2,size/2),brand.upper(),font=font,fill='#fff1d8',anchor='mm')
+            im.save(root/f'icon-{size}.png')
+           assert (root/'index.html').is_file() and (root/'catalog.html').is_file()
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
