@@ -183,6 +183,8 @@ jobs:
           PY
       - name: Package verified CRAVE R9 CC0 assets
         run: python previews/crave-pizza/r9-asset-pack.py dist/crave-pizza/r9-assets
+      - name: Package verified CRAVE R10 fixture and motion assets
+        run: python previews/crave-pizza/r10-asset-pack.py dist/crave-pizza/r10-assets
       - name: Include isolated Beach Pizza Cascais preview
         run: |
           mkdir -p dist/beach-pizza
