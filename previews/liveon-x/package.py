@@ -6,6 +6,12 @@ source=Path("previews/liveon-x")
 target=dist/"liveon-x"
 target.mkdir(parents=True,exist_ok=True)
 assets=target/"assets";assets.mkdir(exist_ok=True)
+thumbs=target/"thumbs";thumbs.mkdir(exist_ok=True)
+fonts=target/"fonts";fonts.mkdir(exist_ok=True)
+shutil.copy2(dist/"bruto/fonts/dm-sans-latin-wght-normal.woff2",fonts/"dm-sans-latin-wght-normal.woff2")
+ingredients=target/"ingredients";ingredients.mkdir(exist_ok=True)
+for name in ("mozzarella","pepperoni"):
+    shutil.copy2(dist/"food"/(name+".webp"),ingredients/(name+".webp"))
 products=json.loads((source/"products.json").read_text())
 for row in products:
     slug,path=row[0],row[4]
@@ -16,6 +22,8 @@ for row in products:
         im=im.crop(bbox);im.thumbnail((900,900),Image.Resampling.LANCZOS)
         im.save(assets/(slug+".webp"),"WEBP",quality=86,method=5)
         assert (assets/(slug+".webp")).stat().st_size>1000
+        im.thumbnail((260,260),Image.Resampling.LANCZOS)
+        im.save(thumbs/(slug+".webp"),"WEBP",quality=78,method=4)
 shutil.copy2(source/"index.html",target/"index.html")
 for size in (192,512):
     im=Image.new("RGB",(size,size),"#efede7")
