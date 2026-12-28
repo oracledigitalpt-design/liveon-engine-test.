@@ -159,45 +159,6 @@ jobs:
           PY
       - name: Include isolated Brasita preview
         run: mkdir -p dist/brasita && cp -a previews/brasita/. dist/brasita/
-      - name: Include isolated Crave Pizza portfolio preview
-        run: |
-          mkdir -p dist/crave-pizza
-          cp -a previews/crave-pizza/. dist/crave-pizza/
-          cp -a dist/food dist/catalog-assets dist/crave-pizza/
-          cp -a previews/brasita/fonts dist/crave-pizza/
-          python - <<'PY'
-          from PIL import Image, ImageDraw, ImageFont
-          from pathlib import Path
-          p=Path('dist/crave-pizza')
-          for size in (192,512):
-           im=Image.new('RGB',(size,size),'#38100a')
-           d=ImageDraw.Draw(im)
-           font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',int(size*.24))
-           d.text((size/2,size/2),'CRAVE',font=font,fill='#fff3dc',anchor='mm')
-           im.save(p/f'icon-{size}.png')
-          for name in ('margherita','pepperoni','portuguesa','frango','quatro-queijos'):
-           assert (p/'catalog-assets'/f'{name}.webp').is_file(), name
-          for name in ('basil','tomato','mozzarella','pepperoni'):
-           assert (p/'food'/f'{name}.webp').is_file(), name
-          assert (p/'fonts/type.css').is_file()
-          PY
-      - name: Package verified CRAVE R9 CC0 assets
-        run: python previews/crave-pizza/r9-asset-pack.py dist/crave-pizza/r9-assets
-      - name: Package verified CRAVE R10 fixture and motion assets
-        run: python previews/crave-pizza/r10-asset-pack.py dist/crave-pizza/r10-assets
-      - name: Install CRAVE photographic experience
-        run: |
-          curl -fsSL --retry 2 --max-time 90 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/ce5ec3b7-1a9a-4657-8d31-df18dcba95e1.zip' -o /tmp/crave-photo.zip
-          echo 'e89b4e7c8c52ded64d1a7c00777eebd23dd9bee2dc10405f4d7035c0730eb157  /tmp/crave-photo.zip' | sha256sum -c -
-          mkdir -p dist/crave-pizza/photo
-          unzip -q /tmp/crave-photo.zip -d dist/crave-pizza/photo
-          test -f dist/crave-pizza/photo/index.html
-          test -f dist/crave-pizza/photo/intro.html
-          test -f dist/crave-pizza/photo/builder.html
-          for name in entrada montra forno balcao margherita pepperoni portuguesa frango quatro-queijos; do test -s "dist/crave-pizza/photo/assets/$name.webp"; done
-          cp dist/crave-pizza/index.html dist/crave-pizza/index-legacy.html
-          printf '%s\n' '<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=photo/intro.html"><title>CRAVE</title></head><body><a href="photo/intro.html">Entrar na CRAVE</a><script>location.replace("photo/intro.html")</script></body></html>' > dist/crave-pizza/index.html
-          cp /tmp/crave-photo.zip dist/crave-pizza/photo/source.zip
       - name: Include isolated Beach Pizza Cascais preview
         run: |
           mkdir -p dist/beach-pizza
@@ -289,6 +250,8 @@ jobs:
           for f in ('index.html','atelier.js','liveon-core.js','manifest.webmanifest','version.json','motorcycle-helmet.glb','sport-motorcycle-v1-lod0.glb','wheel.glb','vendor/three/build/three.module.js','vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm','fonts/type.css'):
               assert (p/f).is_file(), f
           PY
+      - name: Replace CRAVE test slot with LIVEON X
+        run: python previews/liveon-x/package.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

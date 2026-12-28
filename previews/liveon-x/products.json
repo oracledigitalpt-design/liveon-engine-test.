@@ -1,0 +1,374 @@
+[
+  [
+    "latte",
+    "Latte Velvet",
+    "Bebidas",
+    350,
+    "m-cafe-preview/assets/latte.webp",
+    "Café suave, leite vaporizado e uma espuma sedosa.",
+    [
+      "Leite vegetal",
+      60
+    ]
+  ],
+  [
+    "milkshake",
+    "Chocolate Cloud",
+    "Bebidas",
+    490,
+    "food/milkshake.webp",
+    "Gelado cremoso, chocolate intenso e chantilly.",
+    [
+      "Chantilly extra",
+      50
+    ]
+  ],
+  [
+    "croissant",
+    "Croissants de chocolate",
+    "Pastelaria",
+    390,
+    "dirt-bite/catalog-assets/golden-puff.webp",
+    "Massa folhada dourada e recheio de chocolate.",
+    [
+      "Chocolate extra",
+      70
+    ]
+  ],
+  [
+    "classic",
+    "Original Smash",
+    "Hambúrgueres",
+    890,
+    "bruto/catalog-assets/clasica.webp",
+    "Hambúrguer suculento, queijo, rúcula e cebola roxa.",
+    [
+      "Queijo extra",
+      100
+    ]
+  ],
+  [
+    "fire",
+    "Brasa & Bacon",
+    "Hambúrgueres",
+    1090,
+    "bruto/catalog-assets/parrillera.webp",
+    "Carne grelhada, queijo fundido, bacon e pão brioche.",
+    [
+      "Bacon extra",
+      150
+    ]
+  ],
+  [
+    "garden",
+    "Garden Burger",
+    "Hambúrgueres",
+    990,
+    "bruto/catalog-assets/huerta.webp",
+    "Hambúrguer com folhas frescas, queijo e molho da casa.",
+    [
+      "Queijo extra",
+      100
+    ]
+  ],
+  [
+    "pastor",
+    "Pastor Burger",
+    "Hambúrgueres",
+    1090,
+    "bruto/catalog-assets/pastor.webp",
+    "Carne, queijo suave, verdes e pão artesanal.",
+    [
+      "Queijo extra",
+      100
+    ]
+  ],
+  [
+    "burger-brunch",
+    "Brunch Burger",
+    "Hambúrgueres",
+    1190,
+    "m-cafe-preview/assets/burger.webp",
+    "Hambúrguer artesanal acompanhado de batatas.",
+    [
+      "Molho extra",
+      60
+    ]
+  ],
+  [
+    "choripan",
+    "Choripán",
+    "Hambúrgueres",
+    790,
+    "bruto/catalog-assets/choripan.webp",
+    "Chouriço grelhado, ervas e pão tostado.",
+    [
+      "Molho extra",
+      60
+    ]
+  ],
+  [
+    "margherita",
+    "Margherita",
+    "Pizzas",
+    1090,
+    "catalog-assets/margherita.webp",
+    "Tomate, mozzarella e manjericão.",
+    [
+      "Mozzarella extra",
+      150
+    ]
+  ],
+  [
+    "pepperoni",
+    "Pepperoni",
+    "Pizzas",
+    1290,
+    "catalog-assets/pepperoni.webp",
+    "Pepperoni, tomate e queijo fundido.",
+    [
+      "Pepperoni extra",
+      180
+    ]
+  ],
+  [
+    "portuguesa",
+    "Portuguesa",
+    "Pizzas",
+    1390,
+    "catalog-assets/portuguesa.webp",
+    "Fiambre, ovo, cebola, azeitonas e ervilhas.",
+    [
+      "Mozzarella extra",
+      150
+    ]
+  ],
+  [
+    "frango",
+    "Frango cremoso",
+    "Pizzas",
+    1390,
+    "catalog-assets/frango.webp",
+    "Frango, queijo cremoso e ervas.",
+    [
+      "Frango extra",
+      180
+    ]
+  ],
+  [
+    "quatro",
+    "Quatro queijos",
+    "Pizzas",
+    1490,
+    "catalog-assets/quatro-queijos.webp",
+    "Uma combinação de quatro queijos.",
+    [
+      "Queijo extra",
+      150
+    ]
+  ],
+  [
+    "mini-pizza",
+    "Mini pizzas",
+    "Pastelaria",
+    490,
+    "dirt-bite/catalog-assets/mini-pizza.webp",
+    "Duas mini pizzas, ideais para partilhar.",
+    [
+      "Molho extra",
+      60
+    ]
+  ],
+  [
+    "pancakes",
+    "Pancakes & frutos",
+    "Brunch",
+    790,
+    "m-cafe-preview/assets/pancakes.webp",
+    "Panquecas fofas, frutos vermelhos e cobertura.",
+    [
+      "Frutos extra",
+      100
+    ]
+  ],
+  [
+    "tartare",
+    "Tártaro de legumes",
+    "Brunch",
+    890,
+    "m-cafe-preview/assets/tartare.webp",
+    "Legumes frescos e uma composição delicada.",
+    [
+      "Abacate extra",
+      120
+    ]
+  ],
+  [
+    "brunch",
+    "Brunch da casa",
+    "Brunch",
+    1090,
+    "dirt-bite/catalog-assets/brunch.webp",
+    "Seleção de pequenos sabores para começar o dia.",
+    [
+      "Molho extra",
+      60
+    ]
+  ],
+  [
+    "fries",
+    "Batatas crocantes",
+    "Acompanhamentos",
+    290,
+    "food/fries.webp",
+    "Batatas douradas e crocantes.",
+    [
+      "Molho extra",
+      60
+    ]
+  ],
+  [
+    "rustic-fries",
+    "Batatas rústicas",
+    "Acompanhamentos",
+    390,
+    "bruto/catalog-assets/batatas.webp",
+    "Batatas temperadas com um acabamento crocante.",
+    [
+      "Molho extra",
+      60
+    ]
+  ],
+  [
+    "cookie",
+    "Cookies artesanais",
+    "Sobremesas",
+    350,
+    "dirt-bite/catalog-assets/cookie.webp",
+    "Cookies de chocolate e frutos vermelhos.",
+    [
+      "Chocolate extra",
+      70
+    ]
+  ],
+  [
+    "alfajor",
+    "Alfajores",
+    "Sobremesas",
+    420,
+    "dirt-bite/catalog-assets/alfajor.webp",
+    "Bolachas recheadas com cobertura de chocolate.",
+    [
+      "Caramelo extra",
+      60
+    ]
+  ],
+  [
+    "trufa",
+    "Trufas",
+    "Sobremesas",
+    450,
+    "dirt-bite/catalog-assets/trufa.webp",
+    "Seleção de trufas artesanais.",
+    [
+      "Unidade extra",
+      100
+    ]
+  ],
+  [
+    "banoffee",
+    "Banoffee",
+    "Sobremesas",
+    490,
+    "dirt-bite/catalog-assets/banoffee.webp",
+    "Banana, caramelo e chantilly.",
+    [
+      "Caramelo extra",
+      60
+    ]
+  ],
+  [
+    "tarte-banoffee",
+    "Tartelete banoffee",
+    "Sobremesas",
+    420,
+    "dirt-bite/catalog-assets/tartelete-banoffee.webp",
+    "Tartelete de banana e caramelo.",
+    [
+      "Caramelo extra",
+      60
+    ]
+  ],
+  [
+    "passion",
+    "Maracujá",
+    "Sobremesas",
+    450,
+    "dirt-bite/catalog-assets/maracuja.webp",
+    "Chocolate e creme de maracujá.",
+    [
+      "Creme extra",
+      70
+    ]
+  ],
+  [
+    "cake",
+    "Bolo de chocolate",
+    "Sobremesas",
+    490,
+    "dirt-bite/catalog-assets/bolo.webp",
+    "Camadas de chocolate e frutos vermelhos.",
+    [
+      "Creme extra",
+      70
+    ]
+  ],
+  [
+    "brigadeiro",
+    "Brigadeiros",
+    "Sobremesas",
+    450,
+    "dirt-bite/catalog-assets/brigadeiro.webp",
+    "Seleção de brigadeiros artesanais.",
+    [
+      "Unidade extra",
+      100
+    ]
+  ],
+  [
+    "tarte-brownie",
+    "Tartelete brownie",
+    "Sobremesas",
+    420,
+    "dirt-bite/catalog-assets/tartelete-brownie.webp",
+    "Chocolate intenso numa base crocante.",
+    [
+      "Chocolate extra",
+      70
+    ]
+  ],
+  [
+    "brownie",
+    "Brownies",
+    "Sobremesas",
+    450,
+    "dirt-bite/food/brownie.webp",
+    "Brownies de chocolate com interior húmido.",
+    [
+      "Chocolate extra",
+      70
+    ]
+  ],
+  [
+    "pao",
+    "Pão de queijo",
+    "Pastelaria",
+    290,
+    "dirt-bite/catalog-assets/pao-beijo.webp",
+    "Pequenos pães dourados e macios.",
+    [
+      "Unidade extra",
+      90
+    ]
+  ]
+]
