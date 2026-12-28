@@ -1,0 +1,47 @@
+name: Package isolated Forno Vivo preview
+on:
+  push:
+    branches: ['experiment/crave-forno-vivo']
+    paths: ['.github/workflows/crave-forno-preview.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - name: Await original proof run without rerunning depth
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 120); do
+            status=$(gh api repos/${{ github.repository }}/actions/runs/52392878650 --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 10
+          done
+          test "$status" = completed
+          gh api repos/${{ github.repository }}/actions/runs/52392878650 --jq .conclusion
+      - uses: actions/download-artifact@v4
+        with:
+          name: forno-vivo-proof
+          run-id: 52392878650
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Build exact independent hosting ZIP
+        run: |
+          test -s recovered/dist/assets/forno-depth.png
+          test -s recovered/dist/forno.js
+          mkdir -p experiments/crave-forno-vivo/export
+          cd recovered/dist
+          zip -q -r /tmp/forno-vivo.zip . -x 'vendor/gsap/dist/*' 'vendor/gsap/src/*' 'vendor/gsap/types/*' 'vendor/gsap/esm/*'
+          cd ../..
+          split -b 300000 -d -a 3 /tmp/forno-vivo.zip experiments/crave-forno-vivo/export/part-
+          sha256sum /tmp/forno-vivo.zip > experiments/crave-forno-vivo/export/sha256.txt
+          if [ -f recovered/evidence/results.json ]; then cp recovered/evidence/results.json experiments/crave-forno-vivo/export/qa.json; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f experiments/crave-forno-vivo/export/
+          git commit -m 'Export isolated preview ZIP after depth computation'
+          git push origin HEAD:experiment/crave-forno-vivo

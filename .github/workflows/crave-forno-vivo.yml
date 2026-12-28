@@ -2,6 +2,7 @@ name: CRAVE Forno Vivo proof
 on:
   push:
     branches: ['experiment/crave-forno-vivo']
+    paths: ['experiments/crave-forno-vivo/**']
 permissions:
   contents: read
 jobs:
