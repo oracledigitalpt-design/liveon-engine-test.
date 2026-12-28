@@ -1,0 +1,52 @@
+name: CRAVE Forno Vivo proof
+on:
+  push:
+    branches: ['experiment/crave-forno-vivo']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover immutable photo baseline
+        run: |
+          curl -fsSL --retry 2 --max-time 90 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/ce5ec3b7-1a9a-4657-8d31-df18dcba95e1.zip' -o baseline.zip
+          echo 'e89b4e7c8c52ded64d1a7c00777eebd23dd9bee2dc10405f4d7035c0730eb157  baseline.zip' | sha256sum -c -
+          mkdir -p dist/vendor
+          unzip -q baseline.zip -d dist
+          cp experiments/crave-forno-vivo/forno.{js,css} dist/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('dist/index.html')
+          s=p.read_text().replace('</head>','<link rel="stylesheet" href="forno.css"></head>').replace('</body>','<script type="module" src="forno.js"></script></body>')
+          p.write_text(s)
+          PY
+      - name: Install pinned dependencies
+        run: |
+          npm install --no-save three@0.169.0 gsap@3.13.0 playwright@1.51.1
+          cp node_modules/three/build/three.module.js dist/vendor/
+          cp -r node_modules/gsap dist/vendor/gsap
+          npx playwright install --with-deps chromium
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.49.0 Pillow numpy
+      - name: Compute Depth Anything V2 Small only
+        run: python experiments/crave-forno-vivo/depth.py
+      - name: Playwright comparison and commerce
+        run: |
+          cp experiments/crave-forno-vivo/qa.cjs qa.cjs
+          node qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forno-vivo-proof
+          path: |
+            dist
+            evidence

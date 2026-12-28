@@ -1,0 +1,5 @@
+# CRAVE — Forno Vivo (experimental)
+Branch-only proof. Production main and its Pages workflow are unchanged.
+Exact photo package SHA256 e89b4e7c8c52ded64d1a7c00777eebd23dd9bee2dc10405f4d7035c0730eb157. Only oven DOM receives the canvas, texture projection and controls; original commerce code remains intact.
+Depth Anything V2 Small HF Apache-2.0, processed in Actions; no Base/Large/Giant. Relative inverse depth, not a metric scan. Custom shader samples original sRGB bytes without tone mapping or lighting. Source image remains available via Foto original. No real reservations/payments.
+Motion bounds: three 0.035-unit steps, lateral ±0.05, vertical ±0.03. Orientation off until opt-in. Audio starts on interaction. No 360°. Depth grid is a single continuous image-based relief; unseen geometry is not reconstructed. Need visual comparison and physical iPhone Safari validation (WebGL2, touch, permission, audio, thermal load, reduced motion). Revert by using the existing production URL, or remove this branch. No merge.
