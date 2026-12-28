@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "scope": "Generic demo assets only; no prices or actual service claims",
+  "source_policy": "Existing portfolio assets, pinned Git revisions; no client names or logos in catalog labels. Visual inspection partial.",
+  "counts": {
+    "fashion": 5,
+    "barber": 3,
+    "beauty": 23,
+    "food": 23,
+    "automotive": 0,
+    "universal": 0
+  },
+  "catalogs": {
+    "fashion": [
+      {
+        "id": "hoodie-ivory",
+        "name": "Sweatshirt oversized · Marfim",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/ivory-front.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hoodie-burgundy",
+        "name": "Sweatshirt oversized · Bordô",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/burgundy-front.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hoodie-forest",
+        "name": "Sweatshirt oversized · Verde floresta",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/forest-front.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hoodie-obsidian",
+        "name": "Sweatshirt oversized · Preto",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/obsidian-front.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hoodie-stone",
+        "name": "Sweatshirt oversized · Cinza pedra",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/stone-front.webp",
+        "illustrative": true
+      }
+    ],
+    "barber": [
+      {
+        "id": "fade",
+        "name": "Corte degradê",
+        "category": "Cortes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-corte.webp",
+        "illustrative": true
+      },
+      {
+        "id": "beard",
+        "name": "Contorno de barba",
+        "category": "Barba",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-barba.webp",
+        "illustrative": true
+      },
+      {
+        "id": "tools",
+        "name": "Ferramentas de precisão",
+        "category": "Ferramentas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-ferramentas.webp",
+        "illustrative": true
+      }
+    ],
+    "beauty": [
+      {
+        "id": "hair-bob",
+        "name": "Corte bob",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-bob.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hair-balayage",
+        "name": "Balayage",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-balayage.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hair-curls",
+        "name": "Caracóis",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-curls.webp",
+        "illustrative": true
+      },
+      {
+        "id": "hair-waves",
+        "name": "Ondas",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-waves.webp",
+        "illustrative": true
+      },
+      {
+        "id": "almond",
+        "name": "Amendoado",
+        "category": "Unhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/almond.webp",
+        "illustrative": true
+      },
+      {
+        "id": "oval",
+        "name": "Oval",
+        "category": "Unhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/oval.webp",
+        "illustrative": true
+      },
+      {
+        "id": "square",
+        "name": "Quadrado",
+        "category": "Unhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/square.webp",
+        "illustrative": true
+      },
+      {
+        "id": "pedicure",
+        "name": "Pedicure",
+        "category": "Unhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/pedicure.webp",
+        "illustrative": true
+      },
+      {
+        "id": "lash-cat",
+        "name": "Cat eye",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-cat.webp",
+        "illustrative": true
+      },
+      {
+        "id": "lash-lift",
+        "name": "Lifting",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-lift.webp",
+        "illustrative": true
+      },
+      {
+        "id": "lash-natural",
+        "name": "Natural",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-natural.webp",
+        "illustrative": true
+      },
+      {
+        "id": "lash-volume",
+        "name": "Volume",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-volume.webp",
+        "illustrative": true
+      },
+      {
+        "id": "brow-henna",
+        "name": "Henna",
+        "category": "Sobrancelhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow-henna.webp",
+        "illustrative": true
+      },
+      {
+        "id": "brow-lamination",
+        "name": "Laminação",
+        "category": "Sobrancelhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow-lamination.webp",
+        "illustrative": true
+      },
+      {
+        "id": "brow-tint",
+        "name": "Coloração",
+        "category": "Sobrancelhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow-tint.webp",
+        "illustrative": true
+      },
+      {
+        "id": "brow",
+        "name": "Design de sobrancelhas",
+        "category": "Sobrancelhas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow.webp",
+        "illustrative": true
+      },
+      {
+        "id": "bridal",
+        "name": "Noiva",
+        "category": "Maquilhagem",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/bridal.webp",
+        "illustrative": true
+      },
+      {
+        "id": "evening",
+        "name": "Noite",
+        "category": "Maquilhagem",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/evening.webp",
+        "illustrative": true
+      },
+      {
+        "id": "natural",
+        "name": "Natural",
+        "category": "Maquilhagem",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/natural.webp",
+        "illustrative": true
+      },
+      {
+        "id": "soft",
+        "name": "Soft glam",
+        "category": "Maquilhagem",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/soft.webp",
+        "illustrative": true
+      },
+      {
+        "id": "body",
+        "name": "Cuidado corporal",
+        "category": "Tratamentos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/body.webp",
+        "illustrative": true
+      },
+      {
+        "id": "face",
+        "name": "Cuidado facial",
+        "category": "Tratamentos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/face.webp",
+        "illustrative": true
+      },
+      {
+        "id": "ritual",
+        "name": "Ritual de beleza",
+        "category": "Tratamentos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/ritual.webp",
+        "illustrative": true
+      }
+    ],
+    "food": [
+      {
+        "id": "latte",
+        "name": "Latte",
+        "category": "Bebidas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/take-a-break-liveon/b38c4f4778504837708bcc949b24fe9b414896e2/dist/assets/latte.webp",
+        "illustrative": true
+      },
+      {
+        "id": "golden-puff",
+        "name": "Folhado dourado",
+        "category": "Pastelaria",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/golden-puff.webp",
+        "illustrative": true
+      },
+      {
+        "id": "classic",
+        "name": "Hambúrguer clássico",
+        "category": "Hambúrgueres",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/clasica.webp",
+        "illustrative": true
+      },
+      {
+        "id": "fire",
+        "name": "Hambúrguer grelhado",
+        "category": "Hambúrgueres",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/parrillera.webp",
+        "illustrative": true
+      },
+      {
+        "id": "garden",
+        "name": "Hambúrguer vegetal",
+        "category": "Hambúrgueres",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/huerta.webp",
+        "illustrative": true
+      },
+      {
+        "id": "pastor",
+        "name": "Hambúrguer artesanal",
+        "category": "Hambúrgueres",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/pastor.webp",
+        "illustrative": true
+      },
+      {
+        "id": "margherita",
+        "name": "Margherita",
+        "category": "Pizzas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/pizza-margherita.webp",
+        "illustrative": true
+      },
+      {
+        "id": "pepperoni",
+        "name": "Calabresa",
+        "category": "Pizzas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/pizza-calabresa.webp",
+        "illustrative": true
+      },
+      {
+        "id": "cheese-pizza",
+        "name": "Pizza de queijos",
+        "category": "Pizzas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/pizza-queijos.webp",
+        "illustrative": true
+      },
+      {
+        "id": "mini-pizza",
+        "name": "Mini pizza",
+        "category": "Pizzas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/mini-pizza.webp",
+        "illustrative": true
+      },
+      {
+        "id": "pancakes",
+        "name": "Pancakes",
+        "category": "Brunch",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/take-a-break-liveon/b38c4f4778504837708bcc949b24fe9b414896e2/dist/assets/pancakes.webp",
+        "illustrative": true
+      },
+      {
+        "id": "brunch",
+        "name": "Brunch",
+        "category": "Brunch",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/brunch.webp",
+        "illustrative": true
+      },
+      {
+        "id": "fries",
+        "name": "Batatas fritas",
+        "category": "Acompanhamentos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/batatas.webp",
+        "illustrative": true
+      },
+      {
+        "id": "choripan",
+        "name": "Sanduíche grelhada",
+        "category": "Acompanhamentos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/choripan.webp",
+        "illustrative": true
+      },
+      {
+        "id": "alfajor",
+        "name": "Alfajor",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/alfajor.webp",
+        "illustrative": true
+      },
+      {
+        "id": "banoffee",
+        "name": "Banoffee",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/banoffee.webp",
+        "illustrative": true
+      },
+      {
+        "id": "bolo",
+        "name": "Bolo",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/bolo.webp",
+        "illustrative": true
+      },
+      {
+        "id": "brigadeiro",
+        "name": "Brigadeiro",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/brigadeiro.webp",
+        "illustrative": true
+      },
+      {
+        "id": "cookie",
+        "name": "Cookie",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/cookie.webp",
+        "illustrative": true
+      },
+      {
+        "id": "maracuja",
+        "name": "Doce de maracujá",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/maracuja.webp",
+        "illustrative": true
+      },
+      {
+        "id": "tartelete-banoffee",
+        "name": "Tartelete banoffee",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/tartelete-banoffee.webp",
+        "illustrative": true
+      },
+      {
+        "id": "tartelete-brownie",
+        "name": "Tartelete brownie",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/tartelete-brownie.webp",
+        "illustrative": true
+      },
+      {
+        "id": "trufa",
+        "name": "Trufa",
+        "category": "Sobremesas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/trufa.webp",
+        "illustrative": true
+      }
+    ],
+    "automotive": [],
+    "universal": []
+  },
+  "pending": {
+    "fashion": [
+      "T-shirts",
+      "Calças",
+      "Casacos",
+      "Acessórios"
+    ],
+    "barber": [
+      "Tratamentos",
+      "additional haircut models"
+    ],
+    "automotive": [
+      "Veículos",
+      "Pintura",
+      "Detalhe",
+      "Acessórios"
+    ],
+    "universal": [
+      "Neutral imagery after niche choice"
+    ]
+  }
+}
