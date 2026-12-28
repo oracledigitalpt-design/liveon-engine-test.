@@ -79,6 +79,19 @@ dialog[open] .dialog-inner{animation:lxAppear .28s both}#receipt[open] .receipt{
 .tile-copy{position:relative;z-index:1;pointer-events:none}
 @media(max-width:620px){.stage-atmosphere,.stage::after{inset:16% 4% 14%;border-radius:21px}.hero-wrap{inset:12% 2% 13%}.hero-img{transform:scale(calc(var(--portion) * 1.13))}.rail{padding-top:18px;gap:9px}.tile .thumb{top:-12px;height:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){.tile .thumb,.tile::before{transition:none!important}}
+/* Extra Frame 2: visibly smaller backdrop, foreground outside its perimeter. */
+.stage{overflow:visible;isolation:isolate;background:none}
+.stage-atmosphere,.stage::after{inset:27% 13% 22%;border-radius:24px}
+.hero-wrap{inset:8% 3% 12%}
+.hero-img{transform:scale(calc(var(--portion) * 1.04));filter:drop-shadow(0 22px 15px #38281940)}
+.stage[data-kind=Bebidas] .hero-img{max-height:100%;max-width:90%}
+.stage-top,.stage-bottom{z-index:8}
+.stage[data-macro=true]{overflow:hidden}
+.rail{padding-top:35px;padding-bottom:8px;gap:14px}
+.tile::before{inset:43px 0 0;background:#f4f1e9}
+.tile .thumb{top:-26px;height:112px;left:2px;width:calc(100% - 4px);filter:drop-shadow(0 12px 7px #44321f40)}
+.tile-copy{z-index:3}
+@media(max-width:620px){.stage-atmosphere,.stage::after{inset:29% 10% 23%}.hero-wrap{inset:12% 3% 12%}.hero-img{transform:scale(calc(var(--portion) * 1.04))}.rail{padding-top:32px}.tile::before{inset:39px 0 0}.tile .thumb{top:-25px;height:100px}}
 </style></head>
 <body><main class="shell"><header><a class="logo-wrap" href="./" aria-label="Liveon X — menu"><span class="logo">LIVEON<i>X</i></span><small>FOOD STUDIO</small></a><nav class="nav" aria-label="Navegação"><button data-view="menu" aria-current="true">Menu</button><button data-view="offers">Ofertas</button><button data-view="favorites">Favoritos <span id="favCount"></span></button></nav><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="O que te apetece hoje?" aria-label="Pesquisar produtos"><button id="clearSearch" aria-label="Limpar pesquisa" hidden>×</button></label><div class="header-actions"><div class="mode" aria-label="Modo de pedido"><button data-mode="Entrega" aria-pressed="false">Entrega</button><button data-mode="Recolha" aria-pressed="true">Recolha</button></div><button class="bag-open" id="openBag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1.5 13h-17L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="bagPrice">0,00 €</span><span class="count" id="bagCount">0</span></button></div></header>
 <section class="workbench" aria-label="Experiência do produto"><div class="left"><button class="promo" id="promo"><span class="tag">O DUO PERFEITO</span><h2>Café &amp;<br>Croissant.</h2><p>O teu momento de pausa, numa combinação irresistível.</p><span class="promo-price">6,50 €</span><span class="promo-save">Poupa 0,90 € no duo</span><div class="promo-images"><img id="promoPastry" alt=""><img id="promoDrink" alt=""></div><div class="promo-foot"><small>Oferta da casa</small><span class="mini-add">Adicionar duo <span>↗</span></span></div></button><article class="details"><div class="detail-kicker"><span class="dot"></span><span id="productCategory">BEBIDAS</span><span>· Seleção X</span></div><h1 id="productName">Chocolate Cloud</h1><p id="productDesc"></p><div class="detail-bottom"><strong id="basePrice"></strong><span>preço base</span></div><span class="detail-note">Fotografia de produto · Menu demonstrativo</span></article></div>
