@@ -1,0 +1,87 @@
+{
+  "categoria": "nail-art-jardim",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "nail-art-jardim-01.png",
+      "w": 340,
+      "h": 329,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "nail-art-jardim-02.png",
+      "w": 330,
+      "h": 329,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "nail-art-jardim-03.png",
+      "w": 348,
+      "h": 329,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "nail-art-jardim-04.png",
+      "w": 367,
+      "h": 328,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "nail-art-jardim-05.png",
+      "w": 354,
+      "h": 326,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "nail-art-jardim-06.png",
+      "w": 365,
+      "h": 326,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "nail-art-jardim-07.png",
+      "w": 360,
+      "h": 329,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "nail-art-jardim-08.png",
+      "w": 366,
+      "h": 330,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "nail-art-jardim-09.png",
+      "w": 365,
+      "h": 331,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
