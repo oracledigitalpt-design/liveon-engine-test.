@@ -1,0 +1,37 @@
+name: Import user-provided Generic asset sheets
+on:
+  push:
+    branches: [generic-niche-assets-20261228]
+    paths:
+      - 'asset-library/generic/uploads/20261229/sources.json'
+      - '.github/workflows/generic-user-sheets.yml'
+permissions:
+  contents: write
+concurrency:
+  group: generic-sheet-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy scipy
+      - name: Extract and validate independent files
+        run: |
+          python asset-library/generic/uploads/20261229/import.py extract
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add asset-library/generic/uploads/20261229
+          git commit -m "Import 81 individually segmented user-provided assets"
+      - name: Integrate and audit catalogs
+        run: |
+          python asset-library/generic/uploads/20261229/import.py integrate
+          node asset-library/generic/audit-niches.mjs
+          git add asset-library/generic templates/liveon-generic previews/liveon-generic
+          git commit -m "Integrate 135 segregated Generic assets across seven profiles"
+          git push origin HEAD:generic-niche-assets-20261228

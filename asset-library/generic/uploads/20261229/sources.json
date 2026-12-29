@@ -1,0 +1,722 @@
+[
+  {
+    "sheet": "shorts",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/16b12e51-fae7-4dfa-bd2f-761f999d4970.jpg",
+    "ext": "jpg",
+    "sha256": "5bd722001da8cb53dd93f373db11b5cc4e2d74173bdcc444f270b4d079ba227e",
+    "items": [
+      {
+        "id": "shorts-cargo-verde",
+        "name": "Cargo verde militar",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-linho-cru",
+        "name": "Linho cru",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-denim-azul",
+        "name": "Denim azul",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-tecnica-preta",
+        "name": "Desportiva preta",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-corrida-bordo",
+        "name": "Corrida bordô",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-alfaiataria-bege",
+        "name": "Alfaiataria bege",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-alfaiataria-marinho",
+        "name": "Alfaiataria azul-marinho",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-bombazina-castanha",
+        "name": "Bombazina castanha",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-cargo-cinza",
+        "name": "Cargo cinza técnico",
+        "category": "Bermudas",
+        "niche": "fashion",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "hair-colour",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/bd51103a-b11b-4adb-99cc-9a363b670d41.jpg",
+    "ext": "jpg",
+    "sha256": "f02b255632b28bde8d99e8e01639ab1740439d44c1e0011f7a290cfcf09f08ea",
+    "items": [
+      {
+        "id": "hair-colour-balayage-mel",
+        "name": "Balayage mel",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-louro-bege",
+        "name": "Louro bege",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-cobre",
+        "name": "Cobre intenso",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-caramelo",
+        "name": "Madeixas caramelo",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-louro-acinzentado",
+        "name": "Louro acinzentado",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-castanho-acobreado",
+        "name": "Castanho acobreado",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-platinado",
+        "name": "Louro platinado",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-castanho-escuro",
+        "name": "Castanho escuro",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-borgonha",
+        "name": "Borgonha",
+        "category": "Coloração",
+        "niche": "beauty",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "skate",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/1e55478f-7ee9-48de-a329-2584a3a6d208.png",
+    "ext": "png",
+    "sha256": "f91dbb07c1fb50058a1332a4670df1e6053ee33de825adc69f666407dfaece8f",
+    "items": [
+      {
+        "id": "skate-cruiser-madeira",
+        "name": "Cruiser madeira natural",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-azul",
+        "name": "Skate street azul",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-laranja",
+        "name": "Skate street laranja",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-cruiser-grip",
+        "name": "Cruiser grip preto",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-creme",
+        "name": "Skate street creme",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-cruiser-verde",
+        "name": "Cruiser verde",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-longboard-bordo",
+        "name": "Longboard bordô",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-cruiser-cinza",
+        "name": "Cruiser cinza",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-branco",
+        "name": "Skate street branco",
+        "category": "Skate",
+        "niche": "sport",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "caps",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/e354f9f7-be79-4c8a-b307-5eb3d4353660.jpg",
+    "ext": "jpg",
+    "sha256": "a8e50d60bfc7e895344406e4019516b8523662a28c6ccd5308e40f95c63fbc07",
+    "items": [
+      {
+        "id": "caps-baseball-preto",
+        "name": "Baseball preto",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-marinho",
+        "name": "Baseball azul-marinho",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-verde",
+        "name": "Baseball verde",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-five-panel-cru",
+        "name": "Five-panel cru",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-pele-castanho",
+        "name": "Efeito pele castanho",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-bombazina-terracota",
+        "name": "Bombazina terracota",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-tecnico-cinza",
+        "name": "Boné técnico cinza",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-trucker-azul",
+        "name": "Trucker azul",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-marfim",
+        "name": "Baseball marfim",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "accessories",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/40f5d3fd-f455-48c1-8e3b-d9dfeb15ee25.jpg",
+    "ext": "jpg",
+    "sha256": "b16d55c7a7c203aaa7e85086324e1c116375e15bcffe26929c45cefaeb3dbbe4",
+    "items": [
+      {
+        "id": "accessories-crossbody-grafite",
+        "name": "Mala crossbody grafite",
+        "category": "Malas",
+        "niche": "fashion",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-oculos-fume",
+        "name": "Óculos desportivos fumados",
+        "category": "Acessórios",
+        "niche": "fashion",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-bone-tecnico-bordo",
+        "name": "Boné técnico bordô",
+        "category": "Bonés",
+        "niche": "fashion",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-duffel-cinza",
+        "name": "Saco de viagem cinza",
+        "category": "Malas",
+        "niche": "fashion",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-botas-azuis",
+        "name": "Botas técnicas azuis",
+        "category": "Calçado",
+        "niche": "fashion",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-cinto-preto",
+        "name": "Cinto de fivela escultural",
+        "category": "Acessórios",
+        "niche": "fashion",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-mala-verde",
+        "name": "Mala de ombro verde",
+        "category": "Malas",
+        "niche": "fashion",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-anel-escultural",
+        "name": "Anel escultural gorila",
+        "category": "Acessórios",
+        "niche": "fashion",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-balaclava",
+        "name": "Balaclava em malha preta",
+        "category": "Acessórios",
+        "niche": "fashion",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "haircuts",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/d5d5a934-abd5-4f4d-a707-63fe1e1da678.jpg",
+    "ext": "jpg",
+    "sha256": "23a040899bc2d8d1399b56bcde1cbfc26a1017dee517e2f0375ebaac8562f174",
+    "items": [
+      {
+        "id": "haircuts-curly-fade",
+        "name": "Degradê com caracóis",
+        "category": "Cortes",
+        "niche": "barber",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-textured-crop",
+        "name": "Crop texturizado",
+        "category": "Cortes",
+        "niche": "barber",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-side-part",
+        "name": "Risco lateral clássico",
+        "category": "Cortes",
+        "niche": "barber",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-buzz-fade",
+        "name": "Buzz cut com degradê",
+        "category": "Cortes",
+        "niche": "barber",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-ondas-medias",
+        "name": "Ondas de comprimento médio",
+        "category": "Cortes",
+        "niche": "barber",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-afro-curto",
+        "name": "Afro curto",
+        "category": "Cabelo",
+        "niche": "beauty",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-bob-franja",
+        "name": "Bob com franja",
+        "category": "Cabelo",
+        "niche": "beauty",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-long-bob",
+        "name": "Long bob ondulado",
+        "category": "Cabelo",
+        "niche": "beauty",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-shag-franja",
+        "name": "Shag com franja",
+        "category": "Cabelo",
+        "niche": "beauty",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "streetwear",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/2de78adb-dacb-4141-a78a-2f394dfff638.jpg",
+    "ext": "jpg",
+    "sha256": "5d56f7134e485b0db144398f182f53d510113d2cf940d18c2abdc9e3416f6f93",
+    "items": [
+      {
+        "id": "streetwear-tee-bordo",
+        "name": "T-shirt oversized bordô",
+        "category": "T-shirts",
+        "niche": "fashion",
+        "cell": 1,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-hoodie-grafite",
+        "name": "Hoodie grafite",
+        "category": "Sweatshirts",
+        "niche": "fashion",
+        "cell": 2,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-jacket-verde",
+        "name": "Casaco curto verde",
+        "category": "Casacos",
+        "niche": "fashion",
+        "cell": 3,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-jersey-cinza",
+        "name": "Jersey oversized cinza",
+        "category": "T-shirts",
+        "niche": "fashion",
+        "cell": 4,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-cru",
+        "name": "T-shirt oversized cru",
+        "category": "T-shirts",
+        "niche": "fashion",
+        "cell": 5,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-preta",
+        "name": "T-shirt oversized preta",
+        "category": "T-shirts",
+        "niche": "fashion",
+        "cell": 6,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-verde",
+        "name": "T-shirt oversized verde",
+        "category": "T-shirts",
+        "niche": "fashion",
+        "cell": 7,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-sweat-marinho",
+        "name": "Sweatshirt azul-marinho",
+        "category": "Sweatshirts",
+        "niche": "fashion",
+        "cell": 8,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-ameixa",
+        "name": "T-shirt oversized ameixa",
+        "category": "T-shirts",
+        "niche": "fashion",
+        "cell": 9,
+        "brand_motif": true
+      }
+    ]
+  },
+  {
+    "sheet": "lashes",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/ef6b0c71-1a64-45c9-83b3-dce6d41c6df4.jpg",
+    "ext": "jpg",
+    "sha256": "6c63f19f5becf5bced791620700aa33d514e753f09ad2fb2de52930d409bf94d",
+    "items": [
+      {
+        "id": "lashes-classico",
+        "name": "Efeito clássico",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-wispy",
+        "name": "Efeito wispy",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-volume-suave",
+        "name": "Volume suave",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-cat-eye",
+        "name": "Efeito cat eye",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-volume-intenso",
+        "name": "Volume intenso",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-espigado",
+        "name": "Efeito espigado",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-castanho",
+        "name": "Pestanas castanhas",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-fox-eye",
+        "name": "Efeito fox eye",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-natural-curvado",
+        "name": "Natural curvado",
+        "category": "Pestanas",
+        "niche": "beauty",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "helmets",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/d5672c54-90a3-4d32-a977-f6e05a1b930f.jpg",
+    "ext": "jpg",
+    "sha256": "30c973bfb3f124e831cc8e90d072a9cc5da2c02711113651125fa825041ccd6f",
+    "items": [
+      {
+        "id": "helmets-patina-cobre",
+        "name": "Pátina cobre e turquesa",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-racing-azul",
+        "name": "Azul racing com listas creme",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-carbono-magenta",
+        "name": "Grafismo preto e magenta",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-porcelana-azul",
+        "name": "Grafismo de porcelana azul",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-verde-dourado",
+        "name": "Verde com efeito folha dourada",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-grafite-metalizado",
+        "name": "Grafite metalizado",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-vermelho-escamas",
+        "name": "Vermelho com grafismo de escamas",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-retro-creme",
+        "name": "Retro creme e bordô",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-preto-violeta",
+        "name": "Preto com reflexo violeta",
+        "category": "Capacetes",
+        "niche": "automotive",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  }
+]
