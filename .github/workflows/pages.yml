@@ -253,7 +253,23 @@ jobs:
       - name: Replace CRAVE test slot with LIVEON X
         run: python previews/liveon-x/package.py
       - name: Include standalone LIVEON Generic
-        run: mkdir -p dist/liveon-generic && cp -a previews/liveon-generic/. dist/liveon-generic/ && cp -a templates/liveon-generic/assets dist/liveon-generic/ && test -s dist/liveon-generic/index.html
+        run: |
+          mkdir -p dist/liveon-generic
+          cp -a previews/liveon-generic/. dist/liveon-generic/
+          cp -a templates/liveon-generic/assets dist/liveon-generic/
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path('dist/liveon-generic')
+          rev=os.environ['GITHUB_SHA']
+          (p/'version.json').write_text(json.dumps({'revision':rev}))
+          f=p/'index.html'
+          h=f.read_text()
+          assert 'id="menuTray"' in h and "menuTray').hidden=false" in h
+          assert 'id="nicheConfirm"' in h
+          guard="""<script>(function(){const rev=REV;let busy=false;async function check(){if(busy)return;busy=true;try{const u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());const r=await fetch(u,{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.revision&&v.revision!==rev){const dest=new URL(location.href);dest.searchParams.set('v',v.revision);if(dest.href!==location.href)location.replace(dest.href);else location.reload()}}catch(e){}finally{busy=false}}addEventListener('pageshow',check);addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();setInterval(check,60000)})();</script>""".replace('REV',json.dumps(rev))
+          f.write_text(h.replace('</head>',guard+'</head>',1))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
