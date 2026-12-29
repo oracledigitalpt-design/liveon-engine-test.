@@ -253,7 +253,7 @@ jobs:
       - name: Replace CRAVE test slot with LIVEON X
         run: python previews/liveon-x/package.py
       - name: Include standalone LIVEON Generic
-        run: mkdir -p dist/liveon-generic && cp -a previews/liveon-generic/. dist/liveon-generic/ && test -s dist/liveon-generic/index.html
+        run: mkdir -p dist/liveon-generic && cp -a previews/liveon-generic/. dist/liveon-generic/ && cp -a templates/liveon-generic/assets dist/liveon-generic/ && test -s dist/liveon-generic/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
