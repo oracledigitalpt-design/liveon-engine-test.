@@ -1,0 +1,17 @@
+import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+const root=new URL('../templates/liveon-generic/',import.meta.url),out=new URL('./dist/',import.meta.url);
+await mkdir(out,{recursive:true});
+let html=await readFile(new URL('index.html',root),'utf8');
+function replace(a,b){if(!html.includes(a))throw Error('Template changed: '+a.slice(0,80));html=html.replace(a,b)}
+replace('<head>','<head><base href="/liveon-assets/">');
+replace('const requestedProfile=new URLSearchParams(location.search).get(\'nicho\');','const STORE=/*LIVEON_STORE*/null; const requestedProfile=STORE.config.niche;');
+replace('const profile=PROFILES[profileKey]||PROFILES.barbearia;','const profile=[STORE.config.name,[],["Standard"],"Seleção"];');
+replace("const P=(ACERVO[profileKey]||ACERVO.barbearia).items.map(p=>({...p,price:0,desc:'Referência visual · preço sob consulta',extra:['',0]}));","const P=STORE.catalog.map(p=>({...p,price:p.price??0,desc:p.desc||'',extra:['',0]}));");
+replace('if(PROFILES[profileKey]){const back=','if(false){const back=');
+replace("'liveon-generic-'+profileKey+'-'","'liveon-store-'+STORE.slug+'-'");
+html=html.replaceAll("'liveon-generic-'+profileKey+'-'","'liveon-store-'+STORE.slug+'-'");
+replace('const serviceNiche=["barbearia","cabelo","beleza","unhas","automovel"].includes(profileKey);','const serviceNiche=P.some(p=>p.duration>0);');
+replace('window.liveonX={',`document.title=STORE.config.name+' — Catálogo';document.querySelector('.logo-wrap').href=location.pathname;document.querySelector('.detail-note').textContent='';document.querySelector('.footer').textContent=[STORE.config.name,STORE.config.address].filter(Boolean).join(' · ');if(STORE.config.logo){const im=document.createElement('img');im.src=STORE.config.logo;im.alt=STORE.config.name;im.style.cssText='max-width:130px;max-height:52px;object-fit:contain';document.querySelector('.logo').replaceChildren(im)}if(STORE.config.primary)document.documentElement.style.setProperty('--accent',STORE.config.primary);if(STORE.config.secondary)document.documentElement.style.setProperty('--paper',STORE.config.secondary);const orderStatus=document.createElement('p');orderStatus.setAttribute('role','status');$('checkout').after(orderStatus);$('checkout').onclick=async()=>{if(!cart.length)return;const form=$('booking-fields');let booking;if(serviceNiche){if(!form||!form.reportValidity())return;const d=Object.fromEntries(new FormData(form));booking={name:d.customer,phone:d.phone,date:d.date,time:d.time,notes:d.notes}}$('checkout').disabled=true;try{const r=await fetch('/order/'+STORE.slug,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.map(x=>({id:x.id,quantity:x.quantity})),booking})});const data=await r.json();if(!r.ok)throw Error(data.error);orderStatus.replaceChildren();for(const [key,label] of [['whatsapp','Enviar pelo WhatsApp'],['email','Enviar por e-mail']])if(data[key]){const a=document.createElement('a');a.href=data[key];a.textContent=label;a.style.cssText='display:block;padding:14px;text-decoration:underline';orderStatus.append(a)}}catch(e){orderStatus.textContent=e.message}finally{$('checkout').disabled=false}};window.liveonX={`);
+for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(match[1]);
+await writeFile(new URL('index.html',out),html);
+for(const name of ['assets','fonts']){try{await cp(new URL(name+'/',root),new URL(name+'/',out),{recursive:true})}catch(e){if(e.code!=='ENOENT')throw e}}
