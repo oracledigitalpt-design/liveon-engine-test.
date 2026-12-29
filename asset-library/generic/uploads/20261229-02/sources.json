@@ -1,0 +1,162 @@
+[
+  {
+    "sheet": "vehicles",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/07934339-1b2f-4e25-a2f6-7c863ff6149a.jpg",
+    "ext": "jpg",
+    "sha256": "5951c13846a2e97c07d4784c3b08f43913e576a01d5d093fd6495df7b471c63e",
+    "items": [
+      {
+        "id": "vehicles-coupe-violeta",
+        "name": "Coupé desportivo violeta",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-supercar-verde-dourado",
+        "name": "Superdesportivo verde e dourado",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-muscle-vermelho",
+        "name": "Muscle car clássico vermelho",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-cabriolet-azul",
+        "name": "Descapotável azul metalizado",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-coupe-cobre",
+        "name": "Coupé desportivo cobre",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-gt-prata",
+        "name": "Gran turismo clássico prata",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-coupe-marfim",
+        "name": "Coupé clássico marfim",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-sedan-azul",
+        "name": "Sedan desportivo azul",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-roadster-verde",
+        "name": "Roadster clássico verde",
+        "niche": "automotive",
+        "category": "Veículos",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  },
+  {
+    "sheet": "trousers",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JStBLlZVkDFlJI1N90Xb9TLYBL/497c48e0-953a-42ff-8a06-1188ebbb5168.jpg",
+    "ext": "jpg",
+    "sha256": "24021b004faad14762716a39cd5a877f2078b9831c7baf7198bb7661d219e2f8",
+    "items": [
+      {
+        "id": "trousers-denim-escuro",
+        "name": "Jeans retos índigo escuro",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 1,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-denim-largo",
+        "name": "Jeans largos azul lavado",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 2,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-cargo-grafite",
+        "name": "Calças cargo grafite",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 3,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-chino-bege",
+        "name": "Chinos bege",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 4,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-alfaiataria-preta",
+        "name": "Calças de alfaiataria pretas",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 5,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-workwear-verde",
+        "name": "Calças workwear verde militar",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 6,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-alfaiataria-cinza",
+        "name": "Calças de pregas cinza",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 7,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-tecnica-taupe",
+        "name": "Calças técnicas taupe",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 8,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-denim-marfim",
+        "name": "Jeans marfim",
+        "niche": "fashion",
+        "category": "Calças",
+        "cell": 9,
+        "brand_motif": false
+      }
+    ]
+  }
+]
