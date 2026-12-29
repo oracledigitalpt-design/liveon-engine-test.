@@ -1,0 +1,87 @@
+{
+  "categoria": "capacetes",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "capacetes-01.png",
+      "w": 325,
+      "h": 326,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "capacetes-02.png",
+      "w": 319,
+      "h": 328,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "capacetes-03.png",
+      "w": 326,
+      "h": 330,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "capacetes-04.png",
+      "w": 327,
+      "h": 334,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "capacetes-05.png",
+      "w": 323,
+      "h": 332,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "capacetes-06.png",
+      "w": 329,
+      "h": 332,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "capacetes-07.png",
+      "w": 325,
+      "h": 329,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "capacetes-08.png",
+      "w": 327,
+      "h": 332,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "capacetes-09.png",
+      "w": 324,
+      "h": 333,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
