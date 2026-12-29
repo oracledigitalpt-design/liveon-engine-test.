@@ -2,8 +2,8 @@ name = "liveon-private-studio"
 main = "worker.js"
 compatibility_date = "2026-12-29"
 # Bind a dedicated D1 database as DB before deployment.
-# Protect / and /api/* with Cloudflare Access; leave /liveon/*, /liveon-assets/*, /order/* and /public/* public.
-# Set ACCESS_ISSUER and ACCESS_AUD as environment variables.
+# Private routes use Studio password authentication and D1 sessions.
+# Provision owner accounts in D1 before granting access.
 
 [assets]
 directory = "./dist"
