@@ -1,14 +1,15 @@
 {
-  "version": 2,
+  "version": 3,
   "scope": "Generic demo assets only; no prices or actual service claims",
   "source_policy": "Exact URL ownership whitelist; pinned revision, category and niche must agree. Missing or rejected images use neutral placeholder only. Illustrative assets; full visual approval pending.",
   "counts": {
-    "fashion": 5,
-    "barber": 3,
-    "beauty": 23,
+    "fashion": 41,
+    "barber": 8,
+    "beauty": 45,
     "food": 23,
-    "automotive": 0,
-    "universal": 0
+    "automotive": 9,
+    "universal": 0,
+    "sport": 9
   },
   "catalogs": {
     "fashion": [
@@ -46,6 +47,294 @@
         "category": "Sweatshirts",
         "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/stone-front.webp",
         "illustrative": true
+      },
+      {
+        "id": "shorts-cargo-verde",
+        "name": "Cargo verde militar",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-cargo-verde.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-linho-cru",
+        "name": "Linho cru",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-linho-cru.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-denim-azul",
+        "name": "Denim azul",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-denim-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-tecnica-preta",
+        "name": "Desportiva preta",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-tecnica-preta.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-corrida-bordo",
+        "name": "Corrida bordô",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-corrida-bordo.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-alfaiataria-bege",
+        "name": "Alfaiataria bege",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-alfaiataria-bege.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-alfaiataria-marinho",
+        "name": "Alfaiataria azul-marinho",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-alfaiataria-marinho.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-bombazina-castanha",
+        "name": "Bombazina castanha",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-bombazina-castanha.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "shorts-cargo-cinza",
+        "name": "Cargo cinza técnico",
+        "category": "Bermudas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/shorts-cargo-cinza.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-preto",
+        "name": "Baseball preto",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-baseball-preto.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-marinho",
+        "name": "Baseball azul-marinho",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-baseball-marinho.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-verde",
+        "name": "Baseball verde",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-baseball-verde.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-five-panel-cru",
+        "name": "Five-panel cru",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-five-panel-cru.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-pele-castanho",
+        "name": "Efeito pele castanho",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-pele-castanho.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-bombazina-terracota",
+        "name": "Bombazina terracota",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-bombazina-terracota.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-tecnico-cinza",
+        "name": "Boné técnico cinza",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-tecnico-cinza.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-trucker-azul",
+        "name": "Trucker azul",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-trucker-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "caps-baseball-marfim",
+        "name": "Baseball marfim",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/caps-baseball-marfim.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-crossbody-grafite",
+        "name": "Mala crossbody grafite",
+        "category": "Malas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-crossbody-grafite.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-oculos-fume",
+        "name": "Óculos desportivos fumados",
+        "category": "Acessórios",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-oculos-fume.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-bone-tecnico-bordo",
+        "name": "Boné técnico bordô",
+        "category": "Bonés",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-bone-tecnico-bordo.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-duffel-cinza",
+        "name": "Saco de viagem cinza",
+        "category": "Malas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-duffel-cinza.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-botas-azuis",
+        "name": "Botas técnicas azuis",
+        "category": "Calçado",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-botas-azuis.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-cinto-preto",
+        "name": "Cinto de fivela escultural",
+        "category": "Acessórios",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-cinto-preto.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-mala-verde",
+        "name": "Mala de ombro verde",
+        "category": "Malas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-mala-verde.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-anel-escultural",
+        "name": "Anel escultural gorila",
+        "category": "Acessórios",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-anel-escultural.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "accessories-balaclava",
+        "name": "Balaclava em malha preta",
+        "category": "Acessórios",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/accessories-balaclava.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "streetwear-tee-bordo",
+        "name": "T-shirt oversized bordô",
+        "category": "T-shirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-tee-bordo.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-hoodie-grafite",
+        "name": "Hoodie grafite",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-hoodie-grafite.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-jacket-verde",
+        "name": "Casaco curto verde",
+        "category": "Casacos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-jacket-verde.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-jersey-cinza",
+        "name": "Jersey oversized cinza",
+        "category": "T-shirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-jersey-cinza.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-cru",
+        "name": "T-shirt oversized cru",
+        "category": "T-shirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-tee-cru.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-preta",
+        "name": "T-shirt oversized preta",
+        "category": "T-shirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-tee-preta.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-verde",
+        "name": "T-shirt oversized verde",
+        "category": "T-shirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-tee-verde.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-sweat-marinho",
+        "name": "Sweatshirt azul-marinho",
+        "category": "Sweatshirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-sweat-marinho.webp",
+        "illustrative": true,
+        "brand_motif": true
+      },
+      {
+        "id": "streetwear-tee-ameixa",
+        "name": "T-shirt oversized ameixa",
+        "category": "T-shirts",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-tee-ameixa.webp",
+        "illustrative": true,
+        "brand_motif": true
       }
     ],
     "barber": [
@@ -69,6 +358,46 @@
         "category": "Ferramentas",
         "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-ferramentas.webp",
         "illustrative": true
+      },
+      {
+        "id": "haircuts-curly-fade",
+        "name": "Degradê com caracóis",
+        "category": "Cortes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/barber/haircuts-curly-fade.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-textured-crop",
+        "name": "Crop texturizado",
+        "category": "Cortes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/barber/haircuts-textured-crop.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-side-part",
+        "name": "Risco lateral clássico",
+        "category": "Cortes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/barber/haircuts-side-part.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-buzz-fade",
+        "name": "Buzz cut com degradê",
+        "category": "Cortes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/barber/haircuts-buzz-fade.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-ondas-medias",
+        "name": "Ondas de comprimento médio",
+        "category": "Cortes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/barber/haircuts-ondas-medias.webp",
+        "illustrative": true,
+        "brand_motif": false
       }
     ],
     "beauty": [
@@ -232,6 +561,182 @@
         "category": "Tratamentos",
         "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/ritual.webp",
         "illustrative": true
+      },
+      {
+        "id": "hair-colour-balayage-mel",
+        "name": "Balayage mel",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-balayage-mel.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-louro-bege",
+        "name": "Louro bege",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-louro-bege.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-cobre",
+        "name": "Cobre intenso",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-cobre.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-caramelo",
+        "name": "Madeixas caramelo",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-caramelo.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-louro-acinzentado",
+        "name": "Louro acinzentado",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-louro-acinzentado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-castanho-acobreado",
+        "name": "Castanho acobreado",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-castanho-acobreado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-platinado",
+        "name": "Louro platinado",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-platinado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-castanho-escuro",
+        "name": "Castanho escuro",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-castanho-escuro.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "hair-colour-borgonha",
+        "name": "Borgonha",
+        "category": "Coloração",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/hair-colour-borgonha.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-afro-curto",
+        "name": "Afro curto",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/haircuts-afro-curto.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-bob-franja",
+        "name": "Bob com franja",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/haircuts-bob-franja.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-long-bob",
+        "name": "Long bob ondulado",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/haircuts-long-bob.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "haircuts-shag-franja",
+        "name": "Shag com franja",
+        "category": "Cabelo",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/haircuts-shag-franja.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-classico",
+        "name": "Efeito clássico",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-classico.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-wispy",
+        "name": "Efeito wispy",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-wispy.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-volume-suave",
+        "name": "Volume suave",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-volume-suave.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-cat-eye",
+        "name": "Efeito cat eye",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-cat-eye.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-volume-intenso",
+        "name": "Volume intenso",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-volume-intenso.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-espigado",
+        "name": "Efeito espigado",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-espigado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-castanho",
+        "name": "Pestanas castanhas",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-castanho.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-fox-eye",
+        "name": "Efeito fox eye",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-fox-eye.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "lashes-natural-curvado",
+        "name": "Natural curvado",
+        "category": "Pestanas",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/beauty/lashes-natural-curvado.webp",
+        "illustrative": true,
+        "brand_motif": false
       }
     ],
     "food": [
@@ -397,20 +902,165 @@
         "illustrative": true
       }
     ],
-    "automotive": [],
-    "universal": []
+    "automotive": [
+      {
+        "id": "helmets-patina-cobre",
+        "name": "Pátina cobre e turquesa",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-patina-cobre.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-racing-azul",
+        "name": "Azul racing com listas creme",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-racing-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-carbono-magenta",
+        "name": "Grafismo preto e magenta",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-carbono-magenta.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-porcelana-azul",
+        "name": "Grafismo de porcelana azul",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-porcelana-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-verde-dourado",
+        "name": "Verde com efeito folha dourada",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-verde-dourado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-grafite-metalizado",
+        "name": "Grafite metalizado",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-grafite-metalizado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-vermelho-escamas",
+        "name": "Vermelho com grafismo de escamas",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-vermelho-escamas.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-retro-creme",
+        "name": "Retro creme e bordô",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-retro-creme.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "helmets-preto-violeta",
+        "name": "Preto com reflexo violeta",
+        "category": "Capacetes",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-preto-violeta.webp",
+        "illustrative": true,
+        "brand_motif": false
+      }
+    ],
+    "universal": [],
+    "sport": [
+      {
+        "id": "skate-cruiser-madeira",
+        "name": "Cruiser madeira natural",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-cruiser-madeira.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-azul",
+        "name": "Skate street azul",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-street-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-laranja",
+        "name": "Skate street laranja",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-street-laranja.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-cruiser-grip",
+        "name": "Cruiser grip preto",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-cruiser-grip.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-creme",
+        "name": "Skate street creme",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-street-creme.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-cruiser-verde",
+        "name": "Cruiser verde",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-cruiser-verde.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-longboard-bordo",
+        "name": "Longboard bordô",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-longboard-bordo.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-cruiser-cinza",
+        "name": "Cruiser cinza",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-cruiser-cinza.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "skate-street-branco",
+        "name": "Skate street branco",
+        "category": "Skate",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/sport/skate-street-branco.webp",
+        "illustrative": true,
+        "brand_motif": false
+      }
+    ]
   },
   "pending": {
     "fashion": [
-      "T-shirts",
-      "Calças",
-      "Casacos",
-      "Acessórios"
+      "Calças"
     ],
     "barber": [
-      "Tratamentos",
-      "additional haircut models"
+      "Tratamentos"
     ],
+    "beauty": [],
+    "food": [],
     "automotive": [
       "Veículos",
       "Pintura",
@@ -418,7 +1068,13 @@
       "Acessórios"
     ],
     "universal": [
-      "Neutral imagery after niche choice"
+      "Categoria 1",
+      "Categoria 2",
+      "Categoria 3"
+    ],
+    "sport": [
+      "Surf",
+      "Acessórios"
     ]
   }
 }

@@ -16,3 +16,9 @@
 
 - Individual visual classification completed for all 54 catalog images. No wrong-niche images found; corrected sandwich category confirmed visually. Some food and fashion recuts retain edge artifacts; beauty editorial images retain intentional background. Classification pass does not imply alpha or production approval.
 - Static QA: 746 assertions passed, 0 failures; browser JavaScript syntax parsed successfully; remote source paths 54/54. Published Pages remains unchanged.
+
+## User-provided sheets — 2026-12-29
+- 81 new individual WebP files from nine original sheets, preserved in asset-library/generic/uploads/20261229.
+- 135 total catalog references, seven isolated profiles. Added sport profile; split haircuts across barber and beauty; flagged streetwear graphics. No new engine or deployment.
+- Exact source URLs pinned to asset commit 5c931a378ba1bf071210dc9408e8587e291e8614. Original checksums verified; alpha quality remains provisional; illustrative helmet finish, not safety certification.
+- Run node asset-library/generic/audit-niches.mjs; browser QA and publication still pending.
