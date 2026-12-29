@@ -1,0 +1,87 @@
+{
+  "categoria": "unhas-gelinho",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "unhas-gelinho-01.png",
+      "w": 320,
+      "h": 303,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "unhas-gelinho-02.png",
+      "w": 257,
+      "h": 322,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "unhas-gelinho-03.png",
+      "w": 344,
+      "h": 332,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "unhas-gelinho-04.png",
+      "w": 329,
+      "h": 313,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "unhas-gelinho-05.png",
+      "w": 306,
+      "h": 321,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "unhas-gelinho-06.png",
+      "w": 351,
+      "h": 299,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "unhas-gelinho-07.png",
+      "w": 264,
+      "h": 321,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "unhas-gelinho-08.png",
+      "w": 315,
+      "h": 320,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "unhas-gelinho-09.png",
+      "w": 310,
+      "h": 333,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
