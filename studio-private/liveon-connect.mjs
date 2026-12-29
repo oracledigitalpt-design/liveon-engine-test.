@@ -1,5 +1,6 @@
 // Optional, server-side booking bridge. Never accept a CRM establishment ID from the browser.
-const localParts=(t,z)=>Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:z,year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));
+const formatters=new Map();
+const localParts=(t,z)=>{let f=formatters.get(z);if(!f){f=new Intl.DateTimeFormat("en-GB",{timeZone:z,year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});if(formatters.size>=16)formatters.clear();formatters.set(z,f)}return Object.fromEntries(f.formatToParts(new Date(t)).map(x=>[x.type,x.value]))};
 const dateKey=p=>p.year+"-"+p.month+"-"+p.day;
 const timeKey=p=>p.hour+":"+p.minute;
 export function localInstant(date,time,zone){
@@ -22,7 +23,7 @@ async function setup(env,link,store,items){
  if(!crm)throw Error("Agenda temporariamente indisponível");
  if((store.config.timezone||"Europe/Lisbon")!==(crm.timezone||"Europe/Lisbon"))throw Error("Fuso horário do estabelecimento em atualização");
  const map=JSON.parse(link.service_map),services=(await db.prepare("SELECT id,name,duration_minutes,price_cents FROM services WHERE establishment_id=? AND active=1").bind(crm.id).all()).results;
- const pieces=[];for(const x of items){const p=store.catalog.find(y=>y.id===x.id);if(!p||!(p.duration>0))throw Error("A marcação integrada aceita apenas serviços");const svc=services.find(v=>v.id===map[x.id]);if(!svc||svc.duration_minutes!==p.duration)throw Error("Serviço em atualização. Contacta o estabelecimento.");if(x.quantity>10)throw Error("Quantidade de serviços demasiado elevada");for(let j=0;j<x.quantity;j++)pieces.push(svc)}
+ const pieces=[];for(const x of items){const p=store.catalog.find(y=>y.id===x.id);if(!p||!(p.duration>0))throw Error("A marcação integrada aceita apenas serviços");const svc=services.find(v=>v.id===map[x.id]);if(!svc||svc.duration_minutes!==p.duration||p.price!==svc.price_cents)throw Error("Serviço ou preço em atualização. Contacta o estabelecimento.");if(!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>10)throw Error("Quantidade de serviços demasiado elevada");for(let j=0;j<x.quantity;j++)pieces.push(svc)}
  if(!pieces.length||pieces.length>20)throw Error("Seleção inválida");
  const duration=pieces.reduce((n,x)=>n+x.duration_minutes,0);if(duration>720)throw Error("Duração demasiado elevada");
  const zone=crm.timezone||"Europe/Lisbon";
@@ -42,7 +43,7 @@ function interval(c,booking){
 }
 async function context(env,link,store,items,booking){return interval(await setup(env,link,store,items),booking)}
 export async function availableTimes(env,link,store,items,date,professional,localSlots){
- if(!link||!link.connected||!link.crm_id)return null;
+ if(!link||!link.liveon_active||!link.connected||!link.crm_id)return null;
  if(!Array.isArray(items)||!items.length||items.length>50||new Set(items.map(x=>x?.id)).size!==items.length||items.some(x=>!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>10))throw Error("Seleção inválida");
  const c=await setup(env,link,store,items);
  const candidates=[];
@@ -53,7 +54,7 @@ export async function availableTimes(env,link,store,items,date,professional,loca
  return {times:candidates.filter(x=>x.eligible.some(s=>!busy.some(b=>b.staff_id===s.id&&b.start_at<x.end&&b.end_at>x.start))).map(x=>x.time),professionals:[...new Set(c.staff.map(s=>s.name))]};
 }
 export async function sendBooking(env,link,store,items,booking,requestId){
- if(!link||!link.connected||!link.crm_id)return null;
+ if(!link||!link.liveon_active||!link.connected||!link.crm_id)return null;
  if(!/^[a-f0-9-]{36}$/i.test(String(requestId)))throw Error("Pedido inválido. Atualiza a página.");
  const hash=await digest(JSON.stringify({items,booking})),id="liveon:"+link.slug+":"+requestId;
  const db=env.CRM_DB;
