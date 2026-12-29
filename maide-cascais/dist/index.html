@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5ecdf">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Brunch, almoço e jantar em Cascais. Demonstração independente de ementa digital pela PLUGUZ.">
+  <title>Mâide Cascais | Ementa interativa</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/benedict.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="liveon-sensory.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ementa">Saltar para a ementa</a>
+  <div class="demo">Demonstração independente <span>·</span> PLUGUZ</div>
+  <header class="masthead">
+    <a class="brand" href="#inicio" aria-label="Mâide Cascais, início">MÂIDE</a>
+    <nav aria-label="Navegação principal">
+      <a href="#ementa">Ementa</a>
+      <a href="#visita">Visitar</a>
+      <button class="bag" id="open-cart" type="button" aria-label="Abrir pedido, 0 itens">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l1.5 13h-17L5 8Z M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span id="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-label="Da manhã à noite no Mâide">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> MÂIDE CASCAIS</p>
+        <h1>À mesa,<br><em>sem pressa.</em></h1>
+        <p class="hero-description">Do primeiro café ao último prato. Brunch, almoço e jantar em Cascais.</p>
+        <a class="action" href="#ementa">Explorar a ementa</a>
+      </div>
+      <div class="hero-experience">
+        <div class="stage" id="stage" data-scene="brunch" aria-label="Montra gastronómica, deslize para mudar de cena" tabindex="0">
+          <div class="scene-type" id="scene-type" aria-hidden="true">Brunch</div>
+          <div class="art" id="scene-art">
+            <img class="companion first" src="assets/bagel.webp" alt="">
+            <img class="companion second" src="assets/shakshuka.webp" alt="">
+            <img class="companion third" src="assets/espresso.webp" alt="">
+            <img class="scene-plate" src="assets/benedict.webp" alt="Imagem ilustrativa de ovos Benedict">
+          </div>
+          <div class="stage-meta">
+            <span class="scene-label" id="scene-label" aria-live="polite">Ovos Benedict</span>
+            <span class="caption">Imagem ilustrativa LIVEON</span>
+          </div>
+        </div>
+        <div class="stage-controls">
+          <div class="scene-nav" aria-label="Momentos à mesa">
+            <button type="button" data-scene="brunch" aria-pressed="true">Brunch</button>
+            <button type="button" data-scene="all-day" aria-pressed="false">Almoço e jantar</button>
+            <button type="button" data-scene="drinks" aria-pressed="false">Bebidas</button>
+          </div>
+          <button type="button" class="sound" id="sound" aria-label="Ativar som" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M15 9c2 2 2 4 0 6m3-9c4 3 4 9 0 12"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="ementa" aria-labelledby="menu-title">
+      <div class="menu-heading">
+        <div><p class="eyebrow"><span></span> BRUNCH · ALMOÇO · JANTAR</p><h2 id="menu-title">A ementa</h2></div>
+        <p>Preços indicativos. Confirma a ementa e a disponibilidade com o restaurante.</p>
+      </div>
+      <div class="menu-tools">
+        <div id="groups" class="category-nav" aria-label="Categorias da ementa"></div>
+        <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="menu-search" type="search" placeholder="Pesquisar na ementa" autocomplete="off"></label>
+      </div>
+      <div id="menu-content" class="menu-content"></div>
+      <noscript><p>Ativa o JavaScript para explorar a ementa interativa. <a href="https://www.instagram.com/maide_cascais/">Consulta a ementa no Instagram do Mâide.</a></p></noscript>
+    </section>
+
+    <section class="visit" id="visita" aria-labelledby="visit-title">
+      <div class="visit-image">
+        <img src="assets/interior.webp" alt="Candeeiros em fibra natural e madeira na sala do Mâide" loading="lazy" width="233" height="311">
+        <img src="assets/terrace.webp" alt="Mesas e cadeiras terracota na esplanada do Mâide" loading="lazy" width="233" height="290">
+        <img src="assets/at-the-table.webp" alt="Café servido no Mâide" loading="lazy" width="231" height="290">
+      </div>
+      <div class="visit-copy">
+        <p class="eyebrow"><span></span> VISITAR</p>
+        <h2 id="visit-title">Mâide <em>Cascais</em></h2>
+        <address>Rua Joaquim Ereira, 1543, loja B<br>2750-392 Cascais</address>
+        <div class="visit-links">
+          <a class="action" href="tel:+351210927605">Ligar ao Mâide</a>
+          <a href="https://www.instagram.com/maide_cascais/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A2ide%20Rua%20Joaquim%20Ereira%201543%20Cascais" target="_blank" rel="noopener noreferrer">Como chegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="#inicio" class="brand">MÂIDE</a>
+    <p>Demonstração independente da PLUGUZ. Pedidos simulados.<br>Fotografias de ambiente do perfil do Mâide. Recortes gastronómicos ilustrativos do acervo LIVEON.</p>
+  </footer>
+
+  <button type="button" class="floating-cart" id="floating-cart" hidden><span>Ver pedido <b id="floating-count"></b></span><strong id="floating-total"></strong></button>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="detail" class="dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <button type="button" class="close" data-close="detail" aria-label="Fechar produto">×</button>
+      <div id="detail-image" class="detail-image" hidden></div>
+      <p class="eyebrow" id="detail-section"></p>
+      <h2 id="detail-title"></h2>
+      <p id="detail-description"></p>
+      <p id="detail-source" class="price-source" hidden></p>
+      <div class="detail-controls">
+        <div class="quantity" aria-label="Quantidade">
+          <button type="button" id="detail-minus" aria-label="Diminuir quantidade">−</button>
+          <span id="detail-quantity" aria-live="polite">1</span>
+          <button type="button" id="detail-plus" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button type="button" class="action" id="detail-add"></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="cart" class="dialog cart" aria-labelledby="cart-title">
+    <div class="dialog-inner">
+      <button type="button" class="close" data-close="cart" aria-label="Fechar pedido">×</button>
+      <p class="eyebrow">MÂIDE CASCAIS · DEMONSTRAÇÃO</p>
+      <h2 id="cart-title">O teu pedido</h2>
+      <div id="cart-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>

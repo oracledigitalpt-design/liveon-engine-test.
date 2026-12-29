@@ -1,7 +1,7 @@
 export const groups = [
   { id: 'brunch', name: 'Brunch', sections: [
     ['À mesa', [
-      ['Menu Brunch', 1500, 'Preço por pessoa publicado no TheFork.', '', 'TheFork'],
+      ['Menu Brunch', 1500, 'Menu por pessoa.', '', 'TheFork'],
     ]],
     ['Panquecas', [
       ['Panqueca Salty', 900, 'Abacate, bacon, ovo estrelado e maple syrup.'],
@@ -45,9 +45,26 @@ export const groups = [
       ['Bowl de salmão', 1150, 'Arroz, tataki de salmão, edamame, abacate, cebolinho e teriaki.'],
       ['Salada de atum tataki', 1200, 'Atum, parmesão, abóbora, crocante, abacate e tomate cherry em folhas verdes com ponzu.'],
     ]],
+    ['Tacos e dips', [
+      ['Hummus de beterraba', 490, 'Com palitos de cenoura e pepino.'],
+      ['Taco de salmão', 650, 'Salmão, cebolinho, soja, ponzu e kimuchi em taco de milho.'],
+      ['Taco de camarão e guacamole', 650, 'Camarão, guacamole, cebolinho, alho-francês, coentros, tobiko, soja e kimuchi.'],
+      ['Taco de ceviche', 650, 'Salmão, atum, peixe branco, cebola roxa, pimentos, coentros, guacamole e sriracha.'],
+    ], 'TheFork'],
+    ['Ramen', [
+      ['Ramen vegetariano', 1250, 'Caldo de shiitake com tofu, noodles de trigo, pak choi, brócolos, rebentos de soja, cebolo, nori e ovo cozido.'],
+      ['Ramen de porco', 1250, 'Barriga de porco, noodles de trigo, pak choi, rebentos de soja, cebolo, nori e ovo cozido.', 'ramen'],
+      ['Ramen de vaca', 1300],
+    ], 'TheFork'],
     ['Risottos', [
       ['Risotto vegetariano', 1200, 'Cogumelos, espargos, cebolo e parmesão.'],
       ['Risotto de abóbora e camarão', 1250, 'Abóbora, camarão, gengibre e parmesão.'],
+    ], 'TheFork'],
+    ['Hambúrgueres', [
+      ['Florentine', 1200, 'Ovo escalfado, espinafres, cogumelos e molho holandês em pão brioche.'],
+      ['Rio', 1250, 'Cheddar, bacon, tomate e alface em pão brioche.'],
+      ['Beyond Meat', 1350, 'Cebola caramelizada, queijo São Jorge, alface e tomate em pão brioche.'],
+      ['Hambúrguer Mâide', 1390, 'Carne barrosã DOP, bacon, cebola caramelizada, queijo São Jorge, alface e tomate em pão brioche.'],
     ], 'TheFork'],
     ['Do wok', [
       ['Nasi goreng de frango', 1100, 'Arroz no wok com legumes, ovo estrelado, rebentos e soja.'],
