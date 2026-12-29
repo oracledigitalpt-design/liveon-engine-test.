@@ -219,12 +219,6 @@ jobs:
             im.save(root/f'icon-{size}.png')
            assert (root/'index.html').is_file() and (root/'catalog.html').is_file()
           PY
-      - name: Package isolated M Cafe concept
-        run: |
-          mkdir -p /tmp/m-cafe-source dist/m-cafe-preview
-          curl -fsSL https://codeload.github.com/oracledigitalpt-design/take-a-break-liveon/tar.gz/b38c4f4778504837708bcc949b24fe9b414896e2 | tar -xz --strip-components=1 -C /tmp/m-cafe-source
-          cp -a /tmp/m-cafe-source/dist/. dist/m-cafe-preview/
-          python previews/m-cafe-preview/adapt.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -299,6 +293,27 @@ jobs:
           assert (src/'assets/pastelaria/pastelaria/pastelaria-01.png').is_file()
           assert (Path('dist/liveon-x')/'index.html').is_file()
           (dst/'HANDOFF.md').write_text('Gastrosse V4: isolated adaptation of LIVEON Generic master. Existing bakery, cafe and brunch assets. No generated assets. Browser QA pending. Source: previews/liveon-generic/index.html; packaging: pages.yml.')
+          PY
+      - name: Publish M Cafe independent master reconstruction
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('dist/m-cafe-preview')
+          p.mkdir(parents=True,exist_ok=True)
+          h=Path('previews/liveon-generic/index.html').read_text()
+          needle="const requestedProfile=new URLSearchParams(location.search).get('nicho');"
+          assert needle in h
+          h=h.replace(needle,"ACERVO.cafetaria={label:'M CAFÉ',items:[...ACERVO.brunch.items,...ACERVO.cafetaria.items]}; PROFILES.cafetaria=['M CAFÉ',[...new Set(ACERVO.cafetaria.items.map(p=>p.category))],['Standard'],'Seleção']; const requestedProfile='cafetaria';")
+          h=h.replace('MARCA','M CAFÉ').replace("document.title='LIVEON · '+profile[0]","document.title='M CAFÉ — Plant powered'").replace('liveon-generic-','mcafe-v5-')
+          h=h.replace('<head>','<head><base href="../liveon-generic/">',1).replace('href="./" aria-label="Liveon X — menu"','href="../m-cafe-preview/" aria-label="M CAFÉ — início"')
+          css="""<style>:root{--ink:#1d3b2b;--paper:#f0e9d8;--white:#f0e9d8;--accent:#42634a;--muted:#60735c;--radius:0}html,body{background:#f0e9d8}.shell{overflow-x:clip}.logo{font-family:Georgia,serif!important;font-weight:900;letter-spacing:-.1em!important}.logo-wrap small:after{content:'PLANT POWERED · SLOW LIVING';font-size:8px;letter-spacing:.12em}.stage{border:0!important;border-radius:0!important;overflow:visible!important;background:radial-gradient(ellipse at 50% 40%,#f6f1dc,#d3dfb8 72%,#f0e9d8)!important;box-shadow:none!important}.stage-arrows{display:none!important}.details,.config,.stage-tag,.segment,.round{background:transparent!important;box-shadow:none!important;border-radius:0!important;border:0!important}.hero-wrap,.lx-neighbors{overflow:visible!important}.stage-tag{padding:0!important}.details h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.06em}.stage-atmosphere{border-radius:0!important}.hero-img{filter:drop-shadow(0 26px 15px #273a2638)!important;animation:mcHover 5s ease-in-out infinite}.lx-intro-brand{font-family:Georgia,serif!important;font-weight:900;letter-spacing:-.09em}.lx-intro{background:#1d3b2b!important;color:#f0e9d8!important}@keyframes mcHover{0%,100%{translate:0 -4px}50%{translate:0 -15px}}@media(prefers-reduced-motion:reduce){.hero-img{animation:none}}</style>"""
+          h=h.replace('</head>',css+'</head>',1)
+          (p/'index.html').write_text(h)
+          (p/'version.json').write_text(json.dumps({'revision':'mc5'}))
+          assert 'LIVEON portable sensory core' in h
+          assert (Path('dist/liveon-generic/assets/brunch/brunch-especial/brunch-especial-01.png')).is_file()
+          (p/'HANDOFF.md').write_text('MC5: independent reconstruction from LIVEON Generic sensory master. Reuses 27 existing brunch and cafe images. Illustrative reference catalogue, not verified official menu. No modifications to Take A Break. Browser QA pending.')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
