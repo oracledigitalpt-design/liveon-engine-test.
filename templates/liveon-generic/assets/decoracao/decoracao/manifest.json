@@ -1,0 +1,87 @@
+{
+  "categoria": "decoracao",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "decoracao-01.png",
+      "w": 226,
+      "h": 285,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "decoracao-02.png",
+      "w": 288,
+      "h": 331,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "decoracao-03.png",
+      "w": 256,
+      "h": 273,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "decoracao-04.png",
+      "w": 275,
+      "h": 267,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "decoracao-05.png",
+      "w": 219,
+      "h": 300,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "decoracao-06.png",
+      "w": 307,
+      "h": 259,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "decoracao-07.png",
+      "w": 179,
+      "h": 326,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "decoracao-08.png",
+      "w": 266,
+      "h": 296,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "decoracao-09.png",
+      "w": 271,
+      "h": 279,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}

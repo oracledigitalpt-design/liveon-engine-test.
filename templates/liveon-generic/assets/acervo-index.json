@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 126,
+  "total": 135,
   "lotes": [
     {
       "batch": "bermudas",
@@ -70,6 +70,11 @@
     {
       "batch": "animais",
       "dir": "templates/liveon-generic/assets/animais/animais",
+      "pngs": 9
+    },
+    {
+      "batch": "decoracao",
+      "dir": "templates/liveon-generic/assets/decoracao/decoracao",
       "pngs": 9
     }
   ],
