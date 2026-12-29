@@ -9,3 +9,8 @@ compatibility_date = "2026-12-29"
 directory = "./dist"
 binding = "ASSETS"
 run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "liveon-studio-db"
+database_id = "bc906609-0635-440f-b2fc-6722cd8ee8ee"
