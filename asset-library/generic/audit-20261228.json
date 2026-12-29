@@ -14,9 +14,23 @@
     "universal": 0
   },
   "correction": "choripan moved from Acompanhamentos to Sanduíches",
-  "remaining": "Full visual, alpha and browser QA pending; automotive and universal intentionally empty; no publication.",
+  "remaining": "Browser interaction QA, quantitative alpha/edge cleanup and user visual approval pending. Automotive and universal intentionally empty; no publication.",
   "static_assertions_executed": 746,
   "static_assertion_failures": 0,
   "javascript_syntax": "PASS",
-  "remote_readback": "Template and preview identical; manifest and policy match embedded definitions."
+  "remote_readback": "Template and preview identical; manifest and policy match embedded definitions.",
+  "visual_category_review": {
+    "reviewed": 54,
+    "wrong_niche": 0,
+    "wrong_category_after_correction": 0,
+    "counts": {
+      "fashion": 5,
+      "barber": 3,
+      "beauty": 23,
+      "food": 23,
+      "automotive": 0,
+      "universal": 0
+    },
+    "notes": "All currently mapped images were individually inspected across the integration and audit turns. Beauty portraits have intentional editorial backgrounds. Several fashion and food cutouts show residual pixels/edge artifacts; this is not alpha approval. No real service result or ingredients are certified."
+  }
 }

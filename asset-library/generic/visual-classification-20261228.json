@@ -1,0 +1,434 @@
+[
+  {
+    "niche": "fashion",
+    "id": "hoodie-ivory",
+    "category": "Sweatshirts",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/ivory-front.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "fashion",
+    "id": "hoodie-burgundy",
+    "category": "Sweatshirts",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/burgundy-front.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "fashion",
+    "id": "hoodie-forest",
+    "category": "Sweatshirts",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/forest-front.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "fashion",
+    "id": "hoodie-obsidian",
+    "category": "Sweatshirts",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/obsidian-front.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "fashion",
+    "id": "hoodie-stone",
+    "category": "Sweatshirts",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/guzz/3dc9008cd7db5bdcb48a0490a3487a8b461b4027/dist/assets/stone-front.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "barber",
+    "id": "fade",
+    "category": "Cortes",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-corte.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "barber",
+    "id": "beard",
+    "category": "Barba",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-barba.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "barber",
+    "id": "tools",
+    "category": "Ferramentas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/webcutz-ferramentas.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "hair-bob",
+    "category": "Cabelo",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-bob.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "hair-balayage",
+    "category": "Cabelo",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-balayage.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "hair-curls",
+    "category": "Cabelo",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-curls.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "hair-waves",
+    "category": "Cabelo",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/hair-waves.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "almond",
+    "category": "Unhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/almond.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "oval",
+    "category": "Unhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/oval.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "square",
+    "category": "Unhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/square.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "pedicure",
+    "category": "Unhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/pedicure.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "lash-cat",
+    "category": "Pestanas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-cat.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "lash-lift",
+    "category": "Pestanas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-lift.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "lash-natural",
+    "category": "Pestanas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-natural.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "lash-volume",
+    "category": "Pestanas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/lash-volume.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "brow-henna",
+    "category": "Sobrancelhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow-henna.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "brow-lamination",
+    "category": "Sobrancelhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow-lamination.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "brow-tint",
+    "category": "Sobrancelhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow-tint.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "brow",
+    "category": "Sobrancelhas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/brow.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "bridal",
+    "category": "Maquilhagem",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/bridal.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "evening",
+    "category": "Maquilhagem",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/evening.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "natural",
+    "category": "Maquilhagem",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/natural.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "soft",
+    "category": "Maquilhagem",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/soft.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "body",
+    "category": "Tratamentos",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/body.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "face",
+    "category": "Tratamentos",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/face.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "beauty",
+    "id": "ritual",
+    "category": "Tratamentos",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/muse-beauty-experience/ffbd7872cbb7e5851dc14ef1fa57daea3674c164/dist/assets/ritual.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "latte",
+    "category": "Bebidas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/take-a-break-liveon/b38c4f4778504837708bcc949b24fe9b414896e2/dist/assets/latte.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "golden-puff",
+    "category": "Pastelaria",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/golden-puff.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "classic",
+    "category": "Hambúrgueres",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/clasica.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "fire",
+    "category": "Hambúrgueres",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/parrillera.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "garden",
+    "category": "Hambúrgueres",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/huerta.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "pastor",
+    "category": "Hambúrgueres",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/pastor.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "margherita",
+    "category": "Pizzas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/pizza-margherita.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "pepperoni",
+    "category": "Pizzas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/pizza-calabresa.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "cheese-pizza",
+    "category": "Pizzas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./a400ede91b3bc724d766f4c630125af41ceb2263/asset-library/generic/pizza-queijos.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "mini-pizza",
+    "category": "Pizzas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/mini-pizza.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "pancakes",
+    "category": "Brunch",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/take-a-break-liveon/b38c4f4778504837708bcc949b24fe9b414896e2/dist/assets/pancakes.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "brunch",
+    "category": "Brunch",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/brunch.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "fries",
+    "category": "Acompanhamentos",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/batatas.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "choripan",
+    "category": "Sanduíches",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/choripan.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "alfajor",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/alfajor.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "banoffee",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/banoffee.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "bolo",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/bolo.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "brigadeiro",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/brigadeiro.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "cookie",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/cookie.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "maracuja",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/maracuja.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "tartelete-banoffee",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/tartelete-banoffee.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "tartelete-brownie",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/tartelete-brownie.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  },
+  {
+    "niche": "food",
+    "id": "trufa",
+    "category": "Sobremesas",
+    "source": "https://raw.githubusercontent.com/oracledigitalpt-design/true-munchies-preview/38c363dd80bb38c902a41fd372905f8e5f6b83da/catalog-assets/trufa.webp",
+    "classification": "visual match",
+    "alphaQuality": "not certified"
+  }
+]

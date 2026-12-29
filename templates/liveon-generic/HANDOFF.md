@@ -13,3 +13,6 @@
 - Verified all 54 source paths at pinned remote revisions; no missing paths or duplicate Git blobs.
 - Introduced exact URL ownership whitelist and category validation for every catalog item and image rendering; wrong-niche URLs are rejected and use neutral placeholder only. Storage is now isolated by project path and niche; unconfigured items cannot enter the bag. Corrected choripan category to Sanduíches.
 - Re-run `node asset-library/generic/audit-niches.mjs` for static regression checks. Full visual/alpha/browser QA remains open. Isolated branch only; no Pages deployment.
+
+- Individual visual classification completed for all 54 catalog images. No wrong-niche images found; corrected sandwich category confirmed visually. Some food and fashion recuts retain edge artifacts; beauty editorial images retain intentional background. Classification pass does not imply alpha or production approval.
+- Static QA: 746 assertions passed, 0 failures; browser JavaScript syntax parsed successfully; remote source paths 54/54. Published Pages remains unchanged.
