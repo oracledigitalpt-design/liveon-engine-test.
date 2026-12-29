@@ -1,0 +1,87 @@
+{
+  "categoria": "nail-art-textura",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "nail-art-textura-01.png",
+      "w": 336,
+      "h": 341,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "nail-art-textura-02.png",
+      "w": 351,
+      "h": 341,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "nail-art-textura-03.png",
+      "w": 338,
+      "h": 341,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "nail-art-textura-04.png",
+      "w": 341,
+      "h": 326,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "nail-art-textura-05.png",
+      "w": 341,
+      "h": 342,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "nail-art-textura-06.png",
+      "w": 347,
+      "h": 342,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "nail-art-textura-07.png",
+      "w": 335,
+      "h": 326,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "nail-art-textura-08.png",
+      "w": 330,
+      "h": 334,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "nail-art-textura-09.png",
+      "w": 340,
+      "h": 327,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
