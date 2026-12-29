@@ -1,17 +1,10 @@
-# Mâide Cascais | LIVEON
+# Mâide Cascais | LIVEON REV02
 
-Demonstração pública independente da PLUGUZ para apresentar ao Mâide. O carrinho termina numa simulação local, sem pagamentos nem envio. Contactos devem abrir separadamente.
-
-- GitHub `oracledigitalpt-design/liveon-engine-test.`, ramo `demo/maide-cascais`, pasta `maide-cascais/`.
-- Base `de69b675dc6487cf2663da1cfc2eedb11d5a4012`, `previews/liveon-generic/index.html`. Núcleo sensorial copiado para `dist/liveon-sensory.js`. Tipografia do Brasita e recortes do acervo LIVEON.
-- Aplicação estática em `dist/`. Sem dependências, credenciais, checkout ou API de encomendas.
-- Ementa prioritária a partir dos destaques anexados (All Day de 02/12/2025 e Bebidas de 09/06/2025). Complementos identificados pelo canal que os publicou. Ver `SOURCES.md`.
-- Publicação prevista através de projeto isolado de Sites. O GitHub guarda o código, configuração da ementa e assets de produção.
-
-## Verificações da versão inicial
-
-- Chromium: abertura, três cenas e imagens, seleção por botão e teclado, pesquisa global, adição, edição e remoção, total de 21 € para duas tempuras, resumo simulado e botão de som.
-- Layout estreito com viewport de conteúdo de 375 px: sem overflow horizontal, imagens carregadas, pedido de espresso a 1,50 € e recuperação do carrinho após recarregar.
-- Verificação de alpha nos recortes e validação sintática dos módulos JavaScript.
-- Som e vibração em equipamento iOS físico por validar. A base experimental não recebeu alterações.
-- URL independente: https://maide-cascais-pluguz.nerylord13.chatgpt.site
+- Publicação e local de apresentação: https://maide-cascais-pluguz.nerylord13.chatgpt.site
+- GitHub `oracledigitalpt-design/liveon-engine-test.`, ramo `demo/maide-cascais-rev02`, pasta `maide-cascais/`. A REV01 está no commit `e68332cfab587efc366c2730eadc99923ed29eb4`. Publicar apenas a partir de uma versão completa.
+- `dist/` é o site estático. `dist/menu.js` é o catálogo, `dist/app.js` contém a apresentação e reutiliza `dist/liveon-sensory.js`. Não há dependências, credenciais, pagamentos ou API de encomendas.
+- `photo-originals/` tem os recortes PNG originais por artigo e ingredientes. `dist/assets/catalog/` tem os WebP de publicação com alpha. O nome de ficheiro corresponde ao ID em `dist/menu.js`. `SOURCES.md` indica a origem dos dados e a natureza ilustrativa dos recortes.
+- A abertura usa três cenas de ecrã inteiro. Mantém a rotação do núcleo LIVEON, com cinco camadas por cena em percurso coordenado pela Web Animations API. O som exige gesto do visitante. O carrinho local e a simulação são independentes da animação.
+- Controlo de integridade: `node qa/verify-catalog.mjs`, em Node 24. Opcionalmente, passar como argumento absoluto uma cópia .mjs de `dist/menu.js` da REV01 para confirmar que os 80 artigos originais preservam os dados.
+- Para testar no browser, servir `dist/`. A aplicação está ligada ao projeto Sites `appgprj_6b33ff16401c819193940f4aab7005d5`. A publicação preserva o endereço e a audiência existentes.
+- Chromium já testado em desktop e largura útil de 375 px para abertura, gestos, navegação por teclado, ligação da ementa, controlo de som, quantidades, adição direta, detalhe, edição e resumo de simulação. A verificar com os ativos concluídos: cobertura completa, geometria e publicação. Som e vibração em iPhone físico por validar.
