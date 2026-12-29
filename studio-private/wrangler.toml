@@ -14,3 +14,5 @@ run_worker_first = true
 binding = "DB"
 database_name = "liveon-studio-db"
 database_id = "bc906609-0635-440f-b2fc-6722cd8ee8ee"
+
+# Trigger initial production build after branch selection.
