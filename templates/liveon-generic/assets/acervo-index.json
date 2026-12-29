@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 252,
+  "total": 261,
   "lotes": [
     {
       "batch": "bermudas",
@@ -140,6 +140,11 @@
     {
       "batch": "handmade",
       "dir": "templates/liveon-generic/assets/handmade/handmade",
+      "pngs": 9
+    },
+    {
+      "batch": "pintura-automovel",
+      "dir": "templates/liveon-generic/assets/automovel/pintura-automovel",
       "pngs": 9
     }
   ],

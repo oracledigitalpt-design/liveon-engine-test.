@@ -1,0 +1,87 @@
+{
+  "categoria": "pintura-automovel",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "pintura-automovel-01.png",
+      "w": 453,
+      "h": 210,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "pintura-automovel-02.png",
+      "w": 445,
+      "h": 208,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "pintura-automovel-03.png",
+      "w": 455,
+      "h": 205,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "pintura-automovel-04.png",
+      "w": 468,
+      "h": 228,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "pintura-automovel-05.png",
+      "w": 449,
+      "h": 231,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "pintura-automovel-06.png",
+      "w": 458,
+      "h": 244,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "pintura-automovel-07.png",
+      "w": 472,
+      "h": 216,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "pintura-automovel-08.png",
+      "w": 489,
+      "h": 235,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "pintura-automovel-09.png",
+      "w": 466,
+      "h": 245,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
