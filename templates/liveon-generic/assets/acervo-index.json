@@ -25,7 +25,7 @@
     {
       "batch": "cortes",
       "dir": "templates/liveon-generic/assets/cabelo/cortes",
-      "pngs": 9
+      "pngs": 4
     },
     {
       "batch": "guzz-acessorios",
@@ -151,7 +151,12 @@
       "batch": "acessorios-femininos",
       "dir": "templates/liveon-generic/assets/acessorios-femininos/acessorios-femininos",
       "pngs": 9
+    },
+    {
+      "batch": "cortes-masculinos",
+      "dir": "templates/liveon-generic/assets/barbearia/cortes-masculinos",
+      "pngs": 5
     }
   ],
-  "retoma": "Consultar este índice e acrescentar um lote de nove na pasta do nicho. Cada lote tem um manifest.json."
+  "retoma": "Consultar o índice e o manifest.json de cada lote para obter os caminhos e as quantidades."
 }
