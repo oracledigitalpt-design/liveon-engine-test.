@@ -1,0 +1,52 @@
+{
+  "descricao": "Acervo de PNG recortados por nicho",
+  "total": 81,
+  "lotes": [
+    {
+      "batch": "bermudas",
+      "dir": "templates/liveon-generic/assets/moda/bermudas",
+      "pngs": 9
+    },
+    {
+      "batch": "bones",
+      "dir": "templates/liveon-generic/assets/moda/bones",
+      "pngs": 9
+    },
+    {
+      "batch": "capacetes",
+      "dir": "templates/liveon-generic/assets/motos/capacetes",
+      "pngs": 9
+    },
+    {
+      "batch": "coloracao",
+      "dir": "templates/liveon-generic/assets/cabelo/coloracao",
+      "pngs": 9
+    },
+    {
+      "batch": "cortes",
+      "dir": "templates/liveon-generic/assets/cabelo/cortes",
+      "pngs": 9
+    },
+    {
+      "batch": "guzz-acessorios",
+      "dir": "templates/liveon-generic/assets/moda/guzz-acessorios",
+      "pngs": 9
+    },
+    {
+      "batch": "guzz-oversized",
+      "dir": "templates/liveon-generic/assets/moda/guzz-oversized",
+      "pngs": 9
+    },
+    {
+      "batch": "pestanas",
+      "dir": "templates/liveon-generic/assets/beleza/pestanas",
+      "pngs": 9
+    },
+    {
+      "batch": "skate",
+      "dir": "templates/liveon-generic/assets/skate/skate",
+      "pngs": 9
+    }
+  ],
+  "retoma": "Consultar este índice e acrescentar um lote de nove na pasta do nicho. Cada lote tem um manifest.json."
+}
