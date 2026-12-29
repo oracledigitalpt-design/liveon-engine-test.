@@ -17,13 +17,21 @@ export async function lookupLink(env,slug){
  try{return await env.CRM_DB.prepare("SELECT slug,client_id,crm_id,target_product,liveon_active,connected,service_map FROM pluguz_liveon WHERE slug=?").bind(slug).first()}catch(e){if(/no such table: pluguz_liveon/i.test(String(e)))return null;throw e}
 }
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,"0")).join("");
+export async function effectiveCatalog(env,link,catalog){
+ if(!link?.liveon_active||!link.connected||!link.crm_id)return catalog;
+ const db=env.CRM_DB,now=Date.now();
+ const active=await db.prepare("SELECT e.id FROM establishments e JOIN subscriptions s ON s.establishment_id=e.id WHERE e.id=? AND e.product_type=? AND e.status='active' AND (s.paid_until>? OR s.trial_until>?)").bind(link.crm_id,link.target_product,now,now).first();
+ if(!active)return catalog;
+ const services=(await db.prepare("SELECT id,price_cents,duration_minutes FROM services WHERE establishment_id=? AND active=1").bind(link.crm_id).all()).results,map=JSON.parse(link.service_map);
+ return catalog.map(item=>{const svc=services.find(v=>v.id===map[item.id]&&v.duration_minutes===item.duration);return svc?{...item,price:svc.price_cents}:item});
+}
 async function setup(env,link,store,items){
  const db=env.CRM_DB;
  const crm=await db.prepare("SELECT e.id,e.status,e.product_type,e.timezone FROM establishments e JOIN subscriptions s ON s.establishment_id=e.id WHERE e.id=? AND e.product_type=? AND e.status='active' AND (s.paid_until>? OR s.trial_until>?)").bind(link.crm_id,link.target_product,Date.now(),Date.now()).first();
  if(!crm)throw Error("Agenda temporariamente indisponível");
  if((store.config.timezone||"Europe/Lisbon")!==(crm.timezone||"Europe/Lisbon"))throw Error("Fuso horário do estabelecimento em atualização");
  const map=JSON.parse(link.service_map),services=(await db.prepare("SELECT id,name,duration_minutes,price_cents FROM services WHERE establishment_id=? AND active=1").bind(crm.id).all()).results;
- const pieces=[];for(const x of items){const p=store.catalog.find(y=>y.id===x.id);if(!p||!(p.duration>0))throw Error("A marcação integrada aceita apenas serviços");const svc=services.find(v=>v.id===map[x.id]);if(!svc||svc.duration_minutes!==p.duration||p.price!==svc.price_cents)throw Error("Serviço ou preço em atualização. Contacta o estabelecimento.");if(!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>10)throw Error("Quantidade de serviços demasiado elevada");for(let j=0;j<x.quantity;j++)pieces.push(svc)}
+ const pieces=[];for(const x of items){const p=store.catalog.find(y=>y.id===x.id);if(!p||!(p.duration>0))throw Error("A marcação integrada aceita apenas serviços");const svc=services.find(v=>v.id===map[x.id]);if(!svc||svc.duration_minutes!==p.duration)throw Error("Serviço em atualização. Contacta o estabelecimento.");if(!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>10)throw Error("Quantidade de serviços demasiado elevada");for(let j=0;j<x.quantity;j++)pieces.push(svc)}
  if(!pieces.length||pieces.length>20)throw Error("Seleção inválida");
  const duration=pieces.reduce((n,x)=>n+x.duration_minutes,0);if(duration>720)throw Error("Duração demasiado elevada");
  const zone=crm.timezone||"Europe/Lisbon";
