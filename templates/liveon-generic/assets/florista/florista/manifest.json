@@ -1,0 +1,87 @@
+{
+  "categoria": "florista",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "florista-01.png",
+      "w": 248,
+      "h": 294,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "florista-02.png",
+      "w": 288,
+      "h": 316,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "florista-03.png",
+      "w": 276,
+      "h": 313,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "florista-04.png",
+      "w": 319,
+      "h": 312,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "florista-05.png",
+      "w": 292,
+      "h": 312,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "florista-06.png",
+      "w": 245,
+      "h": 307,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "florista-07.png",
+      "w": 305,
+      "h": 293,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "florista-08.png",
+      "w": 303,
+      "h": 315,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "florista-09.png",
+      "w": 315,
+      "h": 306,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}

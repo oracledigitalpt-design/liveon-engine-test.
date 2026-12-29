@@ -1,0 +1,87 @@
+{
+  "categoria": "churrascaria",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "churrascaria-01.png",
+      "w": 383,
+      "h": 263,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "churrascaria-02.png",
+      "w": 409,
+      "h": 266,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "churrascaria-03.png",
+      "w": 390,
+      "h": 279,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "churrascaria-04.png",
+      "w": 375,
+      "h": 289,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "churrascaria-05.png",
+      "w": 397,
+      "h": 274,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "churrascaria-06.png",
+      "w": 465,
+      "h": 250,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "churrascaria-07.png",
+      "w": 393,
+      "h": 274,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "churrascaria-08.png",
+      "w": 391,
+      "h": 255,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "churrascaria-09.png",
+      "w": 460,
+      "h": 287,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}

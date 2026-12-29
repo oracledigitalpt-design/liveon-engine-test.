@@ -1,0 +1,87 @@
+{
+  "categoria": "barbearia-atual",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "barbearia-atual-01.png",
+      "w": 258,
+      "h": 312,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "barbearia-atual-02.png",
+      "w": 261,
+      "h": 314,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "barbearia-atual-03.png",
+      "w": 280,
+      "h": 311,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "barbearia-atual-04.png",
+      "w": 303,
+      "h": 324,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "barbearia-atual-05.png",
+      "w": 299,
+      "h": 319,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "barbearia-atual-06.png",
+      "w": 290,
+      "h": 318,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "barbearia-atual-07.png",
+      "w": 295,
+      "h": 332,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "barbearia-atual-08.png",
+      "w": 285,
+      "h": 329,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "barbearia-atual-09.png",
+      "w": 287,
+      "h": 329,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}

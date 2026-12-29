@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 135,
+  "total": 171,
   "lotes": [
     {
       "batch": "bermudas",
@@ -75,6 +75,26 @@
     {
       "batch": "decoracao",
       "dir": "templates/liveon-generic/assets/decoracao/decoracao",
+      "pngs": 9
+    },
+    {
+      "batch": "florista",
+      "dir": "templates/liveon-generic/assets/florista/florista",
+      "pngs": 9
+    },
+    {
+      "batch": "churrascaria",
+      "dir": "templates/liveon-generic/assets/churrascaria/churrascaria",
+      "pngs": 9
+    },
+    {
+      "batch": "barbearia-atual",
+      "dir": "templates/liveon-generic/assets/barbearia/barbearia-atual",
+      "pngs": 9
+    },
+    {
+      "batch": "unhas-nail-art",
+      "dir": "templates/liveon-generic/assets/unhas/unhas-nail-art",
       "pngs": 9
     }
   ],
