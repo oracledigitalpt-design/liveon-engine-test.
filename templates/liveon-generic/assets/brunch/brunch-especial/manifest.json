@@ -1,0 +1,87 @@
+{
+  "categoria": "brunch-especial",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "brunch-especial-01.png",
+      "w": 471,
+      "h": 299,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "brunch-especial-02.png",
+      "w": 476,
+      "h": 314,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "brunch-especial-03.png",
+      "w": 468,
+      "h": 323,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "brunch-especial-04.png",
+      "w": 456,
+      "h": 322,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "brunch-especial-05.png",
+      "w": 474,
+      "h": 319,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "brunch-especial-06.png",
+      "w": 415,
+      "h": 327,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "brunch-especial-07.png",
+      "w": 471,
+      "h": 331,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "brunch-especial-08.png",
+      "w": 480,
+      "h": 324,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "brunch-especial-09.png",
+      "w": 466,
+      "h": 322,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
