@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 270,
+  "total": 279,
   "lotes": [
     {
       "batch": "bermudas",
@@ -156,6 +156,11 @@
       "batch": "cortes-masculinos",
       "dir": "templates/liveon-generic/assets/barbearia/cortes-masculinos",
       "pngs": 5
+    },
+    {
+      "batch": "nail-art-grafica",
+      "dir": "templates/liveon-generic/assets/unhas/nail-art-grafica",
+      "pngs": 9
     }
   ],
   "retoma": "Consultar o índice e o manifest.json de cada lote para obter os caminhos e as quantidades."
