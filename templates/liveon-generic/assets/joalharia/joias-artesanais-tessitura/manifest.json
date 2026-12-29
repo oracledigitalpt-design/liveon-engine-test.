@@ -1,0 +1,87 @@
+{
+  "categoria": "joias-artesanais-tessitura",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "joias-artesanais-tessitura-01.png",
+      "w": 422,
+      "h": 222,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-02.png",
+      "w": 366,
+      "h": 305,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-03.png",
+      "w": 302,
+      "h": 312,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-04.png",
+      "w": 403,
+      "h": 238,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-05.png",
+      "w": 412,
+      "h": 279,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-06.png",
+      "w": 398,
+      "h": 262,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-07.png",
+      "w": 402,
+      "h": 310,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-08.png",
+      "w": 305,
+      "h": 309,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "joias-artesanais-tessitura-09.png",
+      "w": 332,
+      "h": 309,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
