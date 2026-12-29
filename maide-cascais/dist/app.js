@@ -7,9 +7,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = 'pluguz-maide-demo-cart-v1';
 const maxQuantity = 20;
 const scenes = {
-  brunch: { word: 'Brunch', dish: 'Ovos Benedict', hero: 'benedict', companions: ['bagel', 'shakshuka', 'espresso', 'ingredients/chives'], profile: 'heavy' },
-  'all-day': { word: 'À mesa', dish: 'Tempura de camarão', hero: 'tempura', companions: ['gyozas', 'ramen', 'ingredients/shrimp', 'ingredients/herbs'], profile: 'light' },
-  drinks: { word: 'Café', dish: 'Cappuccino', hero: 'cappuccino', companions: ['iced-latte', 'affogato', 'espresso', 'ingredients/beans'], profile: 'liquid' },
+  brunch: { word: 'Brunch', dish: 'Ovos Benedict', hero: 'cinema/brunch', companions: ['catalog/bagel-de-salmao', 'catalog/shakshuka', 'catalog/espresso', 'ingredients/chives'], profile: 'heavy' },
+  'all-day': { word: 'À mesa', dish: 'Tempura de camarão', hero: 'cinema/all-day', companions: ['catalog/gyozas', 'catalog/ramen-de-porco', 'ingredients/shrimp', 'ingredients/herbs'], profile: 'light' },
+  drinks: { word: 'Café', dish: 'Cappuccino', hero: 'cinema/drinks', companions: ['catalog/iced-latte', 'catalog/affogato', 'catalog/espresso', 'ingredients/beans'], profile: 'liquid' },
 };
 
 function make(tag, attributes = {}, ...children) {
@@ -93,6 +93,7 @@ function animateLayer(node, direction, index, isHero = false) {
 for (const scene of Object.values(scenes)) {
   for (const asset of [scene.hero, ...scene.companions]) {
     const preload = new Image();
+    preload.fetchPriority = 'low';
     preload.src = 'assets/' + asset + '.webp';
   }
 }
