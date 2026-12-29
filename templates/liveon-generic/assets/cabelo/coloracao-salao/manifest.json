@@ -1,0 +1,87 @@
+{
+  "categoria": "coloracao-salao",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "coloracao-salao-01.png",
+      "w": 371,
+      "h": 394,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "coloracao-salao-02.png",
+      "w": 376,
+      "h": 386,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "coloracao-salao-03.png",
+      "w": 363,
+      "h": 396,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "coloracao-salao-04.png",
+      "w": 377,
+      "h": 380,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "coloracao-salao-05.png",
+      "w": 401,
+      "h": 380,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "coloracao-salao-06.png",
+      "w": 366,
+      "h": 380,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "coloracao-salao-07.png",
+      "w": 394,
+      "h": 414,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "coloracao-salao-08.png",
+      "w": 396,
+      "h": 414,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "coloracao-salao-09.png",
+      "w": 380,
+      "h": 413,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
