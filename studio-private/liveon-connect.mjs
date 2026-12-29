@@ -16,7 +16,7 @@ export async function lookupLink(env,slug){
  try{return await env.CRM_DB.prepare("SELECT slug,client_id,crm_id,target_product,liveon_active,connected,service_map FROM pluguz_liveon WHERE slug=?").bind(slug).first()}catch(e){if(/no such table: pluguz_liveon/i.test(String(e)))return null;throw e}
 }
 const digest=async s=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,"0")).join("");
-async function context(env,link,store,items,booking){
+async function setup(env,link,store,items){
  const db=env.CRM_DB;
  const crm=await db.prepare("SELECT e.id,e.status,e.product_type,e.timezone FROM establishments e JOIN subscriptions s ON s.establishment_id=e.id WHERE e.id=? AND e.product_type=? AND e.status='active' AND (s.paid_until>? OR s.trial_until>?)").bind(link.crm_id,link.target_product,Date.now(),Date.now()).first();
  if(!crm)throw Error("Agenda temporariamente indisponível");
@@ -25,16 +25,32 @@ async function context(env,link,store,items,booking){
  const pieces=[];for(const x of items){const p=store.catalog.find(y=>y.id===x.id);if(!p||!(p.duration>0))throw Error("A marcação integrada aceita apenas serviços");const svc=services.find(v=>v.id===map[x.id]);if(!svc||svc.duration_minutes!==p.duration)throw Error("Serviço em atualização. Contacta o estabelecimento.");if(x.quantity>10)throw Error("Quantidade de serviços demasiado elevada");for(let j=0;j<x.quantity;j++)pieces.push(svc)}
  if(!pieces.length||pieces.length>20)throw Error("Seleção inválida");
  const duration=pieces.reduce((n,x)=>n+x.duration_minutes,0);if(duration>720)throw Error("Duração demasiado elevada");
- const zone=crm.timezone||"Europe/Lisbon",start=localInstant(booking.date,booking.time,zone),end=start+duration*60000;
- if(start<=Date.now()||start>Date.now()+90*86400000)throw Error("Data indisponível");
+ const zone=crm.timezone||"Europe/Lisbon";
  const cfg=await db.prepare("SELECT opening,closing,days FROM shop_settings WHERE establishment_id=?").bind(crm.id).first()||{opening:"09:00",closing:"19:00",days:"1,2,3,4,5,6"};
+ const staff=(await db.prepare("SELECT id,name FROM staff WHERE establishment_id=? AND active=1 ORDER BY name,id").bind(crm.id).all()).results;
+ return {db,crm,pieces,duration,zone,cfg,staff};
+}
+function interval(c,booking){
+ const {zone,duration,cfg}=c,start=localInstant(booking.date,booking.time,zone),end=start+duration*60000;
+ if(start<=Date.now()||start>Date.now()+90*86400000)throw Error("Data indisponível");
  const p=localParts(start,zone),q=localParts(end,zone);
  if(!cfg.days.split(",").includes(String(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday)))||dateKey(p)!==dateKey(q)||timeKey(p)<cfg.opening||timeKey(q)>cfg.closing)throw Error("Fora do horário de funcionamento");
- const staff=(await db.prepare("SELECT id,name FROM staff WHERE establishment_id=? AND active=1 ORDER BY name,id").bind(crm.id).all()).results;
  const pref=String(booking.professional||"").trim().toLowerCase();
- const eligible=(!pref||["sem preferência","sem preferencia","qualquer profissional"].includes(pref))?staff:staff.filter(s=>s.name.trim().toLowerCase()===pref);
+ const eligible=(!pref||["sem preferência","sem preferencia","qualquer profissional"].includes(pref))?c.staff:c.staff.filter(s=>s.name.trim().toLowerCase()===pref);
  if(!eligible.length)throw Error("Profissional indisponível. Escolhe sem preferência ou indica o nome correto.");
- return {db,crm,pieces,start,end,eligible};
+ return {...c,start,end,eligible};
+}
+async function context(env,link,store,items,booking){return interval(await setup(env,link,store,items),booking)}
+export async function availableTimes(env,link,store,items,date,professional,localSlots){
+ if(!link||!link.connected||!link.crm_id)return null;
+ if(!Array.isArray(items)||!items.length||items.length>50||new Set(items.map(x=>x?.id)).size!==items.length||items.some(x=>!Number.isInteger(x.quantity)||x.quantity<1||x.quantity>10))throw Error("Seleção inválida");
+ const c=await setup(env,link,store,items);
+ const candidates=[];
+ for(const time of localSlots(store.config,date,c.duration)){try{candidates.push({time,...interval(c,{date,time,professional})})}catch{}}
+ if(!candidates.length)return {times:[],professionals:c.staff.map(s=>s.name)};
+ const min=Math.min(...candidates.map(x=>x.start)),max=Math.max(...candidates.map(x=>x.end));
+ const busy=(await c.db.prepare("SELECT staff_id,start_at,end_at FROM bookings WHERE establishment_id=? AND status IN ('pending','confirmed') AND start_at<? AND end_at>?").bind(c.crm.id,max,min).all()).results;
+ return {times:candidates.filter(x=>x.eligible.some(s=>!busy.some(b=>b.staff_id===s.id&&b.start_at<x.end&&b.end_at>x.start))).map(x=>x.time),professionals:[...new Set(c.staff.map(s=>s.name))]};
 }
 export async function sendBooking(env,link,store,items,booking,requestId){
  if(!link||!link.connected||!link.crm_id)return null;
