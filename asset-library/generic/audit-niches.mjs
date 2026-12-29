@@ -4,7 +4,7 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const m=JSON.parse(read('./manifest.json')),policy=JSON.parse(read('./policy.json')).rules;
 const template=read('../../templates/liveon-generic/index.html'),preview=read('../../previews/liveon-generic/index.html');
 assert.equal(template,preview,'template/preview drift');
-const get=name=>JSON.parse(template.match(new RegExp('const '+name+'=([^\\n]+);'))[1]);
+const get=name=>JSON.parse(template.match(new RegExp('const '+name+'=(\\{[^\\n]*?\\});'))[1]);
 const profiles=get('PROFILES'),catalogs=get('NICHE_ASSETS'),rules=get('NICHE_SOURCE_RULES');
 assert.deepEqual(catalogs,m.catalogs);assert.deepEqual(rules,policy);
 const used=new Set();let count=0;

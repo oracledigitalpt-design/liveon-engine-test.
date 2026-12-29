@@ -14,5 +14,9 @@
     "universal": 0
   },
   "correction": "choripan moved from Acompanhamentos to Sanduíches",
-  "remaining": "Full visual, alpha and browser QA pending; automotive and universal intentionally empty; no publication."
+  "remaining": "Full visual, alpha and browser QA pending; automotive and universal intentionally empty; no publication.",
+  "static_assertions_executed": 746,
+  "static_assertion_failures": 0,
+  "javascript_syntax": "PASS",
+  "remote_readback": "Template and preview identical; manifest and policy match embedded definitions."
 }
