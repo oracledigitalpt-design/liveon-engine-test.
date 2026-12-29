@@ -16,3 +16,8 @@ database_name = "liveon-studio-db"
 database_id = "bc906609-0635-440f-b2fc-6722cd8ee8ee"
 
 # Trigger initial production build after branch selection.
+
+[[d1_databases]]
+binding = "CRM_DB"
+database_name = "webcutz"
+database_id = "24e694ec-da31-406a-82f4-1a8f7e1eabfb"
