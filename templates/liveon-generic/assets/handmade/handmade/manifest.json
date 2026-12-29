@@ -1,0 +1,87 @@
+{
+  "categoria": "handmade",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "handmade-01.png",
+      "w": 320,
+      "h": 270,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "handmade-02.png",
+      "w": 318,
+      "h": 281,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "handmade-03.png",
+      "w": 258,
+      "h": 329,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "handmade-04.png",
+      "w": 389,
+      "h": 241,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "handmade-05.png",
+      "w": 169,
+      "h": 309,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "handmade-06.png",
+      "w": 286,
+      "h": 296,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "handmade-07.png",
+      "w": 353,
+      "h": 339,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "handmade-08.png",
+      "w": 387,
+      "h": 339,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "handmade-09.png",
+      "w": 443,
+      "h": 270,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
