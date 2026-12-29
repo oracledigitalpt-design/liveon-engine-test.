@@ -1,0 +1,6 @@
+name = "liveon-private-studio"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+# Bind a dedicated D1 database as DB before deployment.
+# Configure Cloudflare Access for the entire Studio hostname.
+# Set ACCESS_ISSUER and ACCESS_AUD as environment variables.
