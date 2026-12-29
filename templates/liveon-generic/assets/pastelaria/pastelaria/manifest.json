@@ -1,0 +1,87 @@
+{
+  "categoria": "pastelaria",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "pastelaria-01.png",
+      "w": 385,
+      "h": 273,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "pastelaria-02.png",
+      "w": 317,
+      "h": 257,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "pastelaria-03.png",
+      "w": 373,
+      "h": 283,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "pastelaria-04.png",
+      "w": 390,
+      "h": 224,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "pastelaria-05.png",
+      "w": 259,
+      "h": 280,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "pastelaria-06.png",
+      "w": 340,
+      "h": 276,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "pastelaria-07.png",
+      "w": 347,
+      "h": 288,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "pastelaria-08.png",
+      "w": 376,
+      "h": 278,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "pastelaria-09.png",
+      "w": 366,
+      "h": 283,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}

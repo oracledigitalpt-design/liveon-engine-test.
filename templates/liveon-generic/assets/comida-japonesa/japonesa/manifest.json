@@ -1,0 +1,87 @@
+{
+  "categoria": "japonesa",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "japonesa-01.png",
+      "w": 396,
+      "h": 303,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "japonesa-02.png",
+      "w": 416,
+      "h": 308,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "japonesa-03.png",
+      "w": 390,
+      "h": 313,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "japonesa-04.png",
+      "w": 441,
+      "h": 197,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "japonesa-05.png",
+      "w": 356,
+      "h": 305,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "japonesa-06.png",
+      "w": 386,
+      "h": 317,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "japonesa-07.png",
+      "w": 445,
+      "h": 274,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "japonesa-08.png",
+      "w": 449,
+      "h": 284,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "japonesa-09.png",
+      "w": 426,
+      "h": 279,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
