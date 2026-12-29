@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 360,
+  "total": 378,
   "lotes": [
     {
       "batch": "bermudas",
@@ -205,6 +205,16 @@
     {
       "batch": "cafes-especiais",
       "dir": "templates/liveon-generic/assets/cafetaria/cafes-especiais",
+      "pngs": 9
+    },
+    {
+      "batch": "barbas-curtas",
+      "dir": "templates/liveon-generic/assets/barbearia/barbas-curtas",
+      "pngs": 9
+    },
+    {
+      "batch": "barbas-classicas",
+      "dir": "templates/liveon-generic/assets/barbearia/barbas-classicas",
       "pngs": 9
     }
   ],
