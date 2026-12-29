@@ -1,0 +1,380 @@
+[
+  {
+    "id": "vehicles-coupe-violeta",
+    "name": "Coupé desportivo violeta",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 1,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-coupe-violeta.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      0,
+      0,
+      418,
+      418
+    ],
+    "width": 393,
+    "height": 185,
+    "sha256": "f0ca8788c40728a9a1c6fd2e20b2c44ece765bd4958254f38f5ca46379c8f607",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-supercar-verde-dourado",
+    "name": "Superdesportivo verde e dourado",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 2,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-supercar-verde-dourado.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      418,
+      0,
+      836,
+      418
+    ],
+    "width": 398,
+    "height": 176,
+    "sha256": "aa2a09aa9fbe20b80f9c7b2e5b5ddee61738518566051d866b2f69cbb55d873e",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-muscle-vermelho",
+    "name": "Muscle car clássico vermelho",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 3,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-muscle-vermelho.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      836,
+      0,
+      1254,
+      418
+    ],
+    "width": 407,
+    "height": 179,
+    "sha256": "71f57f3325439a9a5d04ebf430c98876646500e630426b2ed5925c1f4b9c2714",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-cabriolet-azul",
+    "name": "Descapotável azul metalizado",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 4,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-cabriolet-azul.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      0,
+      418,
+      418,
+      836
+    ],
+    "width": 399,
+    "height": 193,
+    "sha256": "51fa241a54efb5a2b0dcba49f09e7d44399ecba620a07c7fcf691567e0cd25be",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-coupe-cobre",
+    "name": "Coupé desportivo cobre",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 5,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-coupe-cobre.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      418,
+      418,
+      836,
+      836
+    ],
+    "width": 399,
+    "height": 190,
+    "sha256": "fceaf28a5c616f811e4bd54d2adc977f222ad082c9dfae957beae4f6070eddae",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-gt-prata",
+    "name": "Gran turismo clássico prata",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 6,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-gt-prata.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      836,
+      418,
+      1254,
+      836
+    ],
+    "width": 411,
+    "height": 199,
+    "sha256": "1892effc73e5ca44267ab718db2c01e2dd7ad1c9d5e1c3e561b19794ce3955e8",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-coupe-marfim",
+    "name": "Coupé clássico marfim",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 7,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-coupe-marfim.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      0,
+      836,
+      418,
+      1254
+    ],
+    "width": 411,
+    "height": 207,
+    "sha256": "7438a67b570bb407385c9f2f740e2d3c6091b2aa60a1592398f2ee0d68480445",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-sedan-azul",
+    "name": "Sedan desportivo azul",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 8,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-sedan-azul.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      418,
+      836,
+      836,
+      1254
+    ],
+    "width": 399,
+    "height": 201,
+    "sha256": "12b9b68bc774e739e90baeb8d36a85cbc881b60d649663999cf6e3294b0879c0",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "vehicles-roadster-verde",
+    "name": "Roadster clássico verde",
+    "niche": "automotive",
+    "category": "Veículos",
+    "cell": 9,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/automotive/vehicles-roadster-verde.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/vehicles.jpg",
+    "crop_box": [
+      836,
+      836,
+      1254,
+      1254
+    ],
+    "width": 410,
+    "height": 191,
+    "sha256": "84cba6c7a693c19beb48b3e7f057d3bb9c272c3e7d4efcd3cd72ed86c74621d7",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-denim-escuro",
+    "name": "Jeans retos índigo escuro",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 1,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-denim-escuro.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      0,
+      0,
+      418,
+      418
+    ],
+    "width": 176,
+    "height": 381,
+    "sha256": "118aa7eab9dcbb52cca3a4d24fede9d66637ec064df0d17e65c4c9fdde237f7e",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-denim-largo",
+    "name": "Jeans largos azul lavado",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 2,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-denim-largo.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      418,
+      0,
+      836,
+      418
+    ],
+    "width": 219,
+    "height": 378,
+    "sha256": "8a3d3ea38aec3c04d026ea72a346586b3efc869142f583e1a3c42a4e75b8408d",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-cargo-grafite",
+    "name": "Calças cargo grafite",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 3,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-cargo-grafite.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      836,
+      0,
+      1254,
+      418
+    ],
+    "width": 197,
+    "height": 378,
+    "sha256": "16386816761e130f1083766b1c7aaca1e78fc30c4b261d0ab0b418048d4833e5",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-chino-bege",
+    "name": "Chinos bege",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 4,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-chino-bege.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      0,
+      418,
+      418,
+      836
+    ],
+    "width": 177,
+    "height": 384,
+    "sha256": "974d305d6499ee2bf69beb2334c9b05c209d6911aa8d88aebf06dc4d2f0de655",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-alfaiataria-preta",
+    "name": "Calças de alfaiataria pretas",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 5,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-alfaiataria-preta.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      418,
+      418,
+      836,
+      836
+    ],
+    "width": 186,
+    "height": 385,
+    "sha256": "aa3d610f77b715122bca6fca3f8cc69c222e720878eb3c5bee7d2d64880c9ad6",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-workwear-verde",
+    "name": "Calças workwear verde militar",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 6,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-workwear-verde.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      836,
+      418,
+      1254,
+      836
+    ],
+    "width": 196,
+    "height": 381,
+    "sha256": "bf2f7e911aa8a28024697288cc21ce1418377d1398548189269771279bce7baf",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-alfaiataria-cinza",
+    "name": "Calças de pregas cinza",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 7,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-alfaiataria-cinza.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      0,
+      836,
+      418,
+      1254
+    ],
+    "width": 195,
+    "height": 382,
+    "sha256": "38123bc095ee9ea2865ddb1092babd1ce88bacb52790ddbafddbe426b07a2bff",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-tecnica-taupe",
+    "name": "Calças técnicas taupe",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 8,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-tecnica-taupe.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      418,
+      836,
+      836,
+      1254
+    ],
+    "width": 206,
+    "height": 384,
+    "sha256": "f2123fa73dbafb58bfea30569778882b883ebf156cb85a1a0836f618680b4008",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  },
+  {
+    "id": "trousers-denim-marfim",
+    "name": "Jeans marfim",
+    "niche": "fashion",
+    "category": "Calças",
+    "cell": 9,
+    "brand_motif": false,
+    "file": "asset-library/generic/uploads/20261229-02/images/fashion/trousers-denim-marfim.webp",
+    "source_sheet": "asset-library/generic/uploads/20261229-02/originals/trousers.jpg",
+    "crop_box": [
+      836,
+      836,
+      1254,
+      1254
+    ],
+    "width": 206,
+    "height": 383,
+    "sha256": "6ee127d40fbfa8fa8b33cf3166424c2333e40b83bd835531706346d7012fbca3",
+    "illustrative": true,
+    "alpha_status": "initial extraction; edge QA pending"
+  }
+]
