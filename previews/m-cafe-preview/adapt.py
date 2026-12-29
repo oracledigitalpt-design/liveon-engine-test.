@@ -58,3 +58,27 @@ f.write_text(f.read_text()+"""
 # Preserve the original cart module contract and guarantee every featured ID resolves.
 f=p/'full-menu.js'
 f.write_text("import { products } from './products.js?v=mc3';\n"+f.read_text()+"\nfor (const product of products) { if (!menuSections.some(section => section.items.some(item => item.id === product.id))) { let section = menuSections.find(section => section.name === product.category); if (!section) { section = {name: product.category, items: []}; menuSections.push(section); } section.items.push(product); } }\nexport const menuItems = menuSections.flatMap(({items}) => items);\n")
+
+# MC4: independent editorial redesign, retain cinematic runtime and real menu.
+f=p/'full-menu.js'
+s=f.read_text().replace('export const menuItems=menuSections.flatMap(s=>s.items);','').replace('"name": "Take a Break"','"name": "Pequeno-almoço"')
+f.write_text(s)
+f=p/'index.html'
+s=f.read_text().replace('Brunch & Café · Carcavelos','PLANT-BASED · BRUNCH & COFFEE').replace('Plant powered.<br><em>Slow living.</em>','Good food.<br><em>Good mood.</em>').replace('Brunch vegetal, café e tempo à mesa.','Uma experiência à mesa, sem pressa.').replace('v=mc3','v=mc4').replace('<div id="cart-items"></div>','<div id="cart-items"></div><button id="clear-cart" class="text-button" type="button">Esvaziar carrinho</button>')
+f.write_text(s)
+f=p/'app.js'
+s=f.read_text().replace('v=mc3','v=mc4').replace('take-a-break-cart-v1','m-cafe-cart-v1')
+s+="\nbyId('clear-cart').addEventListener('click',()=>{basket={};try{localStorage.removeItem(key)}catch{}renderBasket();sound('touch')});\n"
+f.write_text(s)
+f=p/'products.js'
+f.write_text(f.read_text().replace('Brunch doce','What a Choc').replace('Sugestão visual de apresentação da carta.','Panquecas vegan de banana e chocolate. Imagem ilustrativa.'))
+f=p/'full-menu.js'
+f.write_text(f.read_text().replace('v=mc3','v=mc4'))
+f=p/'style.css'
+f.write_text(f.read_text()+"""
+:root{--display: 'Bodoni Moda',Georgia,serif}body{background:#f6f1e7;color:#233e35}.masthead,.menu-header{border:0!important}.brand img{display:none}.brand span{font:700 clamp(24px,4vw,48px)/.8 Georgia,serif;letter-spacing:-.08em}.intro::before{background:linear-gradient(90deg,#172e28e8,#172e2850,transparent),linear-gradient(0deg,#172e2899,transparent 45%)}.cover-copy h1{letter-spacing:-.075em}.scene[data-art="pancakes"]{background:#e8c8b7;color:#263f35}.scene[data-art="tartare"]{background:#d6dec1;color:#263f35}.scene[data-art="latte"]{background:#dfc7a6;color:#263f35}.scene-monument{opacity:.23;letter-spacing:-.09em}.scene-hero{filter:drop-shadow(0 28px 18px #26352c35);animation:mcfloat 5.5s ease-in-out infinite}.scene-piece{animation:mcpiece 4.7s ease-in-out infinite alternate}.scene-piece:nth-of-type(3){animation-delay:-2s}.product-visual{border:0!important;border-radius:0!important;background:radial-gradient(ellipse,#fff9ee,#e5dbc6)!important;overflow:visible!important}.product-visual img{filter:drop-shadow(0 25px 15px #273a302e);animation:mcproduct 5s ease-in-out infinite}.product-prev,.product-next,#prev-scene,#next-scene{display:none!important}.visual-rail figure{background:none!important;padding:0!important}.visual-rail img{filter:drop-shadow(0 15px 9px #26352c26)}.visual-rail figcaption{font-style:italic}.filled{border-radius:0!important;background:#263f35!important;color:#fff9ed!important}.cart-row{border-radius:0!important}#clear-cart{margin:12px 0} @keyframes mcfloat{0%,100%{transform:translate(-50%,-50%) translateY(-5px)}50%{transform:translate(-50%,-50%) translateY(-20px)}}@keyframes mcpiece{from{translate:0 -4px;rotate:-2deg}to{translate:0 12px;rotate:2deg}}@keyframes mcproduct{0%,100%{translate:0 -5px}50%{translate:0 -18px}}@media(prefers-reduced-motion:reduce){.scene-hero,.scene-piece,.product-visual img{animation:none!important}}
+""")
+f=p/'sw.js'
+f.write_text(f.read_text().replace('mc3','mc4').replace('m-cafe-','m-cafe-mc4-'))
+(p/'version.json').write_text(json.dumps({'revision':'mc4'}))
+assert (p/'full-menu.js').read_text().count('export const menuItems')==1
