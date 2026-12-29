@@ -1,13 +1,13 @@
 {
-  "version": 3,
+  "version": 4,
   "scope": "Generic demo assets only; no prices or actual service claims",
   "source_policy": "Exact URL ownership whitelist; pinned revision, category and niche must agree. Missing or rejected images use neutral placeholder only. Illustrative assets; full visual approval pending.",
   "counts": {
-    "fashion": 41,
+    "fashion": 50,
     "barber": 8,
     "beauty": 45,
     "food": 23,
-    "automotive": 9,
+    "automotive": 18,
     "universal": 0,
     "sport": 9
   },
@@ -335,6 +335,78 @@
         "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/fashion/streetwear-tee-ameixa.webp",
         "illustrative": true,
         "brand_motif": true
+      },
+      {
+        "id": "trousers-denim-escuro",
+        "name": "Jeans retos índigo escuro",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-denim-escuro.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-denim-largo",
+        "name": "Jeans largos azul lavado",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-denim-largo.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-cargo-grafite",
+        "name": "Calças cargo grafite",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-cargo-grafite.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-chino-bege",
+        "name": "Chinos bege",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-chino-bege.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-alfaiataria-preta",
+        "name": "Calças de alfaiataria pretas",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-alfaiataria-preta.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-workwear-verde",
+        "name": "Calças workwear verde militar",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-workwear-verde.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-alfaiataria-cinza",
+        "name": "Calças de pregas cinza",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-alfaiataria-cinza.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-tecnica-taupe",
+        "name": "Calças técnicas taupe",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-tecnica-taupe.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "trousers-denim-marfim",
+        "name": "Jeans marfim",
+        "category": "Calças",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/fashion/trousers-denim-marfim.webp",
+        "illustrative": true,
+        "brand_motif": false
       }
     ],
     "barber": [
@@ -974,6 +1046,78 @@
         "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./5c931a378ba1bf071210dc9408e8587e291e8614/asset-library/generic/uploads/20261229/images/automotive/helmets-preto-violeta.webp",
         "illustrative": true,
         "brand_motif": false
+      },
+      {
+        "id": "vehicles-coupe-violeta",
+        "name": "Coupé desportivo violeta",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-coupe-violeta.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-supercar-verde-dourado",
+        "name": "Superdesportivo verde e dourado",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-supercar-verde-dourado.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-muscle-vermelho",
+        "name": "Muscle car clássico vermelho",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-muscle-vermelho.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-cabriolet-azul",
+        "name": "Descapotável azul metalizado",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-cabriolet-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-coupe-cobre",
+        "name": "Coupé desportivo cobre",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-coupe-cobre.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-gt-prata",
+        "name": "Gran turismo clássico prata",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-gt-prata.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-coupe-marfim",
+        "name": "Coupé clássico marfim",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-coupe-marfim.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-sedan-azul",
+        "name": "Sedan desportivo azul",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-sedan-azul.webp",
+        "illustrative": true,
+        "brand_motif": false
+      },
+      {
+        "id": "vehicles-roadster-verde",
+        "name": "Roadster clássico verde",
+        "category": "Veículos",
+        "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./4968c386779250982606a9399b258aa738b2288e/asset-library/generic/uploads/20261229-02/images/automotive/vehicles-roadster-verde.webp",
+        "illustrative": true,
+        "brand_motif": false
       }
     ],
     "universal": [],
@@ -1053,16 +1197,13 @@
     ]
   },
   "pending": {
-    "fashion": [
-      "Calças"
-    ],
+    "fashion": [],
     "barber": [
       "Tratamentos"
     ],
     "beauty": [],
     "food": [],
     "automotive": [
-      "Veículos",
       "Pintura",
       "Detalhe",
       "Acessórios"

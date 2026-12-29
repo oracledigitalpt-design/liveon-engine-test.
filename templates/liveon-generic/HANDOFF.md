@@ -22,3 +22,8 @@
 - 135 total catalog references, seven isolated profiles. Added sport profile; split haircuts across barber and beauty; flagged streetwear graphics. No new engine or deployment.
 - Exact source URLs pinned to asset commit 5c931a378ba1bf071210dc9408e8587e291e8614. Original checksums verified; alpha quality remains provisional; illustrative helmet finish, not safety certification.
 - Run node asset-library/generic/audit-niches.mjs; browser QA and publication still pending.
+
+## Second user-provided batch — 2026-12-29
+- Preserved two original sheets and 18 individual WebP files in asset-library/generic/uploads/20261229-02.
+- Automotive / Veículos: nine; Fashion / Calças: nine. Total 153 catalog references. Existing categories and seven profiles unchanged. Illustrative car styling; no claimed vehicle make/model or paint specification.
+- Original checksums and exact URL ownership verified. Source asset commit 4968c386779250982606a9399b258aa738b2288e. Alpha edge quality provisional; browser QA and publication pending.
