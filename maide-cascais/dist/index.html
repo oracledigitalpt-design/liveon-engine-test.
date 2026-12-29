@@ -28,49 +28,48 @@
     </nav>
   </header>
   <main id="inicio">
-    <section class="hero" aria-label="Da manhã à noite no Mâide">
+    <section class="hero" id="experience" data-moment="brunch" aria-label="Da manhã à noite no Mâide">
+      <div class="stage" id="stage" data-scene="brunch" aria-label="Montra gastronómica, desliza ou usa as setas para mudar de cena" tabindex="0">
+        <div class="stage-noise" aria-hidden="true"></div>
+        <div class="scene-type" id="scene-type" aria-hidden="true">Brunch</div>
+        <div class="art" id="scene-art">
+          <img class="companion first" src="assets/bagel.webp" alt="">
+          <img class="companion second" src="assets/shakshuka.webp" alt="">
+          <img class="companion third" src="assets/espresso.webp" alt="">
+          <img class="scene-plate" src="assets/benedict.webp" alt="Imagem ilustrativa de ovos Benedict">
+        </div>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow"><span></span> MÂIDE CASCAIS</p>
         <h1>À mesa,<br><em>sem pressa.</em></h1>
-        <p class="hero-description">Do primeiro café ao último prato. Brunch, almoço e jantar em Cascais.</p>
         <a class="action" href="#ementa">Explorar a ementa</a>
       </div>
-      <div class="hero-experience">
-        <div class="stage" id="stage" data-scene="brunch" aria-label="Montra gastronómica, deslize para mudar de cena" tabindex="0">
-          <div class="scene-type" id="scene-type" aria-hidden="true">Brunch</div>
-          <div class="art" id="scene-art">
-            <img class="companion first" src="assets/bagel.webp" alt="">
-            <img class="companion second" src="assets/shakshuka.webp" alt="">
-            <img class="companion third" src="assets/espresso.webp" alt="">
-            <img class="scene-plate" src="assets/benedict.webp" alt="Imagem ilustrativa de ovos Benedict">
-          </div>
-          <div class="stage-meta">
-            <span class="scene-label" id="scene-label" aria-live="polite">Ovos Benedict</span>
-            <span class="caption">Imagem ilustrativa LIVEON</span>
-          </div>
+      <div class="stage-meta">
+        <span class="scene-label" id="scene-label" aria-live="polite">Ovos Benedict</span>
+        <span class="caption">Imagem ilustrativa</span>
+      </div>
+      <div class="stage-controls">
+        <div class="scene-nav" aria-label="Momentos à mesa">
+          <button type="button" data-scene="brunch" aria-pressed="true">Brunch</button>
+          <button type="button" data-scene="all-day" aria-pressed="false">Almoço e jantar</button>
+          <button type="button" data-scene="drinks" aria-pressed="false">Bebidas</button>
         </div>
-        <div class="stage-controls">
-          <div class="scene-nav" aria-label="Momentos à mesa">
-            <button type="button" data-scene="brunch" aria-pressed="true">Brunch</button>
-            <button type="button" data-scene="all-day" aria-pressed="false">Almoço e jantar</button>
-            <button type="button" data-scene="drinks" aria-pressed="false">Bebidas</button>
-          </div>
-          <button type="button" class="sound" id="sound" aria-label="Ativar som" aria-pressed="false">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M15 9c2 2 2 4 0 6m3-9c4 3 4 9 0 12"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/></svg>
-          </button>
-        </div>
+        <button type="button" class="sound" id="sound" aria-label="Ativar som" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M15 9c2 2 2 4 0 6m3-9c4 3 4 9 0 12"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
       </div>
     </section>
 
     <section class="menu" id="ementa" aria-labelledby="menu-title">
       <div class="menu-heading">
         <div><p class="eyebrow"><span></span> BRUNCH · ALMOÇO · JANTAR</p><h2 id="menu-title">A ementa</h2></div>
-        <p>Preços indicativos. Confirma a ementa e a disponibilidade com o restaurante.</p>
+        <p>Fotografias ilustrativas. Confirma os preços e a disponibilidade com o Mâide.</p>
       </div>
       <div class="menu-tools">
         <div id="groups" class="category-nav" aria-label="Categorias da ementa"></div>
         <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="menu-search" type="search" placeholder="Pesquisar na ementa" autocomplete="off"></label>
       </div>
+      <nav id="sections" class="section-nav" aria-label="Secções da categoria"></nav>
       <div id="menu-content" class="menu-content"></div>
       <noscript><p>Ativa o JavaScript para explorar a ementa interativa. <a href="https://www.instagram.com/maide_cascais/">Consulta a ementa no Instagram do Mâide.</a></p></noscript>
     </section>
@@ -95,7 +94,7 @@
   </main>
   <footer>
     <a href="#inicio" class="brand">MÂIDE</a>
-    <p>Demonstração independente da PLUGUZ. Pedidos simulados.<br>Fotografias de ambiente do perfil do Mâide. Recortes gastronómicos ilustrativos do acervo LIVEON.</p>
+    <p>Demonstração independente da PLUGUZ. Pedidos simulados.<br>Fotografias de ambiente do perfil do Mâide. Fotografias de produto e composições LIVEON ilustrativas.</p>
   </footer>
 
   <button type="button" class="floating-cart" id="floating-cart" hidden><span>Ver pedido <b id="floating-count"></b></span><strong id="floating-total"></strong></button>

@@ -20,6 +20,13 @@ export const groups = [
       ['Ovos Benedict Salmão', 1000, 'Pão de fermentação lenta ou croissant folhado, salmão fumado, ovo escalfado, cebolinho e molho holandês.'],
       ['Shakshuka', 1000, 'Caldo de tomate, pimentão, cebola e ovo, acompanhado de pão.'],
     ], 'Uber Eats'],
+    ['Tostas e bagels', [
+      ['Avo on Toast', 900, 'Abacate, ovo escalfado, feta, tomate cherry e microvegetais.'],
+      ['Bagel de salmão', 950, 'Queijo creme, salmão fumado e cebolinho.'],
+      ['Bagel Benedict', 1150, 'Salmão fumado, ovo escalfado, cebolinho e molho holandês.'],
+      ['Bagel de ovo e bacon', 900, 'Bacon, ovo, rúcula, paprica e maionese japonesa.'],
+      ['Breakfast Burger', 1000, 'Ovo, bacon, abacate, espinafres e maple syrup em brioche.'],
+    ], 'Uber Eats'],
   ]},
   { id: 'all-day', name: 'Almoço e jantar', sections: [
     ['Couvert', [
@@ -54,7 +61,7 @@ export const groups = [
     ['Ramen', [
       ['Ramen vegetariano', 1250, 'Caldo de shiitake com tofu, noodles de trigo, pak choi, brócolos, rebentos de soja, cebolo, nori e ovo cozido.'],
       ['Ramen de porco', 1250, 'Barriga de porco, noodles de trigo, pak choi, rebentos de soja, cebolo, nori e ovo cozido.', 'ramen'],
-      ['Ramen de vaca', 1300],
+      ['Ramen de vaca', 1300, 'Carne de vaca, noodles de trigo, pak choi, rebentos de soja, cebolo, alga nori e ovo cozido.'],
     ], 'TheFork'],
     ['Risottos', [
       ['Risotto vegetariano', 1200, 'Cogumelos, espargos, cebolo e parmesão.'],
@@ -70,6 +77,15 @@ export const groups = [
       ['Nasi goreng de frango', 1100, 'Arroz no wok com legumes, ovo estrelado, rebentos e soja.'],
       ['Yakisoba de camarão', 1200, 'Noodles de trigo no wok com vegetais e molho de soja.'],
       ['Pad thai de camarão', 1290, 'Noodles de arroz, camarão, ovo, amendoins e rebentos de soja.'],
+    ], 'TheFork'],
+  ]},
+  { id: 'desserts', name: 'Sobremesas', sections: [
+    ['Sobremesas', [
+      ['Mousse de chocolate', 500, 'Com granola crocante.'],
+      ['Mousse al latte', 500, 'Com coulis de frutos silvestres e granola crocante.'],
+      ['Brownie de chocolate', 550, 'Com crumble de avelã e gelado de baunilha.'],
+      ['Tarte de lima', 600],
+      ['Gelado de sésamo', 350],
     ], 'TheFork'],
   ]},
   { id: 'drinks', name: 'Bebidas', sections: [
@@ -100,6 +116,10 @@ export const groups = [
       ['Sangria de espumante 1 L', 1500], ['Sangria de espumante 2 L', 2500],
       ['Sangria Mâide 1 L', 1600], ['Sangria Mâide 2 L', 2700],
     ]],
+    ['Cocktails', [
+      ['Mimosa', 450], ['Bloody Mary', 850], ['Mojito', 800], ['Caipirinha', 800],
+      ['Caipiroska', 800], ['Espresso Martini', 900], ['Morangoska', 850], ['Mojito de espumante', 1000],
+    ], 'TheFork'],
   ]},
 ];
 

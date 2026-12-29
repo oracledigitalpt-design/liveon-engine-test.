@@ -11,3 +11,7 @@
 Abertura em três cenas: Ovos Benedict (brunch), Tempura de camarão (almoço e jantar) e Cappuccino (bebidas). Companheiros de categoria: bagel de salmão, shakshuka, gyozas, ramen de porco, espresso, iced latte e affogato. Cada recorte é independente, em WebP com alpha real. São ilustrações do acervo LIVEON, identificadas como tal no site. Produtos sem correspondência visual rigorosa têm ficha tipográfica.
 
 Fontes originais no GitHub sob `templates/liveon-generic/assets/brunch/brunch-especial`, `comida-japonesa/japonesa` e `cafetaria/{cafetaria,cafes-especiais}`. As imagens de sala, esplanada e mesa no site foram enquadradas a partir de IMG_3547(1).webp e IMG_3558.webp fornecidas pelo Gustavo, com atribuição ao perfil do Mâide. Não foram geradas novas fotografias.
+
+## REV02
+
+A versão de estreia é a referência de preço e texto para os seus 80 artigos. A REV02 acrescenta tostas e bagels do menu publicado no Uber Eats, e sobremesas e cocktails da ementa do TheFork. As fontes não detalham todas as receitas. As fichas sem ingredientes publicados são assinaladas na interface. As fotografias de produto são representações e não documentam o empratamento real.
