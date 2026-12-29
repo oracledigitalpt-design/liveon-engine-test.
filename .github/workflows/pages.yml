@@ -252,6 +252,15 @@ jobs:
           PY
       - name: Replace CRAVE test slot with LIVEON X
         run: python previews/liveon-x/package.py
+      - name: Publish independent Crave Pizza storefront
+        run: |
+          rm -rf dist/crave-pizza
+          mkdir -p dist/crave-pizza
+          cp -a previews/crave-pizza/. dist/crave-pizza/
+          cp -a dist/catalog-assets dist/food dist/crave-pizza/
+          cp -a previews/brasita/fonts dist/crave-pizza/
+          test -f dist/crave-pizza/catalog.html
+          grep -q 'Fresh out of love' dist/crave-pizza/index.html
       - name: Include standalone LIVEON Generic
         run: |
           mkdir -p dist/liveon-generic
