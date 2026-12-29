@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 207,
+  "total": 234,
   "lotes": [
     {
       "batch": "bermudas",
@@ -115,6 +115,21 @@
     {
       "batch": "unhas-gelinho",
       "dir": "templates/liveon-generic/assets/unhas/unhas-gelinho",
+      "pngs": 9
+    },
+    {
+      "batch": "imobiliario",
+      "dir": "templates/liveon-generic/assets/imobiliario/imobiliario",
+      "pngs": 9
+    },
+    {
+      "batch": "bones-premium",
+      "dir": "templates/liveon-generic/assets/moda/bones-premium",
+      "pngs": 9
+    },
+    {
+      "batch": "moda-hype",
+      "dir": "templates/liveon-generic/assets/moda/moda-hype",
       "pngs": 9
     }
   ],

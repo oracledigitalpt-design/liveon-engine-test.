@@ -1,0 +1,87 @@
+{
+  "categoria": "imobiliario",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "imobiliario-01.png",
+      "w": 474,
+      "h": 285,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "imobiliario-02.png",
+      "w": 249,
+      "h": 354,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "imobiliario-03.png",
+      "w": 456,
+      "h": 270,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "imobiliario-04.png",
+      "w": 477,
+      "h": 326,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "imobiliario-05.png",
+      "w": 346,
+      "h": 322,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "imobiliario-06.png",
+      "w": 472,
+      "h": 289,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "imobiliario-07.png",
+      "w": 471,
+      "h": 252,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "imobiliario-08.png",
+      "w": 455,
+      "h": 277,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "imobiliario-09.png",
+      "w": 482,
+      "h": 274,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
