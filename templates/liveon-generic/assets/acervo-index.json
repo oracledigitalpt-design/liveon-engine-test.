@@ -1,6 +1,6 @@
 {
   "descricao": "Acervo de PNG recortados por nicho",
-  "total": 81,
+  "total": 99,
   "lotes": [
     {
       "batch": "bermudas",
@@ -45,6 +45,16 @@
     {
       "batch": "skate",
       "dir": "templates/liveon-generic/assets/skate/skate",
+      "pngs": 9
+    },
+    {
+      "batch": "cafetaria",
+      "dir": "templates/liveon-generic/assets/cafetaria/cafetaria",
+      "pngs": 9
+    },
+    {
+      "batch": "joalharia",
+      "dir": "templates/liveon-generic/assets/joalharia/joalharia",
       "pngs": 9
     }
   ],
