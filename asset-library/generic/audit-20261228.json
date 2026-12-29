@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3fdedaf44c55dbbe4528273b57b3d8901964c549",
+  "remote_source_paths_verified": 54,
+  "missing_source_paths": 0,
+  "duplicate_git_blobs": 0,
+  "static_image_src": 0,
+  "counts": {
+    "fashion": 5,
+    "barber": 3,
+    "beauty": 23,
+    "food": 23,
+    "automotive": 0,
+    "universal": 0
+  },
+  "correction": "choripan moved from Acompanhamentos to Sanduíches",
+  "remaining": "Full visual, alpha and browser QA pending; automotive and universal intentionally empty; no publication."
+}

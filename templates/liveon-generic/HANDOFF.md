@@ -8,3 +8,8 @@
 - QA: repository source paths enumerated; sample visual checks; catalog ID and URL uniqueness checked. Browser QA and alpha audit of every asset still required; no production approval.
 - Publication: isolated branch; main and published Pages unchanged. Do not trigger heavy portfolio build solely for this Generic change.
 - Next: acquire approved neutral automotive imagery and missing fashion/barber categories; verify in isolated browser preview before promotion.
+
+## Segregation audit — 2026-12-28
+- Verified all 54 source paths at pinned remote revisions; no missing paths or duplicate Git blobs.
+- Introduced exact URL ownership whitelist and category validation for every catalog item and image rendering; wrong-niche URLs are rejected and use neutral placeholder only. Storage is now isolated by project path and niche; unconfigured items cannot enter the bag. Corrected choripan category to Sanduíches.
+- Re-run `node asset-library/generic/audit-niches.mjs` for static regression checks. Full visual/alpha/browser QA remains open. Isolated branch only; no Pages deployment.

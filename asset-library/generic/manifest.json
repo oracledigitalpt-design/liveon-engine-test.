@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "Generic demo assets only; no prices or actual service claims",
-  "source_policy": "Existing portfolio assets, pinned Git revisions; no client names or logos in catalog labels. Visual inspection partial.",
+  "source_policy": "Exact URL ownership whitelist; pinned revision, category and niche must agree. Missing or rejected images use neutral placeholder only. Illustrative assets; full visual approval pending.",
   "counts": {
     "fashion": 5,
     "barber": 3,
@@ -329,7 +329,7 @@
       {
         "id": "choripan",
         "name": "Sanduíche grelhada",
-        "category": "Acompanhamentos",
+        "category": "Sanduíches",
         "source": "https://raw.githubusercontent.com/oracledigitalpt-design/liveon-engine-test./8ffa467614b7ba6f6335691d8cb8637e4333886d/previews/brasita/catalog-assets/choripan.webp",
         "illustrative": true
       },
