@@ -244,6 +244,12 @@ jobs:
           for f in ('index.html','atelier.js','liveon-core.js','manifest.webmanifest','version.json','motorcycle-helmet.glb','sport-motorcycle-v1-lod0.glb','wheel.glb','vendor/three/build/three.module.js','vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm','fonts/type.css'):
               assert (p/f).is_file(), f
           PY
+      - name: Restore shared cafe photography required by LIVEON X
+        run: |
+          mkdir -p /tmp/m-cafe-source dist/m-cafe-preview/assets
+          curl -fsSL https://codeload.github.com/oracledigitalpt-design/take-a-break-liveon/tar.gz/b38c4f4778504837708bcc949b24fe9b414896e2 | tar -xz --strip-components=1 -C /tmp/m-cafe-source
+          cp -a /tmp/m-cafe-source/dist/assets/. dist/m-cafe-preview/assets/
+          test -f dist/m-cafe-preview/assets/latte.webp
       - name: Replace CRAVE test slot with LIVEON X
         run: python previews/liveon-x/package.py
       - name: Publish independent Crave Pizza storefront
