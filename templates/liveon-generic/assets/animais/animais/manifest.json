@@ -1,0 +1,87 @@
+{
+  "categoria": "animais",
+  "pngs_individuais": 9,
+  "ficheiros": [
+    {
+      "file": "animais-01.png",
+      "w": 284,
+      "h": 302,
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "animais-02.png",
+      "w": 350,
+      "h": 191,
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "animais-03.png",
+      "w": 375,
+      "h": 269,
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "animais-04.png",
+      "w": 363,
+      "h": 275,
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "file": "animais-05.png",
+      "w": 468,
+      "h": 184,
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "file": "animais-06.png",
+      "w": 345,
+      "h": 278,
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "animais-07.png",
+      "w": 409,
+      "h": 316,
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "animais-08.png",
+      "w": 206,
+      "h": 339,
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "animais-09.png",
+      "w": 436,
+      "h": 300,
+      "cell": [
+        3,
+        3
+      ]
+    }
+  ]
+}
