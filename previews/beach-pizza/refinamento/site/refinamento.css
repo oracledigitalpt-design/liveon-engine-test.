@@ -85,3 +85,21 @@ body :is(button,a,input) { touch-action:manipulation; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
 }
+
+/* Editorial catalogue for the Marina revision. */
+:root { --beach-ink:#193f38; --beach-paper:#fffaf0; --beach-muted:#435a50; --beach-line:#e0d6c6; }
+body>header .catalog-wordmark { padding:0; border:0; background:none; cursor:pointer; }
+.menu-controls { background:#f7ecde; padding-block:5px 9px; }
+#categories button[aria-pressed=true] { color:#254f43; text-decoration-color:#9c4c49; text-decoration-thickness:2px; }
+#stage { background:radial-gradient(ellipse at 50% 59%,#ead4bc 0%,#fdf6e9 66%)!important; }
+.menu-list { max-width:1510px; padding-top:clamp(34px,6vw,78px); }
+#menuGrid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,2.4vw,36px); }
+#menuGrid .menu-item { border-top:0; padding:0; gap:5px; }
+#menuGrid .menu-item img { aspect-ratio:4/3; height:auto; width:100%; min-height:0; background:radial-gradient(ellipse,#ead9ba66,transparent 71%); }
+#menuGrid .menu-item span { font:650 clamp(20px,2.4vw,41px)/1 var(--display); letter-spacing:-.043em; overflow-wrap:anywhere; }
+#menuGrid .menu-item[aria-current=true] span { text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; }
+#notice:not(:empty) { color:#204e42; font-weight:750; }
+@media (max-width:760px) {
+  #menuGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:21px 13px; }
+  #menuGrid .menu-item span { font-size:clamp(20px,5vw,29px); }
+}

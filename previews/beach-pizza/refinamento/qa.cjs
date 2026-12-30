@@ -16,6 +16,9 @@ const assert = require('node:assert/strict');
       await page.goto(base,{waitUntil:'networkidle'});
       await page.locator('.cover-image').evaluate(img=>img.decode());
       assert.equal(await page.title(),'Beach Pizza · Experiência LIVEON');
+      assert.equal(await page.locator('#bp-cover .bp-cover-detail').count(),3);
+      assert.equal(await page.locator('.site-bar .wordmark').getAttribute('href'),null);
+      assert.equal(await page.locator('#bp-cover .lead').textContent(),'Da marina.');
       if (process.env.BEACH_QA_OUTPUT) await page.screenshot({path:`${process.env.BEACH_QA_OUTPUT}/${label}-home.png`});
       if(label==='desktop'){
         await page.locator('.start').click();
@@ -54,6 +57,8 @@ const assert = require('node:assert/strict');
       assert.match(await page.locator('#waMessage').innerText(),/2 × Margherita/);
       await page.locator('#simulateSend').click();
       assert.match(await page.locator('#waStatus').innerText(),/simulado/);
+      assert.match(await page.locator('#bpReceipt').innerText(),/32,00/);
+      assert.equal(await page.locator('.catalog-wordmark').getAttribute('href'),null);
       await page.locator('#close').click();
       await page.locator('#categories').getByRole('button',{name:'Sobremesas',exact:true}).click();
       assert.equal(await page.locator('#menuGrid button').count(),5);
@@ -62,6 +67,7 @@ const assert = require('node:assert/strict');
         assert.ok(await search.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16),'Search focus must not trigger iOS input zoom');
       }
       await search.fill('sombrero');
+      await page.waitForFunction(()=>document.querySelectorAll('#menuGrid button').length===1);
       assert.equal(await page.locator('#menuGrid button').count(),1);
       assert.match(await product.innerText(),/Sombrero/i);
       await page.getByRole('searchbox').fill('zzzz-sem-resultados');
