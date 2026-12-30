@@ -61,13 +61,19 @@
       <div class="lab-grid">
         <div class="lab-preview" id="preview">
           <img id="preview-image" alt="" decoding="async" loading="lazy" draggable="false">
+          <img id="compare-overlay" src="assets/coral.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false">
           <div class="preview-caption"><span id="preview-name"></span><small>IMAGEM ILUSTRATIVA</small></div>
         </div>
         <div class="lab-controls" id="lab-controls">
+          <div id="comparison">
+            <label for="compare-range">Comparar violeta e coral</label>
+            <input id="compare-range" type="range" min="0" max="100" value="100" aria-valuetext="100% violeta, 0% coral">
+          </div>
+          <div id="style-picker"></div>
           <h3 id="lab-service-title">Escolhe um serviço</h3>
           <div id="service-list" aria-labelledby="lab-service-title" role="group"></div>
+          <div id="more-services"></div>
           <div id="service-details"></div>
-          <div id="style-picker"></div>
           <button class="action add" id="add" type="button">Guardar na Beauty Bag <span aria-hidden="true">+</span></button>
           <p class="source-note" id="pricing-note"></p>
         </div>
@@ -87,6 +93,7 @@
     <p>Demonstração conceptual independente da PLUGUZ.<br>Fotografia ilustrativa, com modelos gerados.</p>
     <div><a href="https://www.baebemakeup.com/">Site oficial BÆBE</a><a href="https://www.instagram.com/baebe_beautyexpress/">Instagram</a><a href="tel:+351912573883">+351 912 573 883</a></div>
   </footer>
+  <button class="bag-open quick-bag" type="button" aria-haspopup="dialog" aria-controls="bag" hidden>Beauty Bag <span data-count>0</span></button>
   <dialog id="bag" aria-labelledby="bag-title">
     <div class="drawer"><header><h2 id="bag-title">Beauty <em>Bag.</em></h2><button class="close" type="button" aria-label="Fechar Beauty Bag">×</button></header>
       <div id="bag-content"></div>
