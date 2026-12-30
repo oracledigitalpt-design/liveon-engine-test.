@@ -404,7 +404,7 @@ const items = [
     "Vinhos",
     "",
     2000,
-    "",
+    "altitude-branco",
     "Vinhos"
   ],
   [
@@ -412,7 +412,7 @@ const items = [
     "Vinhos",
     "",
     2000,
-    "",
+    "altitude-tinto",
     "Vinhos"
   ],
   [
@@ -420,7 +420,7 @@ const items = [
     "Vinhos",
     "",
     2600,
-    "",
+    "caranto-pinot-noir",
     "Vinhos"
   ],
   [
@@ -428,7 +428,7 @@ const items = [
     "Vinhos",
     "",
     2200,
-    "",
+    "pacheca-tinto",
     "Vinhos"
   ],
   [
@@ -436,7 +436,7 @@ const items = [
     "Vinhos",
     "",
     2200,
-    "",
+    "pacheca-branco",
     "Vinhos"
   ],
   [
@@ -444,7 +444,7 @@ const items = [
     "Vinhos",
     "",
     2000,
-    "",
+    "papa-figos-branco",
     "Vinhos"
   ],
   [
@@ -452,7 +452,7 @@ const items = [
     "Vinhos",
     "Tinto/branco/rose.",
     450,
-    "",
+    "papa-figos-copo",
     "Vinhos"
   ],
   [
@@ -460,7 +460,7 @@ const items = [
     "Vinhos",
     "",
     2000,
-    "",
+    "papa-figos-rose",
     "Vinhos"
   ],
   [
@@ -468,7 +468,7 @@ const items = [
     "Vinhos",
     "",
     2000,
-    "",
+    "papa-figos-tinto",
     "Vinhos"
   ],
   [
@@ -476,7 +476,7 @@ const items = [
     "Vinhos",
     "",
     1800,
-    "",
+    "pouca-roupa-branco",
     "Vinhos"
   ],
   [
@@ -484,7 +484,7 @@ const items = [
     "Vinhos",
     "Tinto/branco/rose.",
     500,
-    "",
+    "pouca-roupa-copo",
     "Vinhos"
   ],
   [
@@ -492,7 +492,7 @@ const items = [
     "Vinhos",
     "",
     1800,
-    "",
+    "pouca-roupa-rose",
     "Vinhos"
   ],
   [
@@ -500,7 +500,7 @@ const items = [
     "Vinhos",
     "",
     1800,
-    "",
+    "pouca-roupa-tinto",
     "Vinhos"
   ],
   [
@@ -508,7 +508,7 @@ const items = [
     "Vinhos",
     "",
     3600,
-    "",
+    "primitivo-capoforte",
     "Vinhos"
   ],
   [
@@ -516,7 +516,7 @@ const items = [
     "Bebidas",
     "",
     250,
-    "",
+    "seven-up",
     "Bebidas"
   ],
   [
@@ -524,7 +524,7 @@ const items = [
     "Bebidas",
     "",
     400,
-    "",
+    "amarguinha",
     "Bebidas"
   ],
   [
@@ -532,7 +532,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "birra-italiana",
     "Bebidas"
   ],
   [
@@ -540,7 +540,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "campari",
     "Bebidas"
   ],
   [
@@ -548,7 +548,7 @@ const items = [
     "Bebidas",
     "",
     250,
-    "",
+    "coca-cola",
     "Bebidas"
   ],
   [
@@ -556,7 +556,7 @@ const items = [
     "Bebidas",
     "",
     250,
-    "",
+    "coca-cola-zero",
     "Bebidas"
   ],
   [
@@ -564,7 +564,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "ginginha",
     "Bebidas"
   ],
   [
@@ -572,7 +572,7 @@ const items = [
     "Bebidas",
     "",
     250,
-    "",
+    "guarana",
     "Bebidas"
   ],
   [
@@ -580,7 +580,7 @@ const items = [
     "Bebidas",
     "",
     250,
-    "",
+    "ice-tea",
     "Bebidas"
   ],
   [
@@ -588,7 +588,7 @@ const items = [
     "Bebidas",
     "",
     300,
-    "",
+    "licor-beirao",
     "Bebidas"
   ],
   [
@@ -604,7 +604,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "limoncello",
     "Bebidas"
   ],
   [
@@ -612,7 +612,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "moscatel",
     "Bebidas"
   ],
   [
@@ -620,7 +620,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "pellegrino",
     "Bebidas"
   ],
   [
@@ -628,7 +628,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "porto-ruby",
     "Bebidas"
   ],
   [
@@ -636,7 +636,7 @@ const items = [
     "Bebidas",
     "",
     500,
-    "",
+    "porto-tawny",
     "Bebidas"
   ],
   [
@@ -676,7 +676,7 @@ const items = [
     "Bebidas",
     "",
     260,
-    "",
+    "somersby",
     "Bebidas"
   ],
   [
@@ -692,7 +692,7 @@ const items = [
     "Bebidas",
     "",
     200,
-    "",
+    "super-bock-20",
     "Bebidas"
   ],
   [
@@ -700,7 +700,7 @@ const items = [
     "Bebidas",
     "",
     400,
-    "",
+    "super-bock-50",
     "Bebidas"
   ],
   [
@@ -708,7 +708,7 @@ const items = [
     "Bebidas",
     "",
     200,
-    "",
+    "agua",
     "Bebidas"
   ],
   [
@@ -716,7 +716,7 @@ const items = [
     "Bebidas",
     "",
     250,
-    "",
+    "agua-pedras",
     "Bebidas"
   ],
   [
@@ -788,7 +788,7 @@ const items = [
     "Cafetaria",
     "",
     150,
-    "",
+    "abatanado",
     "Cafetaria"
   ],
   [
@@ -796,7 +796,7 @@ const items = [
     "Cafetaria",
     "",
     150,
-    "",
+    "descafeinado",
     "Cafetaria"
   ],
   [

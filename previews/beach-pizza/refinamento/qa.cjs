@@ -2,9 +2,10 @@ const { chromium, devices } = require('playwright');
 const assert = require('node:assert/strict');
 
 (async () => {
-  const imported = await import('./qa-runtime/node_modules/@sparticuz/chromium/build/index.js');
-  const bundled=imported.default ?? imported;
-  const browser = await chromium.launch({executablePath:await bundled.executablePath(), args:bundled.args});
+  const launchOptions = {};
+  if (process.env.BEACH_CHROMIUM) launchOptions.executablePath = process.env.BEACH_CHROMIUM;
+  if (process.env.BEACH_CHROMIUM) launchOptions.args = ['--no-sandbox', '--disable-dev-shm-usage'];
+  const browser = await chromium.launch(launchOptions);
   const base = process.argv[2] || 'http://127.0.0.1:8137/';
   try {
     for (const [label,options] of [['desktop',{viewport:{width:1440,height:900}}], ['desktop-direct',{viewport:{width:1440,height:900}}], ['mobile',devices['iPhone 13']]]) {
@@ -15,7 +16,7 @@ const assert = require('node:assert/strict');
       await page.goto(base,{waitUntil:'networkidle'});
       await page.locator('.cover-image').evaluate(img=>img.decode());
       assert.equal(await page.title(),'Beach Pizza · Experiência LIVEON');
-      await page.screenshot({path:'tmp/beach-rev02/'+label+'-home.png'});
+      if (process.env.BEACH_QA_OUTPUT) await page.screenshot({path:`${process.env.BEACH_QA_OUTPUT}/${label}-home.png`});
       if(label==='desktop'){
         await page.locator('.start').click();
         await page.waitForFunction(()=>document.querySelector('.scene[data-art="0"]').style.opacity>0.8);
@@ -30,6 +31,19 @@ const assert = require('node:assert/strict');
       assert.match(await product.innerText(), /Margherita/i);
       await page.locator('#photo').evaluate(img=>img.decode());
       assert.equal(await page.locator('#categories button').count(),10);
+      if(label==='desktop-direct'){
+        const images=await page.evaluate(()=>items.map(item=>imagePath(item[4])));
+        assert.equal(images.length,101);
+        assert.equal(new Set(images).size,101);
+        for(let offset=0;offset<images.length;offset+=8){
+          await Promise.all(images.slice(offset,offset+8).map(async path=>{
+            const response=await page.request.get(new URL(path,base).href);
+            assert.ok(response.ok(),`${response.status()} ${path}`);
+            assert.match(response.headers()['content-type'],/^image\/webp/);
+          }));
+        }
+        console.log('101 distinct menu images responded with WebP');
+      }
       await page.locator('#plus').click();
       assert.equal(await page.locator('#quantity').innerText(),'2');
       await page.locator('#add').click();
@@ -66,7 +80,7 @@ const assert = require('node:assert/strict');
       }
       assert.notEqual(await product.innerText(),p1,'Swipe must browse products');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),'horizontal overflow');
-      await page.screenshot({path:'tmp/beach-rev02/'+label+'-catalog.png'});
+      if (process.env.BEACH_QA_OUTPUT) await page.screenshot({path:`${process.env.BEACH_QA_OUTPUT}/${label}-catalog.png`});
       assert.deepEqual(failures,[]);
       console.log(label,'cover, catalogue, categories, search, swipe, quantities, total and simulated checkout passed');
       await page.close();

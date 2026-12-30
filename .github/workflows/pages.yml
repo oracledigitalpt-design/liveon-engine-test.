@@ -327,6 +327,8 @@ jobs:
           cp -a previews/beach-pizza/refinamento/site/. dist/beach-pizza/
           test -f dist/beach-pizza/menu-rev02.js
           test -f dist/beach-pizza/menu-media/margherita-gourmet.webp
+          test "$(find dist/beach-pizza/menu-media -maxdepth 1 -name '*.webp' | wc -l)" -eq 100
+          test ! -e dist/mare-pizza/menu-rev02.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
