@@ -15,6 +15,7 @@ const assert = require('node:assert/strict');
       page.on('response', r=>{if(r.status()>=400 && r.url().startsWith(base) && !r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});
       await page.goto(base,{waitUntil:'networkidle'});
       await page.locator('.cover-image').evaluate(img=>img.decode());
+      assert.ok((await page.locator('.cover-image').boundingBox()).height > 120,'Cover product has real mobile and desktop dimensions');
       assert.equal(await page.title(),'Beach Pizza · Experiência LIVEON');
       assert.equal(await page.locator('#bp-cover .bp-cover-detail').count(),3);
       assert.equal(await page.locator('.site-bar .wordmark').getAttribute('href'),null);

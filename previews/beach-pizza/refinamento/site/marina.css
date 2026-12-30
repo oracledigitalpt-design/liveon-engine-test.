@@ -39,7 +39,7 @@
   #bp-cover .cover-copy h1 { font-size:clamp(43px,13.4vw,85px)!important; line-height:.86!important; }
   #bp-cover .cover-copy { max-width:100%; }
   #bp-cover .cover-text { max-width:36ch!important; }
-  #bp-cover .bp-cover-art { position:relative; inset:auto; grid-row:2; grid-column:1; min-height:0; margin-inline:-3vw; }
+  #bp-cover .bp-cover-art { position:relative; inset:auto; grid-row:2; grid-column:1; align-self:stretch; min-height:0; margin-inline:-3vw; }
   #bp-cover .bp-cover-art .cover-image { inset:4% 1% auto auto!important; width:98%!important; height:93%!important; rotate:-6deg; --travel:-7px; }
   #bp-cover .bp-cover-detail { width:21%; height:22%; }
   #bp-cover .bp-detail-a { right:7%; top:9%; --travel:-7px; }
