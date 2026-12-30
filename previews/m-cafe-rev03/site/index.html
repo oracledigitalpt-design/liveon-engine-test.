@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Explore a ementa do M Café, na Praça do Junqueiro, em Carcavelos. Brunch, almoço e cafetaria com base vegetal.">
+  <title>M Café Carcavelos · Brunch, almoço e café</title>
+  <link rel="stylesheet" href="fonts/type.css">
+  <link rel="stylesheet" href="style.css?v=mcafe-rev03">
+  <script defer src="liveon-sensory.js"></script>
+  <script type="module" src="app.js?v=mcafe-rev03"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#inicio" aria-label="M Café, início"><strong>M</strong><span>CAFÉ</span></a>
+    <nav aria-label="Navegação principal">
+      <button id="sound" class="sound" aria-pressed="false" aria-label="Ativar som" type="button"><span aria-hidden="true">♪</span></button>
+      <a href="#ementa">Ementa</a>
+      <button id="open-cart" type="button">Pedido <span id="cart-count">0</span></button>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="kicker">Praça do Junqueiro · Carcavelos</p>
+        <h1 id="cover-title">Brunch.<br><em>De raiz.</em></h1>
+        <p>Cozinha à base de plantas, café e tempo para saborear.</p>
+        <a class="primary" href="#ementa">Ver a ementa <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cover-art layers" aria-hidden="true" data-layers>
+        <span class="cover-sun"></span><span class="cover-hatch"></span>
+        <img class="cover-main" src="media/avo-lover.webp" fetchpriority="high" alt="">
+        <img class="cover-peach drift" src="media/nectarina.webp" alt="">
+        <img class="cover-leaf drift" src="media/rucula.webp" alt="">
+        <img class="cover-avocado drift" src="media/abacate.webp" alt="">
+        <img class="cover-pickle drift" src="media/pickles.webp" alt="">
+      </div>
+      <p class="cover-caption">Avo Lover <span>·</span> Imagem ilustrativa</p>
+      <a class="cue" href="#brunch" aria-label="Explorar os pratos"><i aria-hidden="true"></i>Desliza para cima</a>
+    </section>
+    <section class="chapters" aria-label="Especialidades">
+      <article id="brunch" class="chapter chapter-one" data-layers>
+        <span class="chapter-word" aria-hidden="true">BRUNCH</span>
+        <div class="chapter-copy"><p class="kicker">Brunch</p><h2>Waffeeling <em>Sweet.</em></h2><p>Batata-doce, morango, citrinos caramelizados e doce de leite vegan.</p><a class="chapter-link" href="#ementa" data-category="brunch">Explorar o brunch ↗</a></div>
+        <img class="chapter-hero" loading="lazy" src="media/waffle-sweet.webp" alt="Imagem ilustrativa do Waffeeling Sweet">
+        <img class="chapter-detail detail-a drift" loading="lazy" src="media/laranja.webp" alt="">
+        <img class="chapter-detail detail-b drift" loading="lazy" src="media/morango.webp" alt="">
+        <img class="chapter-detail detail-c drift" loading="lazy" src="media/limao-caramelizado.webp" alt="">
+        <img class="chapter-detail detail-d drift" loading="lazy" src="media/granola.webp" alt="">
+      </article>
+      <article class="chapter chapter-two" data-layers>
+        <span class="chapter-word" aria-hidden="true">ALMOÇO</span>
+        <div class="chapter-copy"><p class="kicker">Almoço</p><h2>Vegan <em>Bowl.</em></h2><p>Tempeh grelhado, húmus de tremoço, laranja, legumes assados e dukkah.</p><a class="chapter-link" href="#ementa" data-category="lunch">Ver pratos de almoço ↗</a></div>
+        <img class="chapter-hero" loading="lazy" src="media/vegan-bowl.webp" alt="Imagem ilustrativa da Vegan Bowl">
+        <img class="chapter-detail detail-a drift" loading="lazy" src="media/tempeh.webp" alt="">
+        <img class="chapter-detail detail-b drift" loading="lazy" src="media/tomate.webp" alt="">
+        <img class="chapter-detail detail-c drift" loading="lazy" src="media/laranja.webp" alt="">
+        <img class="chapter-detail detail-d drift" loading="lazy" src="media/rucula.webp" alt="">
+      </article>
+      <article class="chapter chapter-three" data-layers>
+        <span class="chapter-word" aria-hidden="true">MATCHA</span>
+        <div class="chapter-copy"><p class="kicker">Edições de verão</p><h2>Iced Coconut <em>Matcha.</em></h2><p>Água de coco, matcha e creme de coco. Uma das bebidas sazonais da carta.</p><a class="chapter-link" href="#ementa" data-category="summer">Explorar as bebidas ↗</a></div>
+        <img class="chapter-hero" loading="lazy" src="media/coconut-matcha.webp" alt="Imagem ilustrativa do Iced Coconut Matcha">
+        <img class="chapter-detail detail-a drift" loading="lazy" src="media/coco.webp" alt="">
+        <img class="chapter-detail detail-b drift" loading="lazy" src="media/matcha.webp" alt="">
+        <img class="chapter-detail detail-c drift" loading="lazy" src="media/ice.webp" alt="">
+        <img class="chapter-detail detail-d drift" loading="lazy" src="media/coco-aberto.webp" alt="">
+      </article>
+    </section>
+    <section id="ementa" class="menu" aria-labelledby="menu-title">
+      <div class="menu-heading"><div><p class="kicker">Brunch, almoço e café</p><h2 id="menu-title">A ementa<span>.</span></h2></div><label class="search"><span>Pesquisar na ementa</span><input id="search" type="search" placeholder="Ex. matcha, waffle, abacate" autocomplete="off"></label></div>
+      <nav id="categories" aria-label="Categorias da ementa"></nav>
+      <div id="groups"></div><p id="no-results" hidden role="status">Não encontrámos artigos para esta pesquisa.</p>
+      <p class="menu-meta">Imagens ilustrativas. Preços da ementa pública do M Café. A disponibilidade pode variar. Para alergénios e alterações, confirma com a equipa.</p>
+      <a href="https://linktr.ee/mcafe.carcavelos" target="_blank" rel="noopener noreferrer" class="official">Consultar a carta publicada pelo café ↗</a>
+    </section>
+  </main>
+  <footer class="foot">
+    <a class="mark" href="#inicio" aria-label="M Café, voltar ao início"><strong>M</strong><span>CAFÉ</span></a>
+    <address>Praça do Junqueiro 14A<br>2775-597 Carcavelos<br><a href="tel:+351936599900">+351 936 599 900</a></address>
+    <div><a href="https://www.google.com/maps/search/?api=1&amp;query=M+Caf%C3%A9%2C+Pra%C3%A7a+do+Junqueiro+14A%2C+Carcavelos">Como chegar ↗</a><a href="https://www.instagram.com/mcafe.carcavelos/">Instagram ↗</a><small>Demonstração independente · PLUGUZ LIVEON</small></div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="close" data-close="detail" aria-label="Fechar produto" type="button">×</button></div>
+    <div id="detail-photo"></div><p id="detail-description"></p><form id="detail-form"><div id="detail-options"></div><p id="option-error" role="status" hidden></p>
+    <div class="detail-bottom"><div class="quantity" aria-label="Quantidade"><button id="detail-minus" type="button" aria-label="Diminuir quantidade">−</button><output id="detail-quantity">1</output><button id="detail-plus" type="button" aria-label="Aumentar quantidade">+</button></div><button class="primary" id="detail-add" type="submit">Adicionar <span id="detail-price"></span></button></div></form>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cart-title"><div class="dialog-head"><h2 id="cart-title">O teu pedido</h2><button type="button" class="close" data-close="cart" aria-label="Fechar pedido">×</button></div><div id="cart-body"></div></dialog>
+  <button id="floating-cart" class="floating-cart" type="button" hidden>Ver pedido <span id="floating-count"></span> <strong id="floating-total"></strong></button>
+  <p id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
