@@ -315,6 +315,13 @@ jobs:
           test -f dist/beach-pizza/menu-media/margherita-gourmet.webp
           test "$(find dist/beach-pizza/menu-media -maxdepth 1 -name '*.webp' | wc -l)" -eq 100
           test ! -e dist/mare-pizza/menu-rev02.js
+      - name: Publish independent BÆBE Beauty in Motion concept
+        run: |
+          mkdir -p dist/baebe-beauty-in-motion
+          cp -a previews/baebe-beauty-in-motion/site/. dist/baebe-beauty-in-motion/
+          test -f dist/baebe-beauty-in-motion/assets/hero-mobile.webp
+          test -f dist/baebe-beauty-in-motion/app.js
+          printf '{"revision":"%s"}\n' "$GITHUB_SHA" > dist/baebe-beauty-in-motion/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
