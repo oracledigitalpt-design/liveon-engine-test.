@@ -283,12 +283,21 @@ function renderCart() {
   $('cart-title').textContent = completed ? 'Resumo do pedido' : 'O teu pedido';
   body.replaceChildren();
   if (!lines().length) { body.append(make('p', {}, 'O pedido ainda está vazio.')); return; }
-  body.append(...lines().map(([key,count]) => cartRow(key,count)), make('div', { class: 'cart-total' }, 'Total', make('strong', {}, euro(total()))));
   if (completed) {
-    body.append(make('p', { role: 'status' }, 'Simulação concluída. Nenhum pedido foi enviado.'));
+    const paper = make('section', { class: 'mc-receipt-paper', 'aria-label': 'Talão demonstrativo' },
+      make('div', { class: 'mc-receipt-brand' }, 'M CAFÉ'),
+      make('p', { class: 'mc-receipt-center' }, 'TALÃO DE PEDIDO · DEMONSTRAÇÃO'),
+      make('p', { class: 'mc-receipt-center' }, new Date().toLocaleString('pt-PT')),
+      ...lines().map(([key,count]) => cartRow(key,count)),
+      make('div', { class: 'cart-total' }, 'Total', make('strong', {}, euro(total()))),
+      make('p', { class: 'mc-receipt-center', role: 'status' }, 'Simulação concluída. Nenhum pedido foi enviado. Não é documento fiscal.'));
+    const printer = make('div', { class: 'mc-receipt-printer', 'aria-hidden': 'true' }, 'M CAFÉ · LIVEON', make('i'));
     const back = make('button', { type: 'button', class: 'plain-button' }, 'Editar pedido');
-    back.onclick = () => { completed = false; renderCart(); $('simulate').focus(); }; body.append(back); return;
+    back.onclick = () => { completed = false; renderCart(); $('simulate').focus(); };
+    body.append(make('div', { class: 'mc-receipt' }, printer, make('div', { class: 'mc-receipt-feed' }, paper)), back);
+    return;
   }
+  body.append(...lines().map(([key,count]) => cartRow(key,count)), make('div', { class: 'cart-total' }, 'Total', make('strong', {}, euro(total()))));
   const simulate = make('button', { class: 'primary', id: 'simulate', type: 'button' }, 'Simular pedido');
   simulate.onclick = () => { completed = true; renderCart(); body.querySelector('button').focus(); feedback('add'); };
   body.append(make('p', {}, 'Este pedido é uma simulação.'), simulate);
@@ -301,3 +310,23 @@ for (const button of document.querySelectorAll('[data-close]')) button.onclick =
 activateLayers();
 renderMenu();
 refreshCart();
+
+/* M CAFÉ checkout only — premium thermal receipt, adapted from Brasita. */
+const receiptStyle = document.createElement('style');
+receiptStyle.textContent = `
+#cart .mc-receipt{margin:12px 0 20px;color:#16362c}
+#cart .mc-receipt-printer{position:relative;z-index:2;background:linear-gradient(180deg,#31564a,#102a22);border-radius:14px 14px 5px 5px;padding:14px;color:#f7eedc;text-align:center;font-size:10px;letter-spacing:.18em;box-shadow:0 6px 12px #102d2540}
+#cart .mc-receipt-printer i{display:block;height:8px;background:#081a14;border-radius:8px;margin-top:10px;box-shadow:inset 0 2px 3px #000}
+#cart .mc-receipt-feed{overflow:hidden;padding-bottom:14px;margin:0 8px;animation:mc-feed 2.1s cubic-bezier(.2,.65,.25,1) both}
+#cart .mc-receipt-paper{position:relative;background:#fff8e9;padding:24px 16px 30px;box-shadow:0 12px 24px #102d2520;animation:mc-paper 2.1s cubic-bezier(.2,.65,.25,1) both}
+#cart .mc-receipt-paper:after{content:'';position:absolute;bottom:-7px;left:0;right:0;height:8px;background:linear-gradient(135deg,#fff8e9 50%,transparent 51%) 0 0/14px 14px,linear-gradient(225deg,#fff8e9 50%,transparent 51%) 0 0/14px 14px}
+#cart .mc-receipt-brand{text-align:center;font-family:Georgia,serif;font-size:clamp(28px,8vw,48px);font-weight:700;letter-spacing:-.06em}
+#cart .mc-receipt-center{text-align:center;font-size:11px;line-height:1.5;margin:10px 0}
+#cart .mc-receipt-paper .cart-row{font-size:13px;border-bottom:1px dashed #16362c40}
+#cart .mc-receipt-paper .cart-total{border-top:1px dashed #16362c80;border-bottom:0}
+#cart .mc-receipt-paper .cart-total strong{font-size:26px}
+@keyframes mc-feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mc-paper{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#cart .mc-receipt-feed,#cart .mc-receipt-paper{animation:none}}
+`;
+document.head.append(receiptStyle);
