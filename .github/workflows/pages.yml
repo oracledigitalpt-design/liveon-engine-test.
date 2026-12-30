@@ -163,6 +163,7 @@ jobs:
         run: |
           mkdir -p dist/beach-pizza
           cp -a previews/beach-pizza/. dist/beach-pizza/
+          rm -rf dist/beach-pizza/refinamento
           cp -a dist/food dist/catalog-assets dist/beach-pizza/
           cp -a previews/brasita/fonts dist/beach-pizza/
           python - <<'PY'
@@ -321,6 +322,11 @@ jobs:
           assert (Path('dist/liveon-generic/assets/brunch/brunch-especial/brunch-especial-01.png')).is_file()
           (p/'HANDOFF.md').write_text('MC5: independent reconstruction from LIVEON Generic sensory master. Reuses 27 existing brunch and cafe images. Illustrative reference catalogue, not verified official menu. No modifications to Take A Break. Browser QA pending.')
           PY
+      - name: Apply Beach Pizza refinements after portfolio packaging
+        run: |
+          cp -a previews/beach-pizza/refinamento/site/. dist/beach-pizza/
+          test -f dist/beach-pizza/menu-rev02.js
+          test -f dist/beach-pizza/menu-media/margherita-gourmet.webp
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
