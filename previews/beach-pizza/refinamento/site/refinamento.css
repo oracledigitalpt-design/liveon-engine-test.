@@ -33,12 +33,14 @@ body>header { background:var(--beach-paper)!important; border-bottom:1px solid v
   width:100%;
   min-height:44px;
   padding:0 .7rem;
-  font:500 .9rem var(--body);
+  font:500 max(16px, .9rem) var(--body);
   color:var(--beach-ink);
   background:transparent;
   border:0;
   border-bottom:1px solid var(--beach-line);
 }
+body :is(button,a,input) { touch-action:manipulation; }
+#stage, #stage #photo, #stage .pizza-stage { touch-action:pan-y pinch-zoom; }
 #stage[hidden], #stage #photo[hidden] { display:none!important; }
 #stage { scroll-margin-block-start:64px; background:radial-gradient(ellipse at 50% 59%,#f6eadb 0%,var(--beach-paper) 66%)!important; }
 #stage #word { font-size:clamp(40px,8.8vw,146px)!important; color:var(--beach-ink)!important; text-wrap:balance; white-space:normal!important; }
