@@ -57,7 +57,11 @@ const assert = require('node:assert/strict');
       await page.locator('#close').click();
       await page.locator('#categories').getByRole('button',{name:'Sobremesas',exact:true}).click();
       assert.equal(await page.locator('#menuGrid button').count(),5);
-      await page.getByRole('searchbox').fill('sombrero');
+      const search = page.getByRole('searchbox');
+      if(label==='mobile'){
+        assert.ok(await search.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16),'Search focus must not trigger iOS input zoom');
+      }
+      await search.fill('sombrero');
       assert.equal(await page.locator('#menuGrid button').count(),1);
       assert.match(await product.innerText(),/Sombrero/i);
       await page.getByRole('searchbox').fill('zzzz-sem-resultados');
@@ -73,6 +77,13 @@ const assert = require('node:assert/strict');
         for(let s=1;s<=6;s++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...point,x:point.x-s*15}]});
         await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       }else{
+        const photo=page.locator('#photo');
+        await page.mouse.move(box.x+box.width*.7,box.y+box.height*.52);
+        await page.mouse.down();
+        assert.equal(await photo.getAttribute('data-held'),'');
+        await photo.dispatchEvent('lostpointercapture',{pointerId:1,isPrimary:true});
+        assert.equal(await photo.getAttribute('data-held'),null);
+        await page.mouse.up();
         await page.mouse.move(box.x+box.width*.7,box.y+box.height*.52);
         await page.mouse.down();
         await page.mouse.move(box.x+box.width*.3,box.y+box.height*.52,{steps:8});

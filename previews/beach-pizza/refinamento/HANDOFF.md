@@ -6,3 +6,5 @@
 - `site/menu-rev02.js` contém o inventário e a associação de imagens. `originais/` contém as folhas PNG. `split.py` recorta os atlas usando Pillow, NumPy e ImageMagick.
 - Para validar, utilizar Chromium com Playwright e executar `node previews/beach-pizza/refinamento/qa.cjs <URL-com-barra-final>`. `BEACH_CHROMIUM` permite indicar o binário de um Chromium já instalado. `BEACH_QA_OUTPUT` é um diretório opcional para capturas. O teste cobre acesso pela abertura cinematográfica e pelo atalho, categorias, pesquisa, gesto horizontal, seleção, totais, simulação e resposta WebP das 101 imagens.
 - Endereço público `https://oracledigitalpt-design.github.io/liveon-engine-test./beach-pizza/`. Após a publicação, confirmar `version.json` e repetir o teste de navegação no endereço público.
+
+A revisão `beach-pizza-rev02-zoom-fix` aumenta o campo de pesquisa para o mínimo de 16 px e limpa a escala tátil quando o gesto é interrompido. O zoom manual continua disponível no catálogo.
