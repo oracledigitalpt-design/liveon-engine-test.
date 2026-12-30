@@ -50,6 +50,7 @@ function getLine(key) {
 const cart = readCart();
 let category = 'all';
 let selected;
+let visibleProducts = [];
 let quantity = 1;
 let completed = false;
 let toastTimer;
@@ -133,6 +134,7 @@ function renderMenu() {
   const query = normalize($('search').value.trim());
   const visible = products.filter(product => (category === 'all' || product.group === category) &&
     (!query || normalize(`${product.name} ${product.description}`).includes(query)));
+  visibleProducts = visible;
   $('groups').replaceChildren();
   $('no-results').hidden = visible.length > 0;
   for (const [id,label,note] of categories) {
@@ -189,7 +191,7 @@ function openProduct(product) {
   $('detail-title').textContent = product.name;
   $('detail-description').textContent = product.description;
   $('detail-photo').replaceChildren();
-  if (product.image !== 'none') $('detail-photo').append(make('img', { src: source(product.image), alt: `Imagem ilustrativa de ${product.name}` }));
+  if (product.image !== 'none') $('detail-photo').append(make('img', { src: source(product.image), alt: `Imagem ilustrativa de ${product.name}`, draggable: 'false' }));
   $('detail-options').replaceChildren();
   for (const [i, field] of (variants[product.id] ?? []).entries()) {
     const fieldset = make('fieldset', {}, make('legend', {}, field.label));
@@ -204,8 +206,30 @@ function openProduct(product) {
     }
     fieldset.append(choices); $('detail-options').append(fieldset);
   }
-  refreshDetail(); $('detail').showModal(); feedback('scene');
+  refreshDetail();
+  if (!$('detail').open) $('detail').showModal();
+  feedback('scene');
 }
+const detailPhoto = $('detail-photo');
+let gesture;
+detailPhoto.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || !detailPhoto.querySelector('img')) return;
+  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  detailPhoto.setPointerCapture(event.pointerId);
+});
+detailPhoto.addEventListener('pointerup', event => {
+  if (gesture?.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+  gesture = undefined;
+  if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.35 || visibleProducts.length < 2) return;
+  const index = visibleProducts.indexOf(selected);
+  const product = LiveonSensory.neighbor(visibleProducts, index, dx < 0 ? 1 : -1);
+  if (product) openProduct(product);
+});
+for (const type of ['pointercancel', 'lostpointercapture']) detailPhoto.addEventListener(type, event => {
+  if (gesture?.id === event.pointerId) gesture = undefined;
+});
 $('detail-minus').onclick = () => { quantity--; refreshDetail(); };
 $('detail-plus').onclick = () => { quantity++; refreshDetail(); };
 $('detail-form').onsubmit = event => {
