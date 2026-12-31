@@ -1,7 +1,7 @@
 // Adapted from MUSE Beauty Bag (studios/bag.js). Persist identifiers only;
 // the isolated catalogue remains authoritative for all prices and descriptions.
 export function createBeautyBag(worlds) {
-  const key = 'baebe-beauty-in-motion-v1';
+  const key = 'baebe-beauty-in-motion-v2';
   const worldById = new Map(worlds.map(world => [world.id, world]));
   const valid = item => {
     const world = worldById.get(item?.worldId);
