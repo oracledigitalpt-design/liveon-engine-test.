@@ -67,7 +67,7 @@ for(const mode of ['desktop','iphone','small']){
   await own('[data-bag-action="print"]').click();
   assert.equal(await own('.bag-actions a').getAttribute('href'),'https://www.styluson.pt/plataforma/index.php?cod=382');
   await own('#bag .close').click();
-  await own('#place-next').click();
+  await own('[data-place=amoreiras]').click();
   assert.match(await own('#place').innerText(),/Amoreiras/);
   assert.deepEqual(errors,[]);
   console.log(mode+' OK: três cenas, vistas, Lab, carta, bag, talão e espaços');

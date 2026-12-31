@@ -8,10 +8,10 @@
   <meta name="description" content="Beauty in Motion. Uma experiência editorial e interativa da PLUGUZ inspirada na BÆBE Beauty Express.">
   <title>BÆBE — Beauty in Motion · PLUGUZ</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="bag.css?v=2">
+  <link rel="stylesheet" href="style.css?v=2.1">
+  <link rel="stylesheet" href="bag.css?v=2.1">
   <script defer src="core/liveon-sensory.js"></script>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=2.1"></script>
 </head>
 <body>
   <a class="skip" href="#universos">Saltar para os serviços</a>
@@ -48,7 +48,7 @@
           <div class="beat" data-copy="1" hidden><span>MAKEUP / COR</span><p>A cor ganha<br>movimento.</p></div>
           <div class="beat" data-copy="2" hidden><span>BEAUTY EXPRESS</span><p>O teu rosto.<br>As tuas regras.</p></div>
         </div>
-        <a class="film-enter pill" href="#universos">Explorar a BÆBE <span class="arrow" aria-hidden="true"></span></a>
+        <a class="film-enter inline-action" href="#universos">Explorar a BÆBE</a>
         <div class="film-controls">
           <a class="scroll-cue" id="film-next" href="#universos"><i aria-hidden="true"></i> Desliza para cima</a>
           <div class="film-steps" role="group" aria-label="Cenas da abertura">
@@ -73,7 +73,7 @@
         </div>
         <div class="world-footer">
           <div class="world-views" id="world-views" role="group" aria-label="Vistas do universo"></div>
-          <a class="pill" id="world-lab" href="#beauty-lab">Abrir no Beauty Lab <span class="arrow" aria-hidden="true"></span></a>
+          <a class="inline-action" id="world-lab" href="#beauty-lab">Abrir no Beauty Lab</a>
         </div>
       </div>
       <noscript><p>Explora os serviços no <a href="https://www.baebemakeup.com/">site oficial da BÆBE</a>.</p></noscript>
@@ -89,7 +89,7 @@
           <img id="preview-image" alt="" decoding="async" loading="lazy" draggable="false">
           <img id="compare-overlay" src="assets/coral.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" hidden>
           <div id="comparison" hidden>
-            <div class="split-rule" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+            <div class="split-rule" aria-hidden="true"><span><i></i><i></i><i></i></span></div>
             <label for="compare-range" class="sr">Comparar violeta e coral</label>
             <input id="compare-range" type="range" min="0" max="100" value="60" aria-valuetext="60% violeta, 40% coral">
           </div>
@@ -102,8 +102,8 @@
             <p id="service-details"></p>
           </div>
           <div class="lab-actions">
-            <button class="pill" id="add" type="button">Guardar na Beauty Bag <span aria-hidden="true">+</span></button>
-            <button class="quiet" id="show-services" type="button" aria-haspopup="dialog" aria-controls="services">Escolher serviço <span class="arrow" aria-hidden="true"></span></button>
+            <button class="inline-action" id="add" type="button">Guardar na Beauty Bag</button>
+            <button class="quiet" id="show-services" type="button" aria-haspopup="dialog" aria-controls="services">Escolher serviço</button>
           </div>
           <p class="source-note" id="pricing-note"></p>
         </div>
@@ -115,13 +115,13 @@
         <header><h2 id="loc-title">Encontra a<br>tua <em>BÆBE.</em></h2></header>
         <div class="place-deck">
           <article id="place" class="place" aria-live="polite"></article>
-          <nav class="place-controls" aria-label="Explorar espaços"><button type="button" id="place-prev" aria-label="Espaço anterior"><span class="arrow" aria-hidden="true"></span></button><span id="place-number"></span><button type="button" id="place-next" aria-label="Espaço seguinte"><span class="arrow" aria-hidden="true"></span></button></nav>
+          <p class="place-swipe"><i aria-hidden="true"></i> Desliza para explorar</p>
           <div class="place-tabs" id="place-tabs" role="group" aria-label="Escolher espaço"></div>
         </div>
       </div>
       <div class="extensions">
-        <a href="https://www.baebemakeup.com/servicos"><span><em>At Home.</em> Maquilhagem em casa</span><i class="arrow" aria-hidden="true"></i></a>
-        <a href="mailto:hi@baebemakeup.com"><span><em>Events.</em> Workshops e eventos</span><i class="arrow" aria-hidden="true"></i></a>
+        <a href="https://www.baebemakeup.com/servicos"><span><em>At Home.</em> Maquilhagem em casa</span></a>
+        <a href="mailto:hi@baebemakeup.com"><span><em>Events.</em> Workshops e eventos</span></a>
       </div>
     </section>
   </main>
