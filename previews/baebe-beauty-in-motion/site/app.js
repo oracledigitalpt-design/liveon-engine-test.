@@ -91,6 +91,8 @@ function chooseWorld(id, preferred) {
   }
   const picked=world.styles.find(item=>item[1]===(styleKey[preferred] || preferred));
   if (picked && !service.art) style=picked;
+  const suggested = preferred && world.services.find(item => item.art === preferred);
+  if (suggested) {service=suggested;style=null;}
   showSelection();
 }
 function chooseService(id) {

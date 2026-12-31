@@ -20,3 +20,13 @@ Na pasta deste projeto executar `python3 -m http.server 8137 -d site` e abrir `h
 - Cabelo ondulado e encaracolado, maquilhagem ameixa, pedicure, rosto e massagem reutilizam fotografia ilustrativa do MUSE. As três mãos com manicure reutilizam o acervo LIVEON Generic Base Master V1.
 - `originals/` guarda o PNG alpha do retrato e a folha editorial 3 × 2. `site/assets/` contém um retrato WebP alpha para cada tamanho e seis WebP recortados da folha. O passo de publicação não envia os PNG originais para o site.
 - GSAP, Lenis e 3D foram considerados. O movimento usa scroll nativo, CSS e a função aprovada do LIVEON para manter carregamento e memória baixos. O Beauty Lab usa duas imagens editoriais alinhadas para comparar cores sem introduzir captura pessoal ou um motor de prova facial.
+
+## REV02
+
+A experiência tem um palco contínuo com três momentos, orquestrado por `site/core/film.js`. O scroll liga os enquadramentos; os botões 01–03 também permitem a navegação no modo de movimento reduzido. O palco atualiza as camadas em transformações CSS e as partículas num canvas limitado à zona visível. O gesto horizontal desloca o pincel, sem bloquear o scroll vertical.
+
+`site/core/worlds.js` permite alternar vistas em cada universo por botão ou gesto horizontal. O Beauty Lab mantém a imagem, a comparação de pigmentos e as opções visuais à frente, com a carta pesquisável num diálogo. A Beauty Bag reutiliza as regras e a persistência da REV01. Os preços e o encaminhamento para o portal oficial foram preservados.
+
+Os originais `rev02-cosmetics.png` e `rev02-muse.png` guardam os nove recortes cosméticos e o novo retrato. Os WebP independentes foram recortados por célula, sem usar opacidade simulada. Quatro recortes para cabelo e unhas foram selecionados do LIVEON Generic. A direção visual partiu da revisão da gravação completa da REV01, das referências PLUGUZ e da exploração interativa de cosméticos de *DG Beauty – My Lip Stylo* (CSS Design Awards).
+
+A QA da REV02 usa `qa-rev02.cjs`. Pode correr no Chromium ou em WebKit com `BAEBE_WEBKIT=1`. O pacote de publicação e a rota continuam os mesmos da REV01.

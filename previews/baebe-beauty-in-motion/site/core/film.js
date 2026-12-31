@@ -43,14 +43,14 @@ export function mountFilm(onScene) {
     dpr = Math.min(devicePixelRatio || 1,1.5);
     canvas.width = Math.round(w*dpr);
     canvas.height = Math.round(h*dpr);
-    top = scrollY + film.getBoundingClientRect().top;
+    top = Math.max(0,scrollY + film.getBoundingClientRect().top - (parseFloat(getComputedStyle(stage).top) || 0));
     distance = Math.max(1, film.offsetHeight - h);
     request();
   }
 
   function go(index) {
     if (reduce.matches) { manual = index; request(); return; }
-    scrollTo({top:top+distance*(index/2),behavior:'smooth'});
+    scrollTo({top:top+Math.max(0,distance*(index/2)-1),behavior:'smooth'});
   }
 
   function setBeat(index) {
