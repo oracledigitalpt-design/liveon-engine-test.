@@ -106,7 +106,7 @@ const items = [
   [
     "Quattro formaggi",
     "Pizzas",
-    "Creme de queijo, gorgonzola e parmesão.",
+    "Mozzarella, creme de queijo, gorgonzola e parmesão.",
     1800,
     "quattro-formaggi",
     "Pizzas"
