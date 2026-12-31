@@ -93,6 +93,25 @@
 }
 @media(prefers-reduced-motion:reduce){.juju-rev06 *, .juju-rev06 *::before,.juju-rev06 *::after{animation:none!important;transition:none!important}}
 </style>
+<style id="juju-ensemble-alive">
+/* Only the eight-drink opening. Individual product scenes and LIVEON counter are unchanged. */
+.rev06-art:not([data-single=true]) .rev06-cup{animation:juju-ensemble-motion calc(4.4s + var(--i)*.37s) cubic-bezier(.45,.02,.55,.98) infinite;animation-delay:calc(var(--i)*-.71s);will-change:transform}
+.rev06-art:not([data-single=true]) .rev06-fruit{animation:juju-ensemble-fruit calc(3.9s + var(--i)*.64s) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.91s);will-change:transform}
+.rev06-art:not([data-single=true]) .rev06-fruit-0{width:34%;height:34%;left:4%;bottom:0}
+.rev06-art:not([data-single=true]) .rev06-fruit-1{width:31%;height:31%;right:3%;bottom:5%}
+.rev06-art:not([data-single=true]) .rev06-fruit-2{width:25%;height:30%;right:-2%;bottom:-4%}
+.rev06-art:not([data-single=true]) .rev06-fruit-3{width:25%;height:29%;left:1%;top:9%}
+.rev06-art:not([data-single=true]) .rev07-liquid{opacity:.64;animation:juju-liquid-wave 5.8s ease-in-out infinite alternate}
+.juju-ensemble-burst{position:absolute;inset:0;pointer-events:none;z-index:16;overflow:visible}
+.juju-ensemble-burst img{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sw);object-fit:contain;opacity:0;filter:drop-shadow(0 6px 6px #16091855);animation:juju-real-fragment var(--sd) cubic-bezier(.2,.62,.3,1) var(--sl) infinite;will-change:transform,opacity}
+.juju-ensemble-burst i{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sw);border-radius:48% 52% 56% 44%;background:radial-gradient(circle at 28% 22%,#fffff6 0 7%,#fff9 12%,transparent 32%),radial-gradient(circle at 70% 76%,#f4af87a0,transparent 58%);box-shadow:inset 0 0 1px #fff9,0 3px 4px #26091666;opacity:0;animation:juju-real-fragment var(--sd) cubic-bezier(.18,.7,.25,1) var(--sl) infinite;will-change:transform,opacity}
+@keyframes juju-ensemble-motion{0%,100%{transform:translate(-50%,-50%) rotate(var(--a)) scale(var(--s))}24%{transform:translate(calc(-50% + 5px),-55%) rotate(calc(var(--a) + 3deg)) scale(calc(var(--s)*1.025))}53%{transform:translate(calc(-50% - 5px),-47%) rotate(calc(var(--a) - 2deg)) scale(var(--s))}77%{transform:translate(-50%,-53%) rotate(calc(var(--a) + 1deg)) scale(calc(var(--s)*1.015))}}
+@keyframes juju-ensemble-fruit{0%{transform:translate(-3px,8px) rotate(var(--r)) scale(.97)}100%{transform:translate(5px,-22px) rotate(calc(var(--r) + 14deg)) scale(1.05)}}
+@keyframes juju-liquid-wave{from{transform:translate(-2%,3%) rotate(-7deg) scale(.96);opacity:.43}to{transform:translate(3%,-4%) rotate(5deg) scale(1.07);opacity:.74}}
+@keyframes juju-real-fragment{0%,8%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0)}16%{opacity:.92}43%{opacity:.8}72%,100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.85)}}
+@media(max-width:720px){.rev06-art:not([data-single=true]) .rev06-fruit-0{width:32%;left:2%}.rev06-art:not([data-single=true]) .rev06-fruit-1{width:30%;right:2%}.rev06-art:not([data-single=true]) .rev06-fruit-3{width:24%;left:1%}}
+@media(prefers-reduced-motion:reduce){.juju-ensemble-burst{display:none!important}.rev06-art:not([data-single=true]) .rev06-cup,.rev06-art:not([data-single=true]) .rev06-fruit,.rev06-art:not([data-single=true]) .rev07-liquid{animation:none!important}}
+</style>
 </head>
 <body>
   <a class="skip" href="#balcao">Saltar para o balcão</a>
@@ -269,6 +288,66 @@ window.addEventListener('DOMContentLoaded',()=>{
   enrich();observer.observe(art,{childList:true});
   stage.addEventListener('pointermove',e=>{if(motionOff.matches||e.pointerType!=='mouse'||stage.dataset.dragging==='true')return;const b=stage.getBoundingClientRect();const dx=(e.clientX-b.left-b.width/2)/b.width,dy=(e.clientY-b.top-b.height/2)/b.height;root.style.setProperty('--pan',dx*22+'px');root.style.setProperty('--lift',dy*16+'px')});
   stage.addEventListener('pointerleave',()=>{if(stage.dataset.dragging!=='true'){root.style.setProperty('--pan','0px');root.style.setProperty('--lift','0px')}});
+});
+</script>
+<script id="juju-ensemble-entrance">
+window.addEventListener('DOMContentLoaded',()=>{
+ const stage=document.getElementById('rev06-stage'),art=stage?.querySelector('.rev06-art');
+ if(!art)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const activeAnimations=new Set();
+ const assets=['ice','orange','pomegranate','mint','kiwi','pitaya','coconut'];
+ let previousCup=null,sequence=0;
+ function track(animation){activeAnimations.add(animation);animation.finished.then(()=>activeAnimations.delete(animation),()=>activeAnimations.delete(animation));return animation}
+ function cancel(){for(const animation of activeAnimations)animation.cancel();activeAnimations.clear()}
+ function addBurst(){
+   const layer=document.createElement('div');layer.className='juju-ensemble-burst';layer.setAttribute('aria-hidden','true');
+   for(let i=0;i<32;i++){
+     const real=i<9,p=document.createElement(real?'img':'i'),side=i%2?1:-1;
+     if(real){p.src='media/alpha/'+assets[i%assets.length]+'.webp';p.alt='';p.draggable=false;p.decoding='async'}
+     const x=38+(i*19)%25,y=37+(i*13)%26;
+     const dx=side*(45+(i*37)%140),dy=-(38+(i*23)%148);
+     const size=real?(24+i%4*10):2+(i*5)%8;
+     for(const [k,v] of Object.entries({sx:x+'%',sy:y+'%',sw:size+'px',dx:dx+'px',dy:dy+'px',spin:side*(80+i*17)+'deg',sd:(4.9+i%5*.43)+'s',sl:(real?i*.12:i*.071)+'s'}))p.style.setProperty('--'+k,v);
+     layer.append(p);
+   }
+   art.append(layer);
+ }
+ async function launch(){
+   const cups=[...art.querySelectorAll('.rev06-cup')],first=cups[0];
+   if(art.dataset.single==='true'||cups.length!==8){previousCup=null;sequence++;cancel();return}
+   if(previousCup===first)return;
+   previousCup=first;const token=++sequence;cancel();
+   if(reduced.matches)return;
+   const existing=art.querySelector('.juju-ensemble-burst');if(existing)existing.remove();
+   // Begin only once the already-existing transparent cup assets are decoded.
+   await Promise.race([Promise.allSettled(cups.map(c=>c.decode())),new Promise(resolve=>setTimeout(resolve,360))]);
+   if(token!==sequence||art.dataset.single==='true'||!first.isConnected||reduced.matches)return;
+   addBurst();
+   const w=stage.clientWidth,h=stage.clientHeight;
+   cups.forEach((cup,i)=>{
+     const x=parseFloat(cup.style.getPropertyValue('--x'))||0,y=parseFloat(cup.style.getPropertyValue('--y'))||0;
+     const px=x*w/100,py=y*h/100;
+     track(cup.animate([
+       {translate:(-px*.86)+'px '+(-py*.7+38)+'px',scale:.55,opacity:0,offset:0},
+       {translate:(px*.19)+'px '+(py*.12-21)+'px',scale:1.10,opacity:1,offset:.60},
+       {translate:(-px*.035)+'px 5px',scale:.985,opacity:1,offset:.83},
+       {translate:'0px 0px',scale:1,opacity:1}
+     ],{duration:1420+i*35,delay:Math.abs(i-3)*45,easing:'cubic-bezier(.17,.8,.24,1)',fill:'backwards'}));
+   });
+   [...art.querySelectorAll('.rev06-fruit')].forEach((fruit,i)=>{
+     const sign=i===0||i===3?-1:1;
+     track(fruit.animate([
+       {translate:(-sign*85)+'px 50px',scale:.24,opacity:0,offset:0},
+       {translate:(sign*21)+'px -25px',scale:1.12,opacity:1,offset:.67},
+       {translate:'0px 0px',scale:1,opacity:1}
+     ],{duration:1550,delay:140+i*65,easing:'cubic-bezier(.18,.8,.22,1)',fill:'backwards'}));
+   });
+   const flow=art.querySelector('.rev07-liquid');if(flow)track(flow.animate([{opacity:0,scale:.4},{opacity:.9,scale:1.08,offset:.65},{opacity:.65,scale:1}],{duration:1500,easing:'ease-out'}));
+ }
+ const observer=new MutationObserver(launch);observer.observe(art,{childList:true});
+ launch();
+ reduced.addEventListener('change',()=>{cancel();previousCup=null;if(!reduced.matches)launch();else art.querySelector('.juju-ensemble-burst')?.remove()});
 });
 </script>
 </body>
