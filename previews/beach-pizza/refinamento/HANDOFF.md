@@ -13,3 +13,8 @@ Refinamento isolado em `previews/beach-pizza/refinamento/`. A publicação conti
 - A carta de sala mantém 101 artigos. A descrição da Quattro formaggi inclui a mozzarella listada no Uber Eats. A carta pública de referência consultada no TheFork não confirma tiramisù. A morada é a publicada pelo restaurante e o horário é atribuído ao Bairro Digital Cascais.
 - Os 101 recortes e as respetivas miniaturas foram vistos sobre fundo creme. A REV05 renova as referências de cache das imagens e conserva o carregamento progressivo.
 - O teste inclui preço dinâmico, pesquisa sem acentos, folga entre cabeçalho e título ao escolher artigo, extras, dados da recolha e partilha simulada.
+
+## REV05 · Talão LIVEON no carrinho
+
+- A ação principal «Finalizar e imprimir talão» abre em ecrã inteiro o módulo `site/core/receipt.js`, reaproveitado do Lídia. A opção secundária de WhatsApp abre o mesmo talão depois da pré-visualização.
+- O talão mantém os artigos, os extras sob consulta, o total estimado e os dados da recolha e respeita a preferência de movimento reduzido. O QA cobre a ementa direta e a entrada cinematográfica que abre a ementa num iframe.
