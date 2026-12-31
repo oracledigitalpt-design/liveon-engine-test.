@@ -92,7 +92,7 @@ const assert = require('node:assert/strict');
         await page.screenshot({path:`${process.env.BEACH_QA_OUTPUT}/mobile-receipt.png`});
       }
       await receipt.locator('.lr-back').click();
-      assert.ok(await page.locator('#printReceipt').isVisible());
+      await page.locator('#printReceipt').waitFor({state:'visible'});
       await page.locator('#printReceipt').click();
       await receipt.waitFor();
       await receipt.locator('.lr-back').click();
