@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141f23">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Entre no Lídia Restaurante & Bar em Picoas. Uma experiência gastronómica independente da PLUGUZ.">
+  <title>Lídia Restaurante & Bar · Picoas | LIVEON</title>
+  <link rel="icon" href="media/lidia-logo.webp">
+  <link rel="preload" href="media/jardim-mobile.webp" as="image" media="(max-width: 700px)">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="core/receipt.css">
+  <script defer src="core/liveon-sensory.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ementa">Saltar para a carta</a>
+  <header class="top">
+    <a class="identity" href="#inicio" aria-label="Lídia, início">
+      <img src="media/lidia-logo.webp" width="57" height="57" alt="" draggable="false">
+      <span>Lídia<small>Restaurante & Bar</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#ementa">Carta</a>
+      <a class="reserve" href="#reservar">Reservar mesa</a>
+      <button id="bag-toggle" type="button" aria-haspopup="dialog" aria-controls="cart">Pedido <span id="bag-count">0</span></button>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="film" aria-labelledby="main-title">
+      <div class="film-stage" data-beat="0">
+        <div class="rooms" aria-hidden="true">
+          <picture class="room room-jardim">
+            <source media="(max-width:700px)" srcset="media/jardim-mobile.webp">
+            <img src="media/jardim.webp" alt="" width="1400" height="840" draggable="false" fetchpriority="high">
+          </picture>
+          <img class="room room-sala" src="media/sala.webp" alt="" width="1400" height="840" draggable="false" loading="lazy">
+          <img class="room room-esplanada" src="media/esplanada.webp" alt="" width="1400" height="840" draggable="false" loading="lazy">
+        </div>
+        <div class="room-veil"></div>
+        <canvas id="atmosphere" aria-hidden="true"></canvas>
+        <div class="lettering" aria-hidden="true">Lídia</div>
+        <div class="table-art" aria-hidden="true">
+          <img class="plate plate-one" src="media/polvo-cinema.webp" srcset="media/polvo-mobile.webp 720w, media/polvo-cinema.webp 1130w" sizes="(max-width: 700px) 100vw, 65vw" alt="" width="1130" height="761" draggable="false" fetchpriority="high">
+          <img class="plate plate-two" src="media/steak.webp" alt="" width="380" height="300" draggable="false" loading="lazy">
+          <img class="plate plate-three" src="media/sangria.webp" alt="" width="310" height="350" draggable="false" loading="lazy">
+          <img class="garnish garnish-herb" src="media/herb.webp" alt="" width="255" height="230" draggable="false">
+          <img class="garnish garnish-citrus" src="media/citrus.webp" alt="" width="270" height="245" draggable="false">
+        </div>
+        <div class="film-copy">
+          <div class="film-caption" data-copy="0">
+            <p class="eyebrow">Jardim interior <span>Picoas, Lisboa</span></p>
+            <h1 id="main-title">Um jardim <em>à mesa.</em></h1>
+            <p class="lead">Cozinha portuguesa e mediterrânica, entre flores e luz de lanterna.</p>
+          </div>
+          <div class="film-caption" data-copy="1" hidden>
+            <p class="eyebrow">À mesa</p>
+            <h2>O calor <em>da sala.</em></h2>
+            <p class="lead">Bife Lídia, puré trufado e molho de vinho da Madeira.</p>
+          </div>
+          <div class="film-caption" data-copy="2" hidden>
+            <p class="eyebrow">A esplanada</p>
+            <h2>Um brinde <em>a Picoas.</em></h2>
+            <p class="lead">Cocktails e tempo para mais um copo à mesa.</p>
+          </div>
+          <a class="text-action" href="#ementa">Explorar a carta</a>
+        </div>
+        <div class="film-bottom">
+          <a id="film-next" href="#ementa" class="swipe-cue"><i aria-hidden="true"></i>Desliza para cima</a>
+          <div id="film-controls" role="group" aria-label="Ambientes do Lídia">
+            <button type="button" data-scene="0" aria-label="Jardim interior" aria-pressed="true">01</button>
+            <button type="button" data-scene="1" aria-label="Sala" aria-pressed="false">02</button>
+            <button type="button" data-scene="2" aria-label="Esplanada" aria-pressed="false">03</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="ementa" class="menu" aria-labelledby="menu-title">
+      <div class="menu-heading">
+        <div><p class="eyebrow">Lídia Restaurante & Bar</p><h2 id="menu-title">A carta <em>da casa.</em></h2></div>
+        <label class="search"><span>Pesquisar na carta</span><input id="menu-search" type="search" placeholder="Polvo, risotto, tártaro…" autocomplete="off"></label>
+      </div>
+      <nav id="categories" aria-label="Categorias da carta"></nav>
+      <p class="menu-note">Imagens de pratos ilustrativas. Sobremesas e bebidas fora da carta pública estão sujeitas a confirmação. <a id="official-menu">Carta publicada pelo Lídia</a></p>
+      <p class="sr" id="results" role="status"></p>
+      <div id="menu-grid"></div>
+      <noscript><p>Consulta a <a href="https://umai-production-files.letsumai.com/uploads/venue/menu/2831/menu_lidia.pdf">carta publicada pelo Lídia</a>.</p></noscript>
+    </section>
+    <section class="reservation" id="reservar" aria-labelledby="reservation-title">
+      <div class="reserve-art" aria-hidden="true"><img src="media/sala.webp" alt="" width="840" height="1000" loading="lazy" decoding="async" draggable="false"></div>
+      <div class="reservation-copy"><p class="eyebrow">Mesa no Lídia</p><h2 id="reservation-title">A mesa <em>é tua.</em></h2>
+        <form id="reservation-form">
+          <div class="reservation-fields">
+            <label for="reserve-date">Dia<input id="reserve-date" type="date" required></label>
+            <label for="reserve-time">Hora preferida<input id="reserve-time" type="time" value="19:30" required></label>
+            <label for="reserve-guests">Pessoas<select id="reserve-guests"></select></label>
+          </div>
+          <button type="submit" class="text-action">Preparar marcação</button>
+        </form>
+        <div id="reservation-review" hidden>
+          <p id="reservation-summary" role="status"></p>
+          <p class="demo" id="reservation-note"></p>
+          <div class="reservation-actions"><a class="text-action" id="reservation-official">Continuar para a UMAI</a><button type="button" class="text-action" id="copy-reservation">Copiar dados</button></div>
+        </div>
+        <a class="reservation-direct" id="reservation-direct">Abrir reservas oficiais</a>
+      </div>
+    </section>
+    <section class="visit" id="visitar" aria-labelledby="visit-title">
+      <picture><source media="(max-width:700px)" srcset="media/jardim-mobile.webp"><img src="media/jardim.webp" alt="Jardim interior do Lídia, com flores suspensas e lanternas quentes" loading="lazy" decoding="async" width="1400" height="840" draggable="false"></picture>
+      <div class="visit-copy"><h2 id="visit-title">A tua mesa <em>em Picoas.</em></h2>
+        <p>Rua Martens Ferrão 32, Lisboa</p>
+        <div class="visit-links"><a class="text-action" href="#reservar">Escolher mesa</a><a id="map" class="text-action">Como chegar</a><a id="phone">21 012 75 24</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Demonstração independente da PLUGUZ. Fotografias dos espaços: UMAI e Tripadvisor. Empratamentos ilustrativos.</p>
+    <a id="instagram">Instagram do Lídia</a>
+  </footer>
+  <dialog id="product" aria-labelledby="product-name">
+    <div class="sheet">
+      <button class="close" type="button" aria-label="Fechar produto">×</button>
+      <img id="product-image" alt="" width="450" height="360" draggable="false">
+      <div class="sheet-copy">
+        <p class="eyebrow" id="product-category"></p><h2 id="product-name"></h2>
+        <p id="product-description"></p>
+        <div id="product-variants"></div>
+        <div class="product-actions">
+          <div class="quantity" aria-label="Quantidade">
+            <button id="minus" type="button" aria-label="Retirar uma unidade">−</button><output id="quantity" aria-live="polite">1</output><button id="plus" type="button" aria-label="Adicionar uma unidade">+</button>
+          </div>
+          <strong id="product-price"></strong>
+          <button class="text-action" id="add" type="button">Juntar ao pedido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="sheet">
+      <button class="close" type="button" aria-label="Fechar pedido">×</button>
+      <div class="sheet-copy cart-copy">
+        <p class="eyebrow">Demonstração LIVEON</p><h2 id="cart-title">O teu pedido.</h2>
+        <div id="cart-items"></div>
+        <p class="cart-total"><span id="cart-total-label">Total estimado</span><strong id="cart-total">0,00 €</strong></p>
+        <button id="print" class="text-action" type="button" disabled>Preparar talão</button>
+        <p class="demo">Simulação independente. Nenhum pedido é enviado.</p>
+      </div>
+    </div>
+  </dialog>
+  <span class="sr" id="announcement" role="status"></span>
+</body>
+</html>
