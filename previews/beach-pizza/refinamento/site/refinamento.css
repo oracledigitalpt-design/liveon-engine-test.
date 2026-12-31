@@ -103,3 +103,41 @@ body>header .catalog-wordmark { padding:0; border:0; background:none; cursor:poi
   #menuGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:21px 13px; }
   #menuGrid .menu-item span { font-size:clamp(20px,5vw,29px); }
 }
+
+#menuGrid .menu-item img{aspect-ratio:11/9;object-fit:contain}
+#waPreview[data-printed] { background:transparent; padding:0; border-radius:0; }
+#waPreview[data-printed] :is(#waMessage,.wa-label,#simulateSend) { display:none; }
+#waPreview[data-printed] #waStatus { font-size:.8rem; }
+#cart #bpReceipt { width:min(100%,36rem); margin:9px auto 18px; }
+#cart .bp-receipt-printer {
+  padding:0; height:18px; border-radius:8px;
+  background:linear-gradient(180deg,#4c6254,#1b3530 51%,#102722);
+  box-shadow:0 6px 12px #15392b36;
+}
+#cart .bp-receipt-printer i {
+  position:absolute; inset:6px 13px auto; height:6px; margin:0;
+  background:#061b17; box-shadow:inset 0 2px 3px #010806;
+}
+#cart .bp-receipt-feed { margin:-6px 11px 0; overflow:hidden; animation:none; }
+#cart .bp-receipt-paper {
+  border-radius:0; padding:24px clamp(13px,5vw,36px) 25px; background:#fff8e7;
+  box-shadow:0 9px 22px #204a3924;
+  animation:marina-print 1.22s cubic-bezier(.15,.55,.26,1) both;
+}
+#cart .bp-receipt-paper::after {
+  background:linear-gradient(135deg,#fff8e7 50%,transparent 51%) 0 0/14px 14px,
+             linear-gradient(225deg,#fff8e7 50%,transparent 51%) 0 0/14px 14px;
+}
+#cart .bp-receipt-brand { font:600 italic clamp(35px,8vw,60px)/1 var(--display); letter-spacing:-.081em; }
+#cart .bp-receipt-center { letter-spacing:.075em; margin:9px 0; }
+.bp-receipt-meta { margin:15px 0 6px; text-align:center; font:500 .69rem var(--body); color:#50685a; }
+#cart .bp-receipt-total { padding-block:15px; }
+#cart .bp-receipt-seal {
+  margin:16px auto 0; text-align:center; color:#8d3f32; font:650 italic 1.38rem/1.1 var(--display);
+  animation:marina-seal .32s ease-out 1s both;
+}
+@keyframes marina-print { from { transform:translateY(-101%); } to { transform:none; } }
+@keyframes marina-seal { from { opacity:0; transform:scale(1.09); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) {
+  #cart :is(.bp-receipt-paper,.bp-receipt-seal) { animation:none; }
+}
