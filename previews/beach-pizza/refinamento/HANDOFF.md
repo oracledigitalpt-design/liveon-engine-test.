@@ -1,10 +1,8 @@
-# Continuidade · Beach Pizza Cascais REV02
+# Beach Pizza · Marina de Cascais REV04
 
-- Repositório `oracledigitalpt-design/liveon-engine-test.`, branch `refino/beach-pizza-rev02-ementa`, diretório `previews/beach-pizza/refinamento/`.
-- Checkpoint anterior `a86b4fd35763b6263fbcddd447b9b1c43d3bc821`. O commit atual completa os quatro lotes de vinhos, bebidas e cafetaria e a associação de imagens a todos os itens.
-- O pacote sobrepõe apenas a rota Beach Pizza durante `.github/workflows/pages.yml`. A sobreposição ocorre depois do empacotamento dos outros projetos.
-- `site/menu-rev02.js` contém o inventário e a associação de imagens. `originais/` contém as folhas PNG. `split.py` recorta os atlas usando Pillow, NumPy e ImageMagick.
-- Para validar, utilizar Chromium com Playwright e executar `node previews/beach-pizza/refinamento/qa.cjs <URL-com-barra-final>`. `BEACH_CHROMIUM` permite indicar o binário de um Chromium já instalado. `BEACH_QA_OUTPUT` é um diretório opcional para capturas. O teste cobre acesso pela abertura cinematográfica e pelo atalho, categorias, pesquisa, gesto horizontal, seleção, totais, simulação e resposta WebP das 101 imagens.
-- Endereço público `https://oracledigitalpt-design.github.io/liveon-engine-test./beach-pizza/`. Após a publicação, confirmar `version.json` e repetir o teste de navegação no endereço público.
+Refinamento isolado em `previews/beach-pizza/refinamento/`. A publicação continua em `https://oracledigitalpt-design.github.io/liveon-engine-test./beach-pizza/`.
 
-A revisão `beach-pizza-rev02-zoom-fix` aumenta o campo de pesquisa para o mínimo de 16 px e limpa a escala tátil quando o gesto é interrompido. O zoom manual continua disponível no catálogo.
+- `site/marina-motion.js` acrescenta iluminação, reflexos e movimento independente ao palco da abertura. O motor LIVEON, os ingredientes recortados e as três pizzas continuam a ser os existentes. O modo de movimento reduzido mantém acesso direto à ementa.
+- `make-thumbs.sh` gera apenas as miniaturas WebP a partir dos recursos existentes. O workflow publica-as na pasta da Beach Pizza. A galeria antecipa a carga com IntersectionObserver, enquanto o palco dá prioridade à fotografia atual e aquece até duas ligações vizinhas de cada vez.
+- O talão continua a apresentar a seleção e o total da simulação existente. A impressão animada ganha destaque e a pré-visualização da mensagem recolhe-se após a simulação.
+- Para QA local, executar `bash make-thumbs.sh site` e servir `site/` por HTTP. `qa.cjs` cobre configuração desktop e iPhone, entrada cinematográfica, catálogo, swipe, pesquisa, Quantidades e talão. `BEACH_CHROMIUM` e `BEACH_QA_OUTPUT` são opcionais.

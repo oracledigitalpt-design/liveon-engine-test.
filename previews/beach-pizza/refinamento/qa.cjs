@@ -5,11 +5,12 @@ const assert = require('node:assert/strict');
   const launchOptions = {};
   if (process.env.BEACH_CHROMIUM) launchOptions.executablePath = process.env.BEACH_CHROMIUM;
   if (process.env.BEACH_CHROMIUM) launchOptions.args = ['--no-sandbox', '--disable-dev-shm-usage'];
-  const browser = await chromium.launch(launchOptions);
   const base = process.argv[2] || 'http://127.0.0.1:8137/';
+  if(base.startsWith('https:') && process.env.HTTPS_PROXY) launchOptions.proxy={server:process.env.HTTPS_PROXY};
+  const browser = await chromium.launch(launchOptions);
   try {
     for (const [label,options] of [['desktop',{viewport:{width:1440,height:900}}], ['desktop-direct',{viewport:{width:1440,height:900}}], ['mobile',devices['iPhone 13']]]) {
-      const page = await browser.newPage(options);
+      const page = await browser.newPage({...options,ignoreHTTPSErrors:true});
       const failures=[];
       page.on('pageerror', e=>failures.push(String(e)));
       page.on('response', r=>{if(r.status()>=400 && r.url().startsWith(base) && !r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});
@@ -35,6 +36,10 @@ const assert = require('node:assert/strict');
       assert.match(await product.innerText(), /Margherita/i);
       await page.locator('#photo').evaluate(img=>img.decode());
       assert.equal(await page.locator('#categories button').count(),10);
+      await page.locator('#menuGrid img').first().scrollIntoViewIfNeeded();
+      await page.locator('#menuGrid img').first().evaluate(img=>img.decode());
+      assert.match(await page.locator('#menuGrid img').first().getAttribute('src'),/^menu-thumbs\//);
+      await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
       if(label==='desktop-direct'){
         const images=await page.evaluate(()=>items.map(item=>imagePath(item[4])));
         assert.equal(images.length,101);
@@ -60,6 +65,11 @@ const assert = require('node:assert/strict');
       assert.match(await page.locator('#waStatus').innerText(),/simulado/);
       assert.match(await page.locator('#bpReceipt').innerText(),/32,00/);
       assert.equal(await page.locator('.catalog-wordmark').getAttribute('href'),null);
+      assert.equal(await page.locator('#waMessage').isVisible(),false);
+      if (process.env.BEACH_QA_OUTPUT && label==='mobile') {
+        await page.waitForTimeout(1250);
+        await page.screenshot({path:`${process.env.BEACH_QA_OUTPUT}/mobile-receipt.png`});
+      }
       await page.locator('#close').click();
       await page.locator('#categories').getByRole('button',{name:'Sobremesas',exact:true}).click();
       assert.equal(await page.locator('#menuGrid button').count(),5);
