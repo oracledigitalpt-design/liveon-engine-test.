@@ -26,6 +26,10 @@ for(const mode of ['desktop','iphone','small']){
   const own=selector=>page.locator(selector);
   await own('.layer-main img').evaluate(img=>img.decode());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+  assert.match(await own('#book').getAttribute('href'),/styluson\.pt/);
+  assert.equal(await own('link[rel=canonical]').getAttribute('href'),'https://oracledigitalpt-design.github.io/liveon-engine-test./baebe-beauty-in-motion/');
+  assert.equal(await own('.quick-bag').count(),0);
+
   const capture=async name=>{if(mode!=='small')await page.screenshot({path:output+'/'+mode+'-'+name+'.png'});};
   await page.waitForTimeout(500);
   await capture('01');
@@ -62,7 +66,7 @@ for(const mode of ['desktop','iphone','small']){
     assert.ok(await own('#service-list button').count()>=5);
     await own('#close-services').click();
   }
-  await own('.quick-bag').click();
+  await own('#bag-toggle').click();
   assert.match(await own('.bag-summary').innerText(),/35,00/);
   await own('[data-bag-action="print"]').click();
   assert.equal(await own('.bag-actions a').getAttribute('href'),'https://www.styluson.pt/plataforma/index.php?cod=382');

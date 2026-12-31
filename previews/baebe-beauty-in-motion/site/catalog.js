@@ -38,7 +38,7 @@ export const worlds = [
   {
     id: 'nails', title: 'Nails', headline: 'Cor até às pontas.', art: 'berry', alt: 'Mão com manicure em tom vinho',
     intro: 'Da manicure clássica ao gel. Explora a cor e escolhe o teu acabamento.',
-    styles: [['Vinho', 'berry', '#77182e'], ['Rosa', 'rose', '#e1a3b9'], ['Vermelho', 'red', '#ac202a'], ['Madrepérola', 'rev02-pearl', '#d6c1b4'], ['Lilás', 'rev02-lilac', '#a97ad3']],
+    styles: [['Vinho', 'berry', '#77182e'], ['Rosa', 'rose', '#e1a3b9'], ['Vermelho', 'red', '#ac202a'], ['Madrepérola', 'rev02-pearl', '#c4a0aa'], ['Lilás', 'rev02-lilac', '#a97ad3']],
     services: [
       ['classic', 'Manicure clássica', 'Cuidado e acabamento clássico das unhas das mãos.', 14],
       ['gelinho', 'Gelinho', 'Acabamento com verniz de gel.', 20],
@@ -86,9 +86,9 @@ export const places = [
   {id:'amoreiras', name:'Amoreiras Shopping Center', address:'Av. Eng. Duarte Pacheco, 1070-103 Lisboa', hours:'Todos os dias · 10h–22h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']},
   {id:'bewe', name:'Be We Cascais', address:'Rua Dra. Iracy Doyle 40-B, 2750-377 Cascais', hours:'Todos os dias · 10h–20h', label:'Makeup, Jeitinho e Nails', groups:['makeup','jeitinho','nails']},
   {id:'loft', name:'The Loft Porto', address:'Rua do Ouro 484, 4150-553 Porto', hours:'Quinta a domingo · 10h–19h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']},
-  {id:'zilian', name:'Zilian · El Corte Inglés', address:'Av. António Augusto de Aguiar 29 D, Lisboa', hours:'Sábado · 10h–16h', label:'Makeup', groups:['makeup']},
+  {id:'zilian', name:'Zilian · El Corte Inglés', address:'Av. António Augusto de Aguiar 29 D, 1500-251 Lisboa', hours:'Sábado · 10h–16h', label:'Makeup', groups:['makeup']},
   {id:'oeiras', name:'Wells Oeiras Parque', address:'Av. António Bernardo Cabral de Macedo, 2770-219 Oeiras', hours:'Sexta e sábado · 10h–19h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']},
-  {id:'saldanha', name:'Wells Saldanha', address:'Saldanha Residence, Av. Fontes Pereira de Melo, 1050-250 Lisboa', hours:'Sexta e sábado · 10h–19h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']}
+  {id:'saldanha', name:'Wells Saldanha', address:'Saldanha Residence, Av. Fontes Pereira de Melo 42E, 1050-250 Lisboa', hours:'Sexta e sábado · 10h–19h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']}
 ];
 export const asset = id => 'assets/' + id + '.webp';
 export const currency = cents => new Intl.NumberFormat('pt-PT', {style:'currency', currency:'EUR'}).format(cents / 100);
