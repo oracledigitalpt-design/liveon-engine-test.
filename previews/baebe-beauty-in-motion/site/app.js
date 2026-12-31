@@ -1,8 +1,8 @@
-import { asset, booking, currency, labWorlds, menu, packs, places, servicePrice } from './catalog.js?v=2.2';
-import { createBeautyBag } from './core/bag.js';
+import { asset, booking, currency, labWorlds, menu, packs, places, servicePrice } from './catalog.js?v=2.3';
+import { createBeautyBag } from './core/bag.js?v=2.3';
 import { sound, transitionSound, unlockSound } from './core/soundmotion.js';
 import { mountFilm } from './core/film.js';
-import { isCutout, mountWorlds } from './core/worlds.js';
+import { isCutout, mountWorlds } from './core/worlds.js?v=2.3';
 
 const $ = selector => document.querySelector(selector);
 const bag = createBeautyBag(labWorlds);
