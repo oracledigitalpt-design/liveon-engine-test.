@@ -47,6 +47,7 @@ const server = http.createServer(async (req,res) => {
         await page.waitForFunction(old=>getComputedStyle(document.getElementById('hero-image')).transform!==old,firstTransform);
         if(label==='iPhone 13') await page.screenshot({path:'/tmp/juju-webkit-reveal.png'});
         await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+        await page.waitForFunction(old=>getComputedStyle(document.getElementById('hero-image')).transform===old,firstTransform);
       }
       if(label==='iPhone 13') await page.screenshot({path:'/tmp/juju-webkit-mobile.png'});
       await page.locator('.hero-product button').click();

@@ -84,16 +84,18 @@ function showCategory(category, animate = true) {
     button.setAttribute('aria-pressed', String(button.dataset.category === category.key));
   }
   const item = category.items.find(entry => entry.lead) || category.items[0];
+  scene.dataset.category = category.key;
   scene.style.setProperty('--scene-bg', category.tint);
   $('scene-category').textContent = category.label;
   $('scene-name').textContent = item.name;
   $('scene-description').textContent = item.desc;
   $('scene-item').dataset.product = item.id;
   const figure = element('figure');
-  const source = item.photo;
+  const cinematic = category === initial;
+  const source = cinematic ? 'media/primeiro-gole.webp' : item.photo;
   if (source) {
     figure.append(bindPhotoFallback(photo(source, item.name), item.name));
-    if (item.illustrative) figure.append(element('figcaption', 'Imagem ilustrativa'));
+    if (item.illustrative || cinematic) figure.append(element('figcaption', 'Imagem ilustrativa'));
     $('scene-media').replaceChildren(figure);
   } else {
     $('scene-media').replaceChildren(monogram(item.name));
@@ -176,7 +178,7 @@ query.addEventListener('input', renderRail);
 function updateCamera() {
   const distance = Math.max(100, hero.offsetHeight - hero.firstElementChild.offsetHeight);
   const position = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / distance));
-  heroLayer.style.setProperty('--progress', motion.matches ? 1 : (1 - (1 - position) ** 2).toFixed(4));
+  hero.style.setProperty('--progress', motion.matches ? 1 : (1 - (1 - position) ** 2).toFixed(4));
   frame = 0;
 }
 
