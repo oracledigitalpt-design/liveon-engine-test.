@@ -1,4 +1,4 @@
-import { asset, booking, currency, labWorlds, menu, packs, places, servicePrice } from './catalog.js';
+import { asset, booking, currency, labWorlds, menu, packs, places, servicePrice } from './catalog.js?v=2.2';
 import { createBeautyBag } from './core/bag.js';
 import { sound, transitionSound, unlockSound } from './core/soundmotion.js';
 import { mountFilm } from './core/film.js';
@@ -18,18 +18,9 @@ let place = places[0];
 let bagPlace = null;
 let soundEnabled = false;
 let printed = false;
-let toastTimer;
 let returnFocus;
 let imageRequest = 0;
 const fx = name => { if (soundEnabled) sound(name); };
-
-function notify(message) {
-  clearTimeout(toastTimer);
-  const status = $('#status');
-  status.textContent = message;
-  status.classList.add('visible');
-  toastTimer = setTimeout(() => status.classList.remove('visible'), 2300);
-}
 
 $('#lab-tabs').innerHTML = labWorlds.map(item => `<button type="button" data-tab="${item.id}">${item.title}</button>`).join('');
 $('#place-tabs').innerHTML = places.map((item,index) => `<button type="button" data-place="${item.id}" aria-label="${item.name}">${String(index+1).padStart(2,'0')}</button>`).join('');
@@ -43,20 +34,20 @@ function renderImage(id, label) {
   const source = asset(displayed);
   const request = ++imageRequest;
   const canCompare = world.id==='makeup' && id==='makeup';
-  const commit = () => {
+  const commit = (picked = displayed) => {
     if (imageRequest !== request) return;
-    image.src = source;
-    image.alt = 'Referência ilustrativa · ' + label;
-    $('#preview').dataset.cutout = isCutout(displayed);
-    $('#preview-name').textContent = label;
-    $('#comparison').hidden = !canCompare;
-    $('#compare-overlay').hidden = !canCompare;
-    if (!reduce.matches) image.animate([{opacity:.58, scale:1.027},{opacity:1,scale:1}],{duration:280,easing:'ease-out'});
+    const original = picked === displayed;
+    image.src = asset(picked);
+    image.alt = original ? 'Referência ilustrativa · ' + label : 'Referência ilustrativa · ' + world.title;
+    $('#preview').dataset.cutout = isCutout(picked);
+    $('#preview-name').textContent = original ? label : world.title;
+    $('#comparison').hidden = !(original && canCompare);
+    $('#compare-overlay').hidden = !(original && canCompare);
   };
   if (!image.getAttribute('src') || image.getAttribute('src') === source) {commit();return;}
   const incoming = new Image();
   incoming.src = source;
-  incoming.decode().catch(()=>{}).then(commit);
+  incoming.decode().then(() => commit(), () => commit(world.art === displayed ? 'makeup' : world.art));
 }
 
 function showSelection() {
@@ -70,13 +61,13 @@ function showSelection() {
   $('#style-picker').innerHTML = styles.length ? `
     <p class="eyebrow" id="style-title">${world.id==='hair'?'Inspiração de estilo':'Paleta ilustrativa'}</p>
     <div class="style-buttons" role="group" aria-labelledby="style-title">${styles.map(([name,id,swatch])=>
-      `<button type="button" data-style="${id}" aria-pressed="${id===style?.[1]}"><i style="--swatch:${swatch}" aria-hidden="true"></i>${name}</button>`).join('')}</div>
+      `<button type="button" data-style="${id}" aria-pressed="${id===style?.[1]}"><i style="background-color:${swatch}" aria-hidden="true"></i>${name}</button>`).join('')}</div>
   ` : treatments.length ? `<div class="treatments" role="group" aria-label="Tratamentos em destaque">${treatments.map(item=>
     `<button type="button" data-treatment="${item.id}" aria-pressed="${item.id===service.id}"><img src="${asset(item.art||world.art)}" alt="" width="50" height="50" loading="lazy" decoding="async" draggable="false"><span>${item.minutes ? item.minutes+' min' : item.name.replace('Massagem de ','')}</span></button>`).join('')}</div>` : '';
   renderImage(service.art || style?.[1] || world.art, service.art ? service.name : style?.[0] || world.title);
   $('#pricing-note').innerHTML = service.group === 'jeitinho'
-    ? `Valores e duração publicados pela <a href="${packs}">BÆBE</a>. Confirma na marcação.`
-    : `Valores da <a href="${menu}">carta oficial</a> para Campo de Ourique.`;
+    ? `Preços de referência para Campo de Ourique. Consulta as durações na <a href="${packs}">BÆBE</a> e confirma o valor na marcação.`
+    : `Preços de referência para Campo de Ourique, conforme a <a href="${menu}">carta oficial</a>.`;
 }
 
 function chooseWorld(id, preferred) {
@@ -173,7 +164,6 @@ $('#place').addEventListener('pointercancel',()=>{placeTouch=null;});
 function updateCount() {
   const count = bag.items().length;
   document.querySelectorAll('[data-count]').forEach(label => label.textContent = count);
-  $('.quick-bag').hidden = !count;
 }
 
 function totals(items, selectedPlace) {
@@ -199,7 +189,7 @@ function renderBag() {
   if (!eligible.some(item => item.id === bagPlace?.id)) bagPlace = eligible[0] || null;
   if (!bagPlace) return;
   const summary = totals(items, bagPlace);
-  const note = 'Confirma disponibilidade, valores e tempos no sistema oficial. A seleção fica neste dispositivo.';
+  const note = 'Os preços de referência são de Campo de Ourique. Confirma o valor e a duração no sistema oficial. A seleção fica neste dispositivo.';
   if (printed) {
     content.innerHTML = `<div class="receipt"><div class="receipt-slot" aria-hidden="true"></div><div class="receipt-window"><div class="receipt-paper">
       <p class="eyebrow">BÆBE / BEAUTY IN MOTION</p><h3>A tua seleção</h3><p>${bagPlace.name}</p>
@@ -220,11 +210,9 @@ function renderBag() {
 $('#add').addEventListener('click', () => {
   const added = bag.add({worldId:world.id, serviceId:service.id, styleId:style?.[1] || null});
   updateCount();
-  const target = $('.quick-bag');
-  target.classList.remove('add-pop');
-  target.getBoundingClientRect();
-  target.classList.add('add-pop');
-  notify(added ? 'Guardado na Beauty Bag' : 'Seleção atualizada na Beauty Bag');
+  const count = $('#bag-toggle [data-count]');
+  if (!reduce.matches) count.animate([{opacity:.48},{opacity:1}],{duration:350,easing:'ease-out'});
+  $('#status').textContent = added ? 'Guardado na Beauty Bag' : 'Seleção atualizada na Beauty Bag';
   fx('add');
 });
 document.querySelectorAll('.bag-open').forEach(button => button.addEventListener('click', event => {
