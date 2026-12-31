@@ -10,7 +10,6 @@ const dialog = $('#bag');
 const serviceDialog = $('#services');
 const image = $('#preview-image');
 const services = $('#service-list');
-const linkArrow = '<span class="arrow" aria-hidden="true"></span>';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let world = labWorlds[0];
 let service = world.services[0];
@@ -148,9 +147,8 @@ services.addEventListener('click',event=>{
 
 function renderPlace() {
   $('#place-tabs').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.place===place.id)));
-  $('#place-number').textContent=String(places.indexOf(place)+1).padStart(2,'0')+' / '+String(places.length).padStart(2,'0');
   const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('BÆBE '+place.name+' '+place.address);
-  $('#place').innerHTML=`<h3>${place.name}</h3><p>${place.address}</p><p>${place.hours}</p><p><strong>${place.label}</strong></p><div class="place-actions"><a class="pill" href="${booking}">Marcar na BÆBE ${linkArrow}</a><a href="${map}">Como chegar ${linkArrow}</a>${place.tel ? `<a href="tel:${place.tel}">Ligar</a>` : ''}</div>`;
+  $('#place').innerHTML=`<h3>${place.name}</h3><p>${place.address}</p><p>${place.hours}</p><p><strong>${place.label}</strong></p><div class="place-actions"><a class="inline-action" href="${booking}">Marcar na BÆBE</a><a href="${map}">Como chegar</a>${place.tel ? `<a href="tel:${place.tel}">Ligar</a>` : ''}</div>`;
   if(!reduce.matches) $('#place').animate([{opacity:.65,transform:'translateX(7px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
 }
 function movePlace(offset) {
@@ -162,8 +160,6 @@ $('#place-tabs').addEventListener('click',event=>{
   const id=event.target.closest('button')?.dataset.place;
   if(id){place=places.find(item=>item.id===id);renderPlace();fx('select');}
 });
-$('#place-prev').onclick=()=>movePlace(-1);
-$('#place-next').onclick=()=>movePlace(1);
 let placeTouch;
 $('#place').addEventListener('pointerdown',e=>{if(!e.target.closest('a'))placeTouch={x:e.clientX,y:e.clientY};},{passive:true});
 $('#place').addEventListener('pointerup',e=>{
@@ -209,7 +205,7 @@ function renderBag() {
       <p class="eyebrow">BÆBE / BEAUTY IN MOTION</p><h3>A tua seleção</h3><p>${bagPlace.name}</p>
       <ul>${items.map(({world: itemWorld, service: row, styleId}) => `<li><span>${row.name}<small>${itemWorld.styles.find(item => item[1] === styleId)?.[0] || itemWorld.title}</small></span><strong>${bagPlace.id === 'ourique' || row.group === 'jeitinho' ? servicePrice(row) : 'Sob consulta'}</strong></li>`).join('')}</ul>
       <p><strong>${summary.price}</strong></p><p>${summary.time}</p><small>Resumo de seleção · Demonstração PLUGUZ</small>
-    </div></div></div><p>${note}</p><div class="bag-actions"><a class="action add" href="${booking}">Continuar para a reserva oficial ${linkArrow}</a><button type="button" class="action secondary" data-bag-action="edit">Editar seleção</button></div>`;
+    </div></div></div><p>${note}</p><div class="bag-actions"><a class="action add" href="${booking}">Continuar para a reserva oficial</a><button type="button" class="action secondary" data-bag-action="edit">Editar seleção</button></div>`;
     return;
   }
   content.innerHTML = `<ul class="bag-items">${items.map(({world: itemWorld, service: row, styleId}) => {
@@ -218,7 +214,7 @@ function renderBag() {
   }).join('')}</ul>
   <div class="bag-locations"><label for="bag-place">Onde queres marcar?</label><select id="bag-place">${eligible.map(item => `<option value="${item.id}" ${item.id === bagPlace.id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></div>
   <div class="bag-summary"><strong>${summary.price} · ${summary.time}</strong><small>${note}</small></div>
-  <button type="button" class="action add" data-bag-action="print">Ver o meu resumo <span aria-hidden="true">↓</span></button>`;
+  <button type="button" class="action add" data-bag-action="print">Ver o meu resumo</button>`;
 }
 
 $('#add').addEventListener('click', () => {
