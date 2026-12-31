@@ -327,6 +327,14 @@ jobs:
           test -f dist/baebe-beauty-in-motion/assets/hero-mobile.webp
           test -f dist/baebe-beauty-in-motion/app.js
           printf '{"revision":"%s"}\n' "$GITHUB_SHA" > dist/baebe-beauty-in-motion/version.json
+      - name: Publish Lídia Restaurante & Bar experience
+        run: |
+          mkdir -p dist/lidia-picoas
+          cp -a previews/lidia-picoas/site/. dist/lidia-picoas/
+          test -f dist/lidia-picoas/media/polvo-cinema.webp
+          test -f dist/lidia-picoas/core/reservation.js
+          test "$(find dist/lidia-picoas/media -name '*.webp' | wc -l)" -eq 55
+          printf '{"revision":"%s"}\n' "$GITHUB_SHA" > dist/lidia-picoas/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
