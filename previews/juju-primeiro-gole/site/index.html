@@ -8,12 +8,38 @@
   <meta name="description" content="Entra no balcão JUJU, escolhe e prepara a tua visita ao Saldanha.">
   <title>JUJU Juice Bar · Primeiro Gole</title>
   <link rel="icon" href="media/juju.svg">
-  <link rel="preload" href="media/ice-scene.webp" as="image">
   <link rel="stylesheet" href="bar.css">
   <link rel="stylesheet" href="liveon-receipt.css">
   <script defer src="catalogue.js"></script>
   <script defer src="liveon-approved.js"></script>
   <script defer src="bar.js"></script>
+<style id="juju-rev06-css">
+.juju-rev06{height:auto;min-height:0;--tone:#310b28;--glow:#a32243;--pan:0px;--lift:0px;--tilt:0deg;--spot:50%}
+.juju-rev06 .film-frame{position:relative;min-height:680px;height:100svh;max-height:1050px;background:var(--tone);transition:background .6s ease;isolation:isolate}
+.juju-rev06 .film-frame::after{z-index:0;background:linear-gradient(90deg,#1d081a7a,transparent 58%),linear-gradient(0deg,#1d081a48,transparent 25%);pointer-events:none}
+.rev06-atmosphere{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at var(--spot) 38%,var(--glow),transparent 65%),radial-gradient(ellipse at 50% 70%,#ffc3a61a,transparent 48%);transition:background .55s;animation:rev06-breathe 7s ease-in-out infinite alternate}
+.rev06-stage{position:absolute;inset:5% -1% 18% 28%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;isolation:isolate;z-index:1}
+.rev06-stage:active{cursor:grabbing}.rev06-stage:focus-visible{outline-offset:-5px}
+.rev06-art{position:absolute;inset:0;transform:translate(var(--pan),var(--lift)) rotate(var(--tilt));transition:transform .32s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.rev06-stage[data-dragging=true] .rev06-art{transition:none}
+.rev06-cup{position:absolute;top:calc(50% + var(--y));left:calc(50% + var(--x));width:43%;height:85%;max-width:none;object-fit:contain;z-index:var(--depth);transform:translate(-50%,-50%) rotate(var(--a)) scale(var(--s));filter:drop-shadow(0 20px 15px #14051588);animation:rev06-float calc(4.7s + var(--i)*.37s) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.61s)}
+.rev06-fruit{position:absolute;width:25%;height:30%;object-fit:contain;z-index:15;filter:drop-shadow(0 12px 12px #16061377);animation:rev06-fruit 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.13s)}
+.rev06-fruit-0{left:10%;bottom:3%;--r:-17deg}.rev06-fruit-1{right:12%;bottom:7%;--r:15deg}.rev06-fruit-2{right:2%;bottom:0;--r:27deg;width:20%}.rev06-fruit-3{left:1%;top:13%;--r:-21deg;width:18%;height:23%}
+.rev06-art[data-single=true] .rev06-cup{width:72%;height:94%;left:50%;top:48%;--a:-4deg;--s:1;z-index:10}
+.rev06-art[data-single=true] .rev06-fruit-1{top:12%;bottom:auto;right:4%}
+.rev06-mist{position:absolute;inset:30% -15% -10%;background:radial-gradient(ellipse,#ffe2c31a,transparent 65%);mix-blend-mode:screen;pointer-events:none;animation:rev06-mist 9s ease-in-out infinite alternate;z-index:17}
+.rev06-sparks{position:absolute;inset:0;pointer-events:none;z-index:18}.rev06-sparks i{position:absolute;left:var(--px);top:var(--py);width:3px;height:3px;border-radius:50%;background:#fff1dc;box-shadow:0 0 7px #fff3dc;opacity:0;animation:rev06-spark var(--d) ease-in-out var(--delay) infinite}
+.juju-rev06 .film-title{z-index:2;pointer-events:none;top:48%;max-width:70%}.juju-rev06 .film-title h1{font-size:clamp(5rem,10vw,11rem);line-height:.84;margin-bottom:20px;text-shadow:0 4px 26px #260b2270;overflow-wrap:normal}
+.juju-rev06 .entry{pointer-events:auto;border:0;border-radius:99px;background:linear-gradient(145deg,#b34a69,#71213e 55%,#5a1735);color:#fff1dc;box-shadow:inset 0 1px 2px #ffd4b7aa,0 8px 26px #19061550;padding:12px 25px;justify-content:center;min-height:48px;transition:transform .2s,filter .2s}
+.juju-rev06 .entry:active{transform:scale(.97)}
+.rev06-navigation{position:absolute;bottom:clamp(35px,7svh,70px);left:var(--edge);z-index:3;display:grid;gap:3px;justify-items:start}
+.rev06-navigation nav{display:flex;align-items:center;gap:0}.rev06-navigation button{width:29px;height:44px;padding:0;display:grid;place-items:center;position:relative}.rev06-navigation button::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff1dc66;transition:width .25s,background .25s}.rev06-navigation button[aria-current=true]::after{width:19px;border-radius:10px;background:#ffe4c1}
+.rev06-navigation p{font-size:.72rem;letter-spacing:.07em;color:#ffe4c1c9}
+.juju-rev06 .film-label{z-index:3;bottom:35px;max-width:43%;text-shadow:0 2px 8px #22091e}
+@keyframes rev06-breathe{to{opacity:.82;transform:scale(1.035)}}@keyframes rev06-float{from{transform:translate(-50%,-49%) rotate(var(--a)) scale(var(--s))}to{transform:translate(-50%,-52%) rotate(calc(var(--a) + 2deg)) scale(var(--s))}}@keyframes rev06-fruit{from{transform:translateY(4px) rotate(var(--r))}to{transform:translateY(-13px) rotate(calc(var(--r) + 8deg))}}@keyframes rev06-mist{to{transform:translateX(6%) scale(1.1);opacity:.5}}@keyframes rev06-spark{0%,100%{opacity:0;transform:translateY(15px)}45%{opacity:.55}80%{opacity:0;transform:translateY(-45px)}}
+@media(max-width:720px){.juju-rev06 .film-frame{min-height:650px;height:max(650px,100svh);max-height:none}.rev06-stage{inset:7% -2% 36%;overflow:visible}.rev06-cup{width:47%;height:90%}.rev06-art[data-single=true] .rev06-cup{width:76%;height:100%}.rev06-fruit{width:30%;height:30%}.rev06-fruit-0{left:5%;bottom:0}.rev06-fruit-1{right:6%;bottom:3%}.rev06-fruit-2{right:1%;bottom:-2%;width:26%}.rev06-fruit-3{left:0;top:7%;width:22%}.juju-rev06 .film-title{top:auto;bottom:clamp(137px,20svh,184px);left:var(--edge);right:var(--edge);max-width:none;text-align:center;transform:none}.juju-rev06 .film-title h1{font-size:clamp(3.9rem,15.2vw,7.4rem);line-height:.79;margin-bottom:14px}.juju-rev06 .entry{width:min(85%,330px)}.rev06-navigation{left:0;right:0;bottom:83px;justify-items:center;gap:0}.rev06-navigation button{width:28px;height:44px}.juju-rev06 .film-label{left:var(--edge);right:var(--edge);max-width:none;bottom:12px;justify-items:start;gap:0;font-size:.78rem}.juju-rev06 .film-label .quiet{min-height:32px;padding:2px 0;font-size:.94rem}.juju-rev06 .film-frame::after{background:linear-gradient(0deg,#1e081b88,transparent 42%)}}
+@media(prefers-reduced-motion:reduce){.juju-rev06 *, .juju-rev06 *::before,.juju-rev06 *::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
   <a class="skip" href="#balcao">Saltar para o balcão</a>
@@ -27,22 +53,30 @@
     </nav>
   </header>
   <main id="inicio">
-    <section class="film" aria-labelledby="film-title">
+    <section class="film juju-rev06" aria-labelledby="film-title">
       <div class="film-frame">
-        <img class="film-macro" src="media/ice-scene.webp" alt="" fetchpriority="high" width="1450" height="967">
-        <div class="film-cup" aria-hidden="true">
-          <img class="film-drink" src="media/alpha/juju-the-juice.webp" alt="" width="352" height="591">
-          <img class="fruit fruit-orange" src="media/alpha/orange.webp" alt="" width="381" height="352">
-          <img class="fruit fruit-mint" src="media/alpha/mint.webp" alt="" width="356" height="345">
-          <img class="fruit fruit-ice" src="media/alpha/ice.webp" alt="" width="354" height="341">
-          <img class="fruit fruit-roma" src="media/alpha/pomegranate.webp" alt="" width="359" height="409">
+        <div class="rev06-atmosphere" aria-hidden="true"></div>
+        <div class="rev06-stage" id="rev06-stage" tabindex="0" role="region" aria-label="Montra de bebidas JUJU, desliza lateralmente para explorar" aria-describedby="rev06-hint">
+          <div class="rev06-art" aria-hidden="true">
+            <img class="rev06-cup" src="media/alpha/bee-tropical.webp" alt="" draggable="false" decoding="async"  style="--x:-44%;--y:11%;--a:-14deg;--s:0.65;--i:0;--depth:7">
+            <img class="rev06-cup" src="media/alpha/green-please.webp" alt="" draggable="false" decoding="async"  style="--x:-33%;--y:5%;--a:-12deg;--s:0.76;--i:1;--depth:8">
+            <img class="rev06-cup" src="media/alpha/pink-therapy.webp" alt="" draggable="false" decoding="async"  style="--x:-20%;--y:1%;--a:-7deg;--s:0.88;--i:2;--depth:9">
+            <img class="rev06-cup" src="media/alpha/juju-the-juice.webp" alt="" draggable="false" decoding="async" fetchpriority="high" style="--x:0%;--y:0%;--a:-4deg;--s:1.1;--i:3;--depth:11">
+            <img class="rev06-cup" src="media/alpha/sun-kissed.webp" alt="" draggable="false" decoding="async"  style="--x:20%;--y:1%;--a:7deg;--s:0.9;--i:4;--depth:9">
+            <img class="rev06-cup" src="media/alpha/smart-berry.webp" alt="" draggable="false" decoding="async"  style="--x:33%;--y:5%;--a:10deg;--s:0.77;--i:5;--depth:8">
+            <img class="rev06-cup" src="media/alpha/cold-brew-latte.webp" alt="" draggable="false" decoding="async"  style="--x:45%;--y:11%;--a:14deg;--s:0.67;--i:6;--depth:7">
+            <img class="rev06-cup" src="media/alpha/summer-glow.webp" alt="" draggable="false" decoding="async"  style="--x:-53%;--y:16%;--a:-18deg;--s:0.54;--i:7;--depth:5">
+            <img class="rev06-fruit rev06-fruit-0" src="media/alpha/pomegranate.webp" alt="" draggable="false" decoding="async" style="--i:0">
+            <img class="rev06-fruit rev06-fruit-1" src="media/alpha/orange.webp" alt="" draggable="false" decoding="async" style="--i:1">
+            <img class="rev06-fruit rev06-fruit-2" src="media/alpha/mint.webp" alt="" draggable="false" decoding="async" style="--i:2">
+            <img class="rev06-fruit rev06-fruit-3" src="media/alpha/ice.webp" alt="" draggable="false" decoding="async" style="--i:3">
+          </div>
+          <div class="rev06-mist" aria-hidden="true"></div>
+          <div class="rev06-sparks" aria-hidden="true"><i style="--px:9%;--py:15%;--d:3s;--delay:-0s"></i><i style="--px:46%;--py:38%;--d:4s;--delay:-0.37s"></i><i style="--px:83%;--py:61%;--d:5s;--delay:-0.74s"></i><i style="--px:20%;--py:84%;--d:6s;--delay:-1.1099999999999999s"></i><i style="--px:57%;--py:17%;--d:7s;--delay:-1.48s"></i><i style="--px:94%;--py:40%;--d:3s;--delay:-1.85s"></i><i style="--px:31%;--py:63%;--d:4s;--delay:-2.2199999999999998s"></i><i style="--px:68%;--py:86%;--d:5s;--delay:-2.59s"></i><i style="--px:5%;--py:19%;--d:6s;--delay:-2.96s"></i><i style="--px:42%;--py:42%;--d:7s;--delay:-3.33s"></i><i style="--px:79%;--py:65%;--d:3s;--delay:-3.7s"></i><i style="--px:16%;--py:88%;--d:4s;--delay:-4.07s"></i><i style="--px:53%;--py:21%;--d:5s;--delay:-4.4399999999999995s"></i><i style="--px:90%;--py:44%;--d:6s;--delay:-4.81s"></i></div>
         </div>
-        <div class="film-title">
-          <h1 id="film-title">Primeiro<br><em>gole.</em></h1>
-          <a class="entry" href="#balcao">Escolher no balcão</a>
-        </div>
-        <div class="film-label"><button type="button" class="quiet" data-details="juju-the-juice">JUJU The Juice</button><span>Romã, uva, laranja e hortelã</span></div>
-        <span class="film-caption">Imagem ilustrativa</span>
+        <div class="film-title"><h1 id="film-title">Primeiro<br><em>gole.</em></h1><a class="entry" href="#balcao">Escolher no balcão</a></div>
+        <div class="rev06-navigation"><nav id="rev06-dots" aria-label="Cenas da abertura"></nav><p id="rev06-hint">Desliza para explorar</p></div>
+        <div class="film-label" aria-live="polite"><button type="button" class="quiet" data-details="juju-the-juice">JUJU The Juice</button><span>Romã, uva, laranja e hortelã</span></div>
       </div>
     </section>
 
@@ -113,5 +147,26 @@
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
     <div id="selection-items"></div><button type="button" id="receipt" class="add">Ver talão</button>
   </dialog>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const root=document.querySelector('.juju-rev06'),stage=document.getElementById('rev06-stage'),art=stage.querySelector('.rev06-art'),dots=document.getElementById('rev06-dots'),heading=document.getElementById('film-title'),label=root.querySelector('.film-label'),detail=label.querySelector('button'),desc=label.querySelector('span');
+  const data=[["bee-tropical","#643016","#c68b38",["ice"],-44,11,-14,0.65],["green-please","#183d2d","#638a48",["kiwi","ice"],-33,5,-12,0.76],["pink-therapy","#512338","#c66d8f",["pitaya","coconut","ice"],-20,1,-7,0.88],["juju-the-juice","#310b28","#a32243",["pomegranate","orange","mint","ice"],0,0,-4,1.1],["sun-kissed","#65311b","#d78c37",["orange","ice"],20,1,7,0.9],["smart-berry","#2e173f","#8655a2",["mint","ice"],33,5,10,0.77],["cold-brew-latte","#38231f","#a87858",["ice"],45,11,14,0.67],["summer-glow","#56271c","#de8b38",["orange","ice"],-53,16,-18,0.54]];
+  const catalog=window.jujuCatalogue.flatMap(g=>g.items);
+  const sceneOrder=[3,0,1,2,4,5,6,7];
+  const scenes=[null,...sceneOrder.map(i=>data[i])];
+  const original=art.innerHTML, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=0,gesture=null;
+  function pose(dx=0,dy=0){if(reduced.matches)return;const [pan,lift,pitch,rotate]=LiveonSensory.motion(dx,dy,stage.clientWidth,'liquid');root.style.setProperty('--pan',pan*.54+'px');root.style.setProperty('--lift',lift+'px');root.style.setProperty('--tilt',rotate*.28+'deg');root.style.setProperty('--spot',LiveonSensory.light(pan)+'%')}
+  function makeImg(id,cls){const img=new Image();img.src='media/alpha/'+id+'.webp';img.className=cls;img.alt='';img.draggable=false;img.decoding='async';return img}
+  function choose(index,dir=1){active=(index+scenes.length)%scenes.length;const scene=scenes[active];pose();if(!scene){art.removeAttribute('data-single');art.innerHTML=original;root.style.setProperty('--tone','#310b28');root.style.setProperty('--glow','#a32243');heading.innerHTML='Primeiro<br><em>gole.</em>';detail.dataset.details='juju-the-juice';detail.textContent='JUJU The Juice';desc.textContent='Romã, uva, laranja e hortelã'}else{const [id,tone,glow,pieces]=scene,item=catalog.find(x=>x.id===id);art.dataset.single='true';const cup=makeImg(id,'rev06-cup');cup.style.setProperty('--i','0');art.replaceChildren(cup,...pieces.map((p,i)=>{const img=makeImg(p,'rev06-fruit rev06-fruit-'+i);img.style.setProperty('--i',i);return img}));root.style.setProperty('--tone',tone);root.style.setProperty('--glow',glow);const name=item?.name||id;const words=name.split(' ');const first=words.length>1?words.slice(0,-1).join(' '):name;heading.replaceChildren(document.createTextNode(first));if(words.length>1){const em=document.createElement('em');em.textContent=words.at(-1);heading.append(document.createElement('br'),em)}detail.dataset.details=id;detail.textContent=name;desc.textContent=item?.desc||''}
+  [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===active)));if(!reduced.matches&&art.animate)art.animate([{opacity:.25,translate:dir*42+'px 4px'},{opacity:1,translate:'0 0'}],{duration:480,easing:'cubic-bezier(.16,1,.3,1)'});}
+  scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',i===0?'Todos os destaques':catalog.find(x=>x.id===s[0])?.name||s[0]);b.setAttribute('aria-current',String(i===0));b.onclick=()=>choose(i,i>=active?1:-1);dots.append(b)});
+  stage.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);stage.dataset.dragging='true'});
+  stage.addEventListener('pointermove',e=>{if(!gesture||gesture.id!==e.pointerId)return;pose(e.clientX-gesture.x,e.clientY-gesture.y)});
+  function finish(e,cancel=false){if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;delete stage.dataset.dragging;pose();if(!cancel&&Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.2){const dir=dx<0?1:-1;choose(active+dir,dir)}}
+  stage.addEventListener('pointerup',e=>finish(e));stage.addEventListener('pointercancel',e=>finish(e,true));stage.addEventListener('lostpointercapture',e=>finish(e,true));
+  stage.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const d=e.key==='ArrowRight'?1:-1;choose(active+d,d)});
+});
+</script>
 </body>
 </html>
