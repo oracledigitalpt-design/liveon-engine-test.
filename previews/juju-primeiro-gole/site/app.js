@@ -6,8 +6,6 @@ const products = categories.flatMap(group => group.items.map(item => ({
   ...item, category: group.label, tint: group.tint,
 })));
 const initial = categories[0];
-const hero = document.querySelector('.intro');
-const heroLayer = $('hero-image');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const order = 'https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis';
 const uber = 'https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ';
@@ -18,8 +16,22 @@ const query = $('query');
 const scene = $('scene');
 let current = initial;
 let opener;
-let frame = 0;
 let savedScroll = 0;
+
+const alphaItems = new Set([
+  'juju-the-juice', 'pink-therapy', 'green-please', 'chicken-teriyaki', 'thai', 'burrata',
+  'pink-cloud', 'brownie-de-chocolate', 'antiox', 'croissant-salmon',
+  'empanada-de-pato-com-laranja', 'salmao-fumado-espinafres-e-queijo-feta',
+  'croissant-de-compota-e-manteiga', 'strawberry-matcha', 'pistachio', 'agua-pedras-limao',
+]);
+const alphaMedia = id => 'media/alpha/' + id + '.webp';
+const specialLeads = {'juice-bar':'green-please',sandwiches:'burrata'};
+const stageIngredients = {
+  'juju-the-juice':['pomegranate','orange','mint'],
+  'pink-therapy':['pitaya','coconut'],
+  'green-please':['kiwi','ice'],
+  'chicken-teriyaki':['avocado','onion'],
+};
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -62,7 +74,8 @@ function productButton(item) {
   button.dataset.product = item.id;
   const picture = element('span', '', 'thumb');
   picture.style.setProperty('--tint', item.tint);
-  picture.append(item.photo ? bindPhotoFallback(photo(item.photo, ''), item.name) : monogram(item.name));
+  const thumbSource = alphaItems.has(item.id) ? alphaMedia(item.id) : '';
+  picture.append(thumbSource ? bindPhotoFallback(photo(thumbSource, ''), item.name) : monogram(item.name));
   const label = element('span', '', 'product-label');
   label.append(element('strong', item.name), element('small', item.category));
   button.append(picture, label, element('span', currency.format(item.price / 100), 'product-price'));
@@ -83,19 +96,21 @@ function showCategory(category, animate = true) {
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.category === category.key));
   }
-  const item = category.items.find(entry => entry.lead) || category.items[0];
+  const item = category.items.find(entry => entry.id === specialLeads[category.key])
+    || category.items.find(entry => entry.lead) || category.items[0];
   scene.dataset.category = category.key;
   scene.style.setProperty('--scene-bg', category.tint);
   $('scene-category').textContent = category.label;
   $('scene-name').textContent = item.name;
   $('scene-description').textContent = item.desc;
   $('scene-item').dataset.product = item.id;
-  const figure = element('figure');
-  const cinematic = category === initial;
-  const source = cinematic ? 'media/primeiro-gole.webp' : item.photo;
-  if (source) {
-    figure.append(bindPhotoFallback(photo(source, item.name), item.name));
-    if (item.illustrative || cinematic) figure.append(element('figcaption', 'Imagem ilustrativa'));
+  const figure = element('figure', '', 'alpha-protagonist');
+  if (alphaItems.has(item.id)) {
+    figure.append(bindPhotoFallback(photo(alphaMedia(item.id), item.name, 'alpha-menu-product', false), item.name));
+    for (const [index, ingredient] of (stageIngredients[item.id] || []).entries()) {
+      figure.append(photo(alphaMedia(ingredient), '', 'alpha-menu-piece alpha-menu-piece-' + index));
+    }
+    figure.append(element('figcaption', 'Imagem ilustrativa'));
     $('scene-media').replaceChildren(figure);
   } else {
     $('scene-media').replaceChildren(monogram(item.name));
@@ -107,29 +122,18 @@ function showCategory(category, animate = true) {
   renderRail();
 }
 
-for (const category of categories) {
-  const button = element('button', category.label);
-  button.type = 'button';
-  button.dataset.category = category.key;
-  button.addEventListener('click', () => {
-    query.value = '';
-    showCategory(category);
-    button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-  });
-  filters.append(button);
-}
-
 function showProduct(id, trigger) {
   const item = products.find(entry => entry.id === id);
   if (!item || dialog.open) return;
   savedScroll = window.scrollY;
   opener = trigger;
   const content = element('div');
-  const source = item.photo || (item.id === 'juju-the-juice' ? 'media/primeiro-gole.webp' : '');
+  const useAlpha = alphaItems.has(item.id);
+  const source = useAlpha ? alphaMedia(item.id) : item.photo;
   if (source) {
     const media = element('figure', '', 'detail-media');
-    media.append(bindPhotoFallback(photo(source, item.name, 'detail-image', false), item.name));
-    if (item.illustrative) media.append(element('figcaption', 'Imagem ilustrativa', 'attribution'));
+    media.append(bindPhotoFallback(photo(source, item.name, useAlpha ? 'detail-image alpha-detail' : 'detail-image', false), item.name));
+    if (item.illustrative || useAlpha) media.append(element('figcaption', 'Imagem ilustrativa', 'attribution'));
     content.append(media);
   }
   const body = element('div', '', 'detail-body');
@@ -173,20 +177,20 @@ dialog.addEventListener('close', () => {
   opener?.focus({ preventScroll:true });
   if (Math.abs(window.scrollY - savedScroll) > 1) window.scrollTo({top:savedScroll,behavior:'instant'});
 });
-query.addEventListener('input', renderRail);
+if (filters) {
+  for (const category of categories) {
+    const button = element('button', category.label);
+    button.type = 'button';
+    button.dataset.category = category.key;
+    button.addEventListener('click', () => {
+      query.value = '';
+      showCategory(category);
+      button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    });
+    filters.append(button);
+  }
 
-function updateCamera() {
-  const distance = Math.max(100, hero.offsetHeight - hero.firstElementChild.offsetHeight);
-  const position = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / distance));
-  hero.style.setProperty('--progress', motion.matches ? 1 : (1 - (1 - position) ** 2).toFixed(4));
-  frame = 0;
+  query.addEventListener('input', renderRail);
+  const route = new URLSearchParams(location.search).get('categoria');
+  showCategory(categories.find(category => category.key === route) || initial, false);
 }
-
-function requestCamera() {
-  if (!frame) frame = requestAnimationFrame(updateCamera);
-}
-window.addEventListener('scroll', requestCamera, {passive:true});
-window.addEventListener('resize', requestCamera);
-motion.addEventListener('change', requestCamera);
-showCategory(initial, false);
-updateCamera();

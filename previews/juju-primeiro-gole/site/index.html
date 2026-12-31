@@ -3,103 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#381232">
+  <meta name="theme-color" content="#2c1029">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Explora a ementa da JUJU Juice Bar no Saldanha, em Lisboa.">
+  <meta name="description" content="Do primeiro gole ao balcão da JUJU, no Saldanha. Descobre, pede ou passa por cá.">
   <title>JUJU Juice Bar · Primeiro Gole</title>
   <link rel="icon" href="media/juju.svg" type="image/svg+xml">
-  <link rel="preload" href="media/primeiro-gole.webp" as="image">
+  <link rel="preload" href="media/alpha/juju-the-juice.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="campaign.css">
   <script defer src="catalogue.js"></script>
-  <script defer src="liveon.js"></script>
   <script defer src="app.js"></script>
+  <link rel="stylesheet" href="experience.css">
+  <script defer src="experience.js"></script>
 </head>
-<body>
-  <a class="skip" href="#ementa">Saltar para a ementa</a>
-  <header class="mast" id="topo">
+<body class="campaign">
+  <a class="skip" href="ementa.html">Saltar para a ementa</a>
+  <header class="campaign-header">
     <a class="logo" href="#topo" aria-label="JUJU Juice Bar, início"><img src="media/juju.svg" width="72" height="46" alt="JUJU Juice Bar"></a>
-    <p class="locale">Saldanha <span>·</span> Lisboa</p>
+    <p class="campaign-address">Saldanha <span>·</span> Lisboa</p>
     <nav aria-label="Navegação principal">
-      <a href="#ementa">Ver ementa</a>
-      <a href="#visita">Como chegar</a>
+      <a href="#visita" class="location-link"><span class="location-wide">Como chegar</span><span class="location-compact">Visitar</span></a>
+      <a href="ementa.html">Ementa</a>
+      <a href="#pedir" class="order-button" data-order>Pedir</a>
     </nav>
   </header>
 
-  <main>
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="opening">
-        <div class="hero-visual">
-          <img id="hero-image" src="media/primeiro-gole.webp" width="1040" height="1560" alt="Ilustração fotográfica de um copo de JUJU The Juice com gelo e condensação" fetchpriority="high">
+  <main id="topo">
+    <section class="showcase" data-tone="plum" aria-labelledby="sip-title">
+      <div class="camera">
+        <div class="scene-light" aria-hidden="true"></div>
+        <div class="floating-food" id="floating-food" aria-hidden="true">
+          <img class="floating-hero" src="media/alpha/juju-the-juice.webp" alt="" fetchpriority="high" draggable="false">
+          <img class="floating-piece piece-0" src="media/alpha/pomegranate.webp" alt="" draggable="false">
+          <img class="floating-piece piece-1" src="media/alpha/orange.webp" alt="" draggable="false">
+          <img class="floating-piece piece-2" src="media/alpha/mint.webp" alt="" draggable="false">
+          <img class="floating-piece piece-3" src="media/alpha/ice.webp" alt="" draggable="false">
         </div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> JUJU Juice Bar</p>
-          <h1 id="intro-title">Primeiro<br><em>gole.</em></h1>
-          <p class="hero-product"><button type="button" data-product="juju-the-juice">JUJU The Juice</button><span>Romã, uva, laranja e hortelã</span></p>
-          <a class="main-link" href="#ementa">Ver ementa</a>
-        </div>
-        <div class="hero-note">
-          <a href="#ementa" class="gesture"><i aria-hidden="true"></i> Desliza para cima</a>
-          <span>Imagem ilustrativa</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="catalogue" id="ementa" tabindex="-1" aria-labelledby="menu-title">
-      <div class="menu-intro wrap">
-        <div><p class="eyebrow">JUJU · Saldanha</p><h2 id="menu-title" tabindex="-1">A ementa.</h2></div>
-        <div class="menu-actions"><a class="text-link" href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Pedir na Glovo</a>
-        <a class="text-link" href="#visita">Como chegar</a></div>
-      </div>
-      <div class="menu-toolbar">
-        <nav class="tabs wrap" aria-label="Categorias da ementa" id="filters"></nav>
-      </div>
-      <div class="scene" id="scene">
-        <div class="scene-inner wrap">
-          <div class="scene-copy">
-            <p class="eyebrow" id="scene-category"></p>
-            <h3 id="scene-name"></h3>
-            <p id="scene-description"></p>
-            <button type="button" class="text-link" id="scene-item">Ver produto</button>
+        <div class="camera-copy">
+          <div class="camera-headlines">
+            <h1 id="sip-title">Good food.<br><em>Good mood.</em></h1>
+            <p id="feature-name" aria-hidden="true"></p>
           </div>
-          <div class="scene-media" id="scene-media"></div>
+          <p id="feature-ingredients"></p>
+          <div class="camera-actions">
+            <button type="button" class="main-link" data-product="juju-the-juice" id="feature-product">Ver produto</button>
+            <a class="text-link" id="feature-menu" href="ementa.html">Ver ementa</a>
+          </div>
         </div>
-      </div>
-      <div class="products wrap">
-        <div class="list-tools">
-          <h3 id="list-title">Na ementa</h3>
-          <label class="search"><span>Pesquisar na ementa</span><input id="query" type="search" placeholder="Sumo, bagel, morango…"></label>
+        <p id="current-product" class="sr" role="status"></p>
+        <div class="chapter-dock">
+          <nav id="chapter-nav" aria-label="Escolher produto em destaque"></nav>
+          <div class="chapter-notes"><span class="chapter-cue">Desliza para cima</span><span>Imagens ilustrativas</span></div>
         </div>
-        <p class="price-note">Preços de entrega · Fonte indicada em cada ficha</p>
-        <p id="results" class="sr" role="status"></p>
-        <div id="rail"></div>
-        <noscript><p>Consulta a <a class="text-link" href="https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4">ementa oficial da JUJU</a>.</p></noscript>
       </div>
     </section>
 
-    <footer id="visita" class="visit">
-      <div class="wrap visit-inner">
-        <div>
-          <img src="media/juju.svg" alt="JUJU Juice Bar" width="98" height="68" loading="lazy">
-          <h2>Vem à JUJU.</h2>
-          <address>Av. Duque de Ávila 40A<br>1050-083 Lisboa</address>
-          <p class="visiting-hours">Consulta o horário do balcão no Instagram.</p>
-        </div>
-        <nav aria-label="Visita e pedidos">
-          <a class="main-link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Duque+de+%C3%81vila+40A%2C+1050-083+Lisboa" target="_blank" rel="noopener">Como chegar</a>
-          <a class="text-link" href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Pedir na Glovo</a>
-          <a class="text-link" href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
-          <a class="text-link" href="https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4" target="_blank" rel="noopener">Ementa de balcão</a>
-          <a class="text-link" href="tel:+351911810973">Ligar à JUJU</a>
-          <a class="text-link" href="https://www.instagram.com/jujuthejuicebar/" target="_blank" rel="noopener">Instagram</a>
-        </nav>
-        <p class="footer-note">Demonstração PLUGUZ LIVEON</p>
+    <section class="continue-juju" aria-labelledby="continue-title">
+      <p class="eyebrow">JUJU Juice Bar · Saldanha</p>
+      <h2 id="continue-title">Já sabes o que <em>te apetece?</em></h2>
+      <div>
+        <a class="main-link" href="#pedir" data-order>Pedir JUJU</a>
+        <a class="text-link" href="ementa.html">Ver a ementa completa</a>
       </div>
+    </section>
+
+    <section class="campaign-visit" id="visita" aria-labelledby="visit-title">
+      <div class="visit-photo">
+        <img src="media/balcao-juju.webp" width="230" height="304" alt="Logótipo JUJU no interior do espaço" loading="lazy" decoding="async">
+        <img src="media/balcao-produtos.webp" width="230" height="305" alt="Copos e fruta no balcão da JUJU" loading="lazy" decoding="async">
+      </div>
+      <div class="visit-copy">
+        <p class="eyebrow">Saldanha · Lisboa</p>
+        <h2 id="visit-title">Vem à<br><em>JUJU.</em></h2>
+        <address>Av. Duque de Ávila 40A<br>1050-083 Lisboa</address>
+        <a class="main-link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Duque+de+%C3%81vila+40A%2C+1050-083+Lisboa" target="_blank" rel="noopener">Como chegar</a>
+        <a class="text-link" href="https://www.instagram.com/jujuthejuicebar/" target="_blank" rel="noopener">Horário no Instagram</a>
+      </div>
+    </section>
+
+    <footer class="campaign-footer" id="pedir">
+      <img src="media/juju.svg" alt="JUJU Juice Bar" width="72" height="46" loading="lazy">
+      <nav aria-label="Pedidos e contactos">
+        <a href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Glovo</a>
+        <a href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Uber Eats</a>
+        <a href="tel:+351911810973">Ligar</a>
+      </nav>
+      <small>Demonstração PLUGUZ LIVEON</small>
     </footer>
   </main>
 
   <dialog id="product" aria-labelledby="product-name">
     <button class="close" id="close-product" type="button" aria-label="Fechar ficha" autofocus>×</button>
     <div id="product-body"></div>
+  </dialog>
+  <dialog id="order-options" aria-labelledby="order-title">
+    <button class="close" type="button" aria-label="Fechar opções" autofocus>×</button>
+    <h2 id="order-title">Pedir JUJU.</h2>
+    <a class="text-link" href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Pedir na Glovo</a>
+    <a class="text-link" href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
+    <a class="text-link" href="ementa.html">Consultar ementa</a>
   </dialog>
 </body>
 </html>

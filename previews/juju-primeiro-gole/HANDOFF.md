@@ -26,3 +26,11 @@ A abertura é controlada pelo scroll nativo. A ementa está acessível no primei
 - Abrir a pasta `site/` através de um servidor estático, por exemplo `python3 -m http.server 8080 --directory site`.
 - Instalar Playwright e WebKit no ambiente local para correr `node qa.cjs`. Definir `JUJU_TEST_URL` permite repetir o teste no endereço publicado.
 - O teste verifica abertura, acesso imediato, categorias, pesquisa, ficha, variantes de balcão, retorno do foco, recuperação de scroll, movimento reduzido e destinos de conversão.
+
+## REV03 · Experiência de marca
+
+`index.html` abre com uma macrofotografia ilustrativa de gelo, romã, laranja e hortelã. O movimento nativo de scroll passa da macro à fotografia ilustrativa do copo. Seguem cenas de Pink Therapy e Chicken Teriyaki, com acesso direto à ficha, e uma secção de visita com enquadramentos fornecidos do Instagram da JUJU. O letreiro «Good food. Good mood.» vem da linguagem oficial. A ementa completa abre em `ementa.html` e aceita ligações por categoria. «Pedir» abre o seletor de delivery, e «Visitar» inclui o acesso direto às direções. Os 88 artigos e respetivas fontes mantêm-se disponíveis na ementa.
+
+## REV04 · Produtos em camadas
+
+A abertura e a escolha dos destaques partilham a mesma cena. O deslizar vertical abre o enquadramento do copo. O gesto horizontal na fotografia ou a navegação por texto muda o destaque. O produto e os ingredientes são ficheiros independentes com canal alfa, colocados sobre luz desenhada no navegador. A ementa mantém os 88 artigos e abre as 16 categorias com protagonistas recortados. A atribuição «Imagem ilustrativa» distingue os recortes gerados das fotografias dos canais de pedido. O conjunto contém 16 produtos e 9 ingredientes, com WebP alfa para o sítio e PNG para o acervo. As restantes fichas usam as imagens documentadas no catálogo ou tipografia.
