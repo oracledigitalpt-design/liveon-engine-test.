@@ -24,7 +24,7 @@ export const worlds = [
   {
     id: 'hair', title: 'Hair', headline: 'Deixa o cabelo falar.', art: 'hair', alt: 'Retrato lateral com cabelo comprido ondulado',
     intro: 'Um Jeitinho para o dia, um brushing ou uma mudança de forma e cor.',
-    styles: [['Ondas', 'hair', '#925037'], ['Caracóis', 'curls', '#3c241d']],
+    styles: [['Ondas', 'hair', '#925037'], ['Caracóis', 'curls', '#3c241d'], ['Liso', 'rev02-straight', '#6b3b32']],
     services: [
       ['jeitinho-curto', 'Jeitinho · curto', 'Babyliss rápido. Traz o cabelo lavado e seco.', 12, 10, 'exact', 'jeitinho'],
       ['jeitinho-medio', 'Jeitinho · médio', 'Babyliss rápido. Traz o cabelo lavado e seco.', 13, 15, 'exact', 'jeitinho'],
@@ -38,7 +38,7 @@ export const worlds = [
   {
     id: 'nails', title: 'Nails', headline: 'Cor até às pontas.', art: 'berry', alt: 'Mão com manicure em tom vinho',
     intro: 'Da manicure clássica ao gel. Explora a cor e escolhe o teu acabamento.',
-    styles: [['Vinho', 'berry', '#77182e'], ['Rosa', 'rose', '#e1a3b9'], ['Vermelho', 'red', '#ac202a']],
+    styles: [['Vinho', 'berry', '#77182e'], ['Rosa', 'rose', '#e1a3b9'], ['Vermelho', 'red', '#ac202a'], ['Madrepérola', 'rev02-pearl', '#d6c1b4'], ['Lilás', 'rev02-lilac', '#a97ad3']],
     services: [
       ['classic', 'Manicure clássica', 'Cuidado e acabamento clássico das unhas das mãos.', 14],
       ['gelinho', 'Gelinho', 'Acabamento com verniz de gel.', 20],

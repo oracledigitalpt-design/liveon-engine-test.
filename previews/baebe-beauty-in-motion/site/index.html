@@ -3,89 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4c35d3">
+  <meta name="theme-color" content="#20133d">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Beauty in Motion. Uma demonstração editorial e interativa da PLUGUZ inspirada na BÆBE Beauty Express.">
+  <meta name="description" content="Beauty in Motion. Uma experiência editorial e interativa da PLUGUZ inspirada na BÆBE Beauty Express.">
   <title>BÆBE — Beauty in Motion · PLUGUZ</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="bag.css?v=2">
   <script defer src="core/liveon-sensory.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#universos">Saltar para os serviços</a>
   <header class="top" id="inicio">
-    <a class="lockup" href="#inicio" aria-label="BÆBE Beauty in Motion, início"><img src="assets/wordmark.svg" width="104" height="36" alt="BÆBE" draggable="false"><span>BEAUTY<br>EXPRESS</span></a>
+    <a class="lockup" href="#inicio" aria-label="BÆBE Beauty in Motion, início"><img src="assets/wordmark.svg" width="104" height="36" alt="BÆBE" draggable="false"></a>
     <nav aria-label="Navegação principal">
-      <a class="top-link" href="#universos">Universos</a>
-      <a class="top-link" href="#espacos">Espaços</a>
+      <a href="#universos">Explorar</a>
+      <a class="top-lab" href="#beauty-lab">Beauty Lab</a>
       <button class="bag-open" type="button" aria-haspopup="dialog" aria-controls="bag">Beauty Bag <span data-count>0</span></button>
     </nav>
   </header>
   <main>
-    <section class="hero" aria-labelledby="main-title">
-      <div class="hero-inner">
-        <div class="haze" aria-hidden="true"></div>
-        <div class="hero-brand" aria-hidden="true"></div>
-        <figure class="hero-portrait" data-depth=".85"><picture>
-          <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
-          <img src="assets/hero.webp" alt="Retrato editorial com pigmento violeta nas pálpebras" width="1000" height="1140" draggable="false" fetchpriority="high">
-        </picture></figure>
-        <figure class="hero-detail detail-gloss" data-depth="1.2"><img src="assets/gloss.webp" alt="" width="420" height="420" draggable="false"></figure>
-        <figure class="hero-detail detail-pigment" data-depth="1.5"><img src="assets/pigment.webp" alt="" width="420" height="420" draggable="false"></figure>
-        <div class="hero-copy">
-          <p class="eyebrow hero-kicker">BÆBE BEAUTY EXPRESS <span>✦</span> CONCEITO PLUGUZ</p>
-          <h1 id="main-title"><span>Beauty</span><em>in motion<i>.</i></em></h1>
-          <p class="hero-deck">Beleza ao teu ritmo.<br>Do primeiro toque ao último detalhe.</p>
-          <a class="action hero-action" href="#universos">Explorar os serviços <span aria-hidden="true">↘</span></a>
+    <section class="film" aria-labelledby="main-title">
+      <div class="film-pin" id="film-stage" data-beat="0">
+        <div class="film-light"></div>
+        <canvas id="dust" aria-hidden="true"></canvas>
+        <div class="film-type" aria-hidden="true"><span>BEAUTY</span><em>IN MOTION</em></div>
+        <div class="film-media">
+          <div class="layer layer-main" data-layer="portrait"><picture>
+            <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
+            <img src="assets/hero.webp" alt="" width="920" height="1150" draggable="false" fetchpriority="high">
+          </picture></div>
+          <div class="layer layer-eye" data-layer="eye"><img src="assets/makeup.webp" alt="" width="506" height="506" draggable="false"></div>
+          <div class="layer layer-muse" data-layer="muse"><img src="assets/rev02-muse.webp" alt="" width="700" height="870" draggable="false" loading="lazy"></div>
+          <div class="layer layer-brush" data-layer="brush"><img src="assets/rev02-brush.webp" alt="" width="490" height="490" draggable="false"></div>
+          <div class="layer layer-powder" data-layer="powder"><img src="assets/rev02-powder.webp" alt="" width="490" height="490" draggable="false"></div>
+          <div class="layer layer-lip" data-layer="lip"><img src="assets/rev02-lip.webp" alt="" width="490" height="490" draggable="false"></div>
+          <div class="layer layer-gloss" data-layer="gloss"><img src="assets/rev02-gloss.webp" alt="" width="490" height="490" draggable="false"></div>
+          <div class="layer layer-water" data-layer="water"><img src="assets/rev02-water.webp" alt="" width="490" height="490" draggable="false" loading="lazy"></div>
         </div>
-        <div class="hero-footer">
-          <a class="scroll-cue" href="#universos"><i aria-hidden="true"></i> Desliza para cima</a>
-          <button type="button" id="sound" aria-pressed="false"><span aria-hidden="true">◖))</span> <span id="sound-label">Ativar som</span></button>
+        <div class="film-copy">
+          <h1 id="main-title">Beauty <i>in motion.</i></h1>
+          <div class="beat" data-copy="0"><span>O MUNDO BÆBE</span><p>A beleza muda<br>contigo.</p></div>
+          <div class="beat" data-copy="1" hidden><span>MAKEUP / COR</span><p>A cor ganha<br>movimento.</p></div>
+          <div class="beat" data-copy="2" hidden><span>BEAUTY EXPRESS</span><p>O teu rosto.<br>As tuas regras.</p></div>
+        </div>
+        <a class="film-enter pill" href="#universos">Explorar a BÆBE <span class="arrow" aria-hidden="true"></span></a>
+        <div class="film-controls">
+          <a class="scroll-cue" id="film-next" href="#universos"><i aria-hidden="true"></i> Desliza para cima</a>
+          <div class="film-steps" role="group" aria-label="Cenas da abertura">
+            <button type="button" data-beat-nav="0" aria-label="Cena 1" aria-pressed="true">01</button>
+            <button type="button" data-beat-nav="1" aria-label="Cena 2" aria-pressed="false">02</button>
+            <button type="button" data-beat-nav="2" aria-label="Cena 3" aria-pressed="false">03</button>
+          </div>
+          <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10v4h4l4 4V6l-4 4zM16 9a4 4 0 0 1 0 6m3-8a7 7 0 0 1 0 10"/></svg><span id="sound-label">Ativar som</span></button>
         </div>
       </div>
     </section>
-    <section id="universos" aria-label="Os cinco universos de beleza">
-      <nav class="chapter-nav" aria-label="Universos de beleza">
-        <a href="#makeup">Makeup</a><a href="#hair">Hair</a><a href="#nails">Nails</a><a href="#face">Face</a><a href="#body">Body</a>
-      </nav>
-      <div id="chapters"></div>
-      <noscript><p class="fallback">Explora Makeup, Hair, Nails, Face e Body no <a href="https://www.baebemakeup.com/">site oficial da BÆBE</a>.</p></noscript>
+    <section class="worlds" id="universos" aria-labelledby="worlds-title">
+      <h2 class="sr" id="worlds-title">Universos BÆBE</h2>
+      <nav class="world-nav" id="world-tabs" aria-label="Universos de beleza"></nav>
+      <div class="world-stage" id="world-stage" data-world="makeup">
+        <div class="world-type" id="world-type" aria-hidden="true">Makeup</div>
+        <div class="world-art" id="world-art" aria-hidden="true"></div>
+        <div class="world-copy">
+          <p class="eyebrow" id="world-category"></p>
+          <h3 id="world-headline"></h3>
+          <p id="world-description"></p>
+        </div>
+        <div class="world-footer">
+          <div class="world-views" id="world-views" role="group" aria-label="Vistas do universo"></div>
+          <a class="pill" id="world-lab" href="#beauty-lab">Abrir no Beauty Lab <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <noscript><p>Explora os serviços no <a href="https://www.baebemakeup.com/">site oficial da BÆBE</a>.</p></noscript>
     </section>
     <section class="lab" id="beauty-lab" aria-labelledby="lab-title">
-      <div class="lab-heading">
-        <p class="eyebrow">PERSONALIZA A TUA SELEÇÃO</p>
+      <header class="lab-header">
         <h2 id="lab-title">Beauty <em>Lab.</em></h2>
-      </div>
-      <div class="lab-nav" id="lab-tabs" role="group" aria-label="Escolher universo"></div>
-      <div class="lab-grid">
-        <div class="lab-preview" id="preview">
+        <div class="lab-nav" id="lab-tabs" role="group" aria-label="Escolher universo"></div>
+      </header>
+      <div class="lab-workspace">
+        <div class="lab-canvas" id="preview">
+          <span class="lab-watermark" aria-hidden="true">BÆBE</span>
           <img id="preview-image" alt="" decoding="async" loading="lazy" draggable="false">
-          <img id="compare-overlay" src="assets/coral.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false">
-          <div class="preview-caption"><span id="preview-name"></span><small>IMAGEM ILUSTRATIVA</small></div>
-        </div>
-        <div class="lab-controls" id="lab-controls">
-          <div id="comparison">
-            <label for="compare-range">Comparar violeta e coral</label>
-            <input id="compare-range" type="range" min="0" max="100" value="100" aria-valuetext="100% violeta, 0% coral">
+          <img id="compare-overlay" src="assets/coral.webp" alt="" aria-hidden="true" loading="lazy" draggable="false" hidden>
+          <div id="comparison" hidden>
+            <div class="split-rule" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+            <label for="compare-range" class="sr">Comparar violeta e coral</label>
+            <input id="compare-range" type="range" min="0" max="100" value="60" aria-valuetext="60% violeta, 40% coral">
           </div>
+          <div class="preview-caption"><span id="preview-name"></span><span>Visualização ilustrativa</span></div>
+        </div>
+        <div class="lab-console">
           <div id="style-picker"></div>
-          <h3 id="lab-service-title">Escolhe um serviço</h3>
-          <div id="service-list" aria-labelledby="lab-service-title" role="group"></div>
-          <div id="more-services"></div>
-          <div id="service-details"></div>
-          <button class="action add" id="add" type="button">Guardar na Beauty Bag <span aria-hidden="true">+</span></button>
+          <div class="selected-service">
+            <div><h3 id="lab-service-title"></h3><span id="service-price"></span></div>
+            <p id="service-details"></p>
+          </div>
+          <div class="lab-actions">
+            <button class="pill" id="add" type="button">Guardar na Beauty Bag <span aria-hidden="true">+</span></button>
+            <button class="quiet" id="show-services" type="button" aria-haspopup="dialog" aria-controls="services">Escolher serviço <span class="arrow" aria-hidden="true"></span></button>
+          </div>
           <p class="source-note" id="pricing-note"></p>
         </div>
       </div>
     </section>
     <section class="locations" id="espacos" aria-labelledby="loc-title">
-      <header><p class="eyebrow">ONDE ENCONTRAR A BÆBE</p><h2 id="loc-title">Em <em>loja.</em></h2></header>
-      <div class="locations-grid"><div class="place-tabs" id="place-tabs" role="group" aria-label="Escolher espaço"></div><article id="place" class="place" aria-live="polite"></article></div>
-    </section>
-    <section class="extensions" aria-label="Em casa e em eventos">
-      <article><h2>At <em>Home.</em></h2><p>Maquilhagem em casa, ao teu ritmo.</p><a href="https://www.baebemakeup.com/servicos">Ver serviço ao domicílio <span aria-hidden="true">↗</span></a></article>
-      <article><h2><em>Events.</em></h2><p>Workshops, ações de marca e eventos privados.</p><a href="mailto:hi@baebemakeup.com">Contactar a BÆBE <span aria-hidden="true">↗</span></a></article>
+      <div class="place-scene">
+        <img src="assets/rev02-water.webp" alt="" loading="lazy" draggable="false" width="490" height="490">
+        <header><h2 id="loc-title">Encontra a<br>tua <em>BÆBE.</em></h2></header>
+        <div class="place-deck">
+          <article id="place" class="place" aria-live="polite"></article>
+          <nav class="place-controls" aria-label="Explorar espaços"><button type="button" id="place-prev" aria-label="Espaço anterior"><span class="arrow" aria-hidden="true"></span></button><span id="place-number"></span><button type="button" id="place-next" aria-label="Espaço seguinte"><span class="arrow" aria-hidden="true"></span></button></nav>
+          <div class="place-tabs" id="place-tabs" role="group" aria-label="Escolher espaço"></div>
+        </div>
+      </div>
+      <div class="extensions">
+        <a href="https://www.baebemakeup.com/servicos"><span><em>At Home.</em> Maquilhagem em casa</span><i class="arrow" aria-hidden="true"></i></a>
+        <a href="mailto:hi@baebemakeup.com"><span><em>Events.</em> Workshops e eventos</span><i class="arrow" aria-hidden="true"></i></a>
+      </div>
     </section>
   </main>
   <footer>
@@ -95,8 +132,13 @@
   </footer>
   <button class="bag-open quick-bag" type="button" aria-haspopup="dialog" aria-controls="bag" hidden>Beauty Bag <span data-count>0</span></button>
   <dialog id="bag" aria-labelledby="bag-title">
-    <div class="drawer"><header><h2 id="bag-title">Beauty <em>Bag.</em></h2><button class="close" type="button" aria-label="Fechar Beauty Bag">×</button></header>
-      <div id="bag-content"></div>
+    <div class="drawer"><header><h2 id="bag-title">Beauty <em>Bag.</em></h2><button class="close" type="button" aria-label="Fechar Beauty Bag">×</button></header><div id="bag-content"></div></div>
+  </dialog>
+  <dialog id="services" aria-labelledby="services-title">
+    <div class="drawer">
+      <header><h2 id="services-title"></h2><button id="close-services" class="close" type="button" aria-label="Fechar carta">×</button></header>
+      <label class="sr" for="find-service">Pesquisar serviço</label><input id="find-service" type="search" placeholder="Pesquisar neste universo" autocomplete="off">
+      <ul id="service-list"></ul>
     </div>
   </dialog>
   <div class="toast" id="status" role="status" aria-live="polite"></div>
