@@ -34,6 +34,7 @@ export function mountWorlds(openLab, respond) {
     photo.alt = '';
     photo.draggable = false;
     photo.src = asset(image);
+    photo.onerror = () => { if (photo.dataset.fallback) return; photo.dataset.fallback = '1'; photo.src = asset(world.art); };
     const applyArt = () => {
       if (id !== renderId) return;
       art.innerHTML = '<div class="world-orbit"></div>';
@@ -47,8 +48,7 @@ export function mountWorlds(openLab, respond) {
         art.append(prop);
       }
     };
-    if (first) photo.decode().catch(()=>{}).then(applyArt);
-    else applyArt();
+    applyArt();
     stage.dataset.world = world.id;
     document.querySelector('#world-type').textContent = world.title;
     document.querySelector('#world-category').textContent = world.title;
