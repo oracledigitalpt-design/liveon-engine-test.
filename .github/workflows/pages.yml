@@ -335,6 +335,17 @@ jobs:
           test -f dist/lidia-picoas/core/reservation.js
           test "$(find dist/lidia-picoas/media -name '*.webp' | wc -l)" -eq 55
           printf '{"revision":"%s"}\n' "$GITHUB_SHA" > dist/lidia-picoas/version.json
+      - name: Publish isolated JUJU REV06
+        run: |
+          mkdir -p dist/juju-primeiro-gole
+          cp -a previews/juju-primeiro-gole/site/. dist/juju-primeiro-gole/
+          grep -q 'rev06-stage' dist/juju-primeiro-gole/index.html
+          for name in bee-tropical green-please pink-therapy juju-the-juice sun-kissed smart-berry cold-brew-latte summer-glow; do
+            test -s "dist/juju-primeiro-gole/media/alpha/$name.webp"
+          done
+          test -s dist/juju-primeiro-gole/catalogue.js
+          test -s dist/juju-primeiro-gole/liveon-approved.js
+          printf '{"revision":"%s"}\n' "$GITHUB_SHA" > dist/juju-primeiro-gole/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
