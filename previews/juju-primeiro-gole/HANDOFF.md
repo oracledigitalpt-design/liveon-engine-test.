@@ -34,3 +34,9 @@ A abertura é controlada pelo scroll nativo. A ementa está acessível no primei
 ## REV04 · Produtos em camadas
 
 A abertura e a escolha dos destaques partilham a mesma cena. O deslizar vertical abre o enquadramento do copo. O gesto horizontal na fotografia ou a navegação por texto muda o destaque. O produto e os ingredientes são ficheiros independentes com canal alfa, colocados sobre luz desenhada no navegador. A ementa mantém os 88 artigos e abre as 16 categorias com protagonistas recortados. A atribuição «Imagem ilustrativa» distingue os recortes gerados das fotografias dos canais de pedido. O conjunto contém 16 produtos e 9 ingredientes, com WebP alfa para o sítio e PNG para o acervo. As restantes fichas usam as imagens documentadas no catálogo ou tipografia.
+
+## REV05 · Balcão interativo
+
+`index.html` passa da macro de gelo a uma composição do copo em camadas. `ementa.html` entra diretamente no balcão. A carta é uma galeria pesquisável com representação individual dos 88 produtos. Selecionar um resultado posiciona o produto na cena. O gesto lateral muda de produto. A versão foi feita a partir do motor aprovado em `previews/liveon-x/index.html`, blob `86c01510ddcb6525090ae5de5242b1971a75f5d8`. A implementação usa LiveonSensory para os gestos e motion, o filtro LIVEON X e o componente LiveonReceipt com envio de demonstração oculto e áudio desativado. A seleção é local à sessão. Os links abrem os canais oficiais. Os recortes gerados estão identificados como ilustrativos na ficha.
+
+Os 88 produtos têm representação individual sem fundo. A Galeria e o balcão usam a mesma versão WebP alfa de cada artigo. Os recortes feitos sobre fotografias do canal de pedido conservam a proveniência em `catalogue.js`. As imagens geradas para lacunas ou para substituir enquadramentos demasiado fechados estão marcadas como ilustrativas na ficha.
