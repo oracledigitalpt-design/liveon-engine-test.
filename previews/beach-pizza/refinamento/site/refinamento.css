@@ -141,3 +141,5 @@ body>header .catalog-wordmark { padding:0; border:0; background:none; cursor:poi
 @media(prefers-reduced-motion:reduce) {
   #cart :is(.bp-receipt-paper,.bp-receipt-seal) { animation:none; }
 }
+#cart:has(#waPreview[data-printed]:not([hidden])) > :not(.cart-top,#waPreview) { display:none; }
+#waPreview[data-printed] #waStatus { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
