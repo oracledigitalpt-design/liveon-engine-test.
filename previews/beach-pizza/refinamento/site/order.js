@@ -3,6 +3,10 @@ function initBeachOrder({ $, items, imagePath, money, reducedMotion, getProduct,
   const dialog = $('cart');
   const preview = $('waPreview');
   const extras = $('extras');
+  const printButton = $('printReceipt');
+  let receipt;
+  let printing = false;
+  let returnToSelection = false;
   const extraChoices = [...extras.querySelectorAll('input')];
 
   function element(tag, className = '', value = '') {
@@ -45,8 +49,6 @@ function initBeachOrder({ $, items, imagePath, money, reducedMotion, getProduct,
 
   function showSelection() {
     preview.hidden = true;
-    delete preview.dataset.printed;
-    $('bpReceipt')?.remove();
   }
 
   function update() {
@@ -80,7 +82,7 @@ function initBeachOrder({ $, items, imagePath, money, reducedMotion, getProduct,
             if (!line.quantity) cart.delete(key);
             update();
             const next = [...list.querySelectorAll('button')].find(button => button.dataset.line === key && Number(button.dataset.delta) === delta);
-            (next || (cart.size ? $('whatsappDemo') : $('keepShopping'))).focus({preventScroll:true});
+            (next || (cart.size ? printButton : $('keepShopping'))).focus({preventScroll:true});
           };
         }
         quantity.append(control);
@@ -92,7 +94,7 @@ function initBeachOrder({ $, items, imagePath, money, reducedMotion, getProduct,
     if (!count) list.append(element('p', 'cart-empty', 'Ainda não escolheste nenhum produto.'));
     $('pickup').hidden = !count;
     $('total').textContent = money(orderTotal());
-    $('whatsappDemo').disabled = !count;
+    printButton.disabled = $('whatsappDemo').disabled = !count;
     $('total').previousElementSibling.textContent = hasExtras() ? 'Total estimado sem extras' : 'Total estimado';
   }
 
@@ -100,48 +102,54 @@ function initBeachOrder({ $, items, imagePath, money, reducedMotion, getProduct,
     return line.quantity + ' × ' + items[line.index][0];
   }
 
-  function printReceipt() {
-    if (!cart.size) return;
-    const receipt = element('section', 'bp-receipt');
-    receipt.id = 'bpReceipt';
-    receipt.tabIndex = -1;
-    receipt.setAttribute('aria-label', 'Talão demonstrativo Beach Pizza');
-
-    const printer = element('div', 'bp-receipt-printer');
-    printer.setAttribute('aria-hidden', 'true');
-    printer.append(element('span', '', 'LIVEON  /  MARINA'), element('i'));
-    const feed = element('div', 'bp-receipt-feed');
-    const paper = element('div', 'bp-receipt-paper');
-    paper.append(
-      element('p', 'bp-receipt-center bp-receipt-edition', 'MARINA DE CASCAIS · LOJA 45 AB'),
-      element('div', 'bp-receipt-brand', 'Beach Pizza'),
-      element('p', 'bp-receipt-meta', 'Recolha · ' + new Intl.DateTimeFormat('pt-PT', { dateStyle:'short', timeStyle:'short' }).format(new Date()))
-    );
-    for (const line of cart.values()) {
-      const row = element('div', 'bp-receipt-line');
-      const label = element('span', '', describeLine(line));
-      if (line.extras.length) label.append(element('small', 'cart-extras', line.extras.join(', ') + ' · sob consulta'));
-      row.append(label, element('strong', '', money(items[line.index][3] * line.quantity)));
-      paper.append(row);
+  async function printReceipt() {
+    if (!cart.size || printing) return;
+    printing = true;
+    const error = $('receiptError');
+    error.hidden = true;
+    try {
+      if (!receipt) {
+        const { mountReceipt } = await import('./core/receipt.js?v=1');
+        receipt = mountReceipt({
+          brand:'Beach Pizza',
+          subtitle:'Marina de Cascais · loja 45 AB',
+          demo:true,
+          onFinish:() => {
+            returnToSelection = false;
+            dialog.close();
+          },
+          onBack:() => {
+            if (!returnToSelection || !dialog.open) return;
+            showSelection();
+            update();
+            printButton.focus({preventScroll:true});
+          },
+        });
+      }
+      if (!dialog.open || !cart.size) return;
+      const rows = [...cart.values()].map(line => ({
+        name:items[line.index][0] + (line.extras.length ? ' · ' + line.extras.join(', ') + ' (sob consulta)' : ''),
+        quantity:line.quantity,
+        unitCents:items[line.index][3],
+      }));
+      const details = orderDetails().map(([label, value]) => label + ': ' + value);
+      if (hasExtras()) details.push('Extras sob consulta, fora do total.');
+      returnToSelection = true;
+      if (receipt.open({items:rows, hasUnpriced:hasExtras(), details})) {
+        document.querySelector('.liveon-receipt').scrollTop = 0;
+        document.dispatchEvent(new Event('liveon:receipt-print'));
+      } else {
+        returnToSelection = false;
+      }
+    } catch (failure) {
+      console.error('LIVEON Receipt', failure);
+      showSelection();
+      error.textContent = 'Não foi possível abrir o talão. Tenta novamente.';
+      error.hidden = false;
+      printButton.focus({preventScroll:true});
+    } finally {
+      printing = false;
     }
-    const total = element('div', 'bp-receipt-line bp-receipt-total');
-    total.append(element('span', '', hasExtras() ? 'TOTAL SEM EXTRAS' : 'TOTAL ESTIMADO'), element('strong', '', money(orderTotal())));
-    paper.append(total);
-    for (const [label, value] of orderDetails()) {
-      const detail = element('p', 'receipt-detail');
-      detail.append(element('strong', '', label + ' '), document.createTextNode(value));
-      paper.append(detail);
-    }
-    paper.append(element('p', 'bp-receipt-seal', 'Simulação concluída'), element('p', 'bp-receipt-center', 'Talão demonstrativo · Nenhum pedido enviado'));
-    feed.append(paper);
-    receipt.append(printer, feed);
-    preview.append(receipt);
-    preview.dataset.printed = 'true';
-    $('waTitle').textContent = 'Talão do pedido';
-    $('waStatus').textContent = 'Envio simulado. Nenhuma mensagem foi enviada.';
-    dialog.scrollTop = 0;
-    receipt.focus({preventScroll:true});
-    document.dispatchEvent(new Event('liveon:receipt-print'));
   }
 
   for (const [id, delta] of [['minus', -1], ['plus', 1]]) {
@@ -188,12 +196,11 @@ function initBeachOrder({ $, items, imagePath, money, reducedMotion, getProduct,
       'Podem confirmar a disponibilidade e a recolha?',
     ].join('\n');
     $('waTitle').textContent = 'WhatsApp · Simulação';
-    $('waStatus').textContent = '';
     preview.hidden = false;
     dialog.scrollTop = 0;
     $('simulateSend').focus({preventScroll:true});
   };
-  $('simulateSend').onclick = printReceipt;
+  printButton.onclick = $('simulateSend').onclick = printReceipt;
   update();
   return {resetProduct};
 }
