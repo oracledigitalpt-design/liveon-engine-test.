@@ -55,21 +55,33 @@ const assert = require('node:assert/strict');
       }
       await page.locator('#plus').click();
       assert.equal(await page.locator('#quantity').innerText(),'2');
+      assert.match(await page.locator('#price').innerText(),/32,00/);
+      await page.locator('#extras summary').click();
+      await page.getByLabel('Mozzarella',{exact:true}).check();
       await page.locator('#add').click();
       assert.equal(await page.locator('#basketCount').innerText(),'2');
       await page.locator('#basket').click();
       assert.match(await page.locator('#total').innerText(),/32,00/);
+      await page.locator('#pickupName').fill('Cliente teste');
+      await page.locator('#pickupTime').fill('19:30');
+      await page.locator('#pickupNotes').fill('Bem passada');
       await page.locator('#whatsappDemo').click();
       assert.match(await page.locator('#waMessage').innerText(),/2 × Margherita/);
+      assert.match(await page.locator('#waMessage').innerText(),/Mozzarella \(sob consulta\)/);
+      assert.match(await page.locator('#waMessage').innerText(),/19:30/);
       await page.locator('#simulateSend').click();
       assert.match(await page.locator('#waStatus').innerText(),/simulado/);
       assert.match(await page.locator('#bpReceipt').innerText(),/32,00/);
+      assert.match(await page.locator('#bpReceipt').innerText(),/Cliente teste/);
+      assert.match(await page.locator('#bpReceipt').innerText(),/Bem passada/);
+      assert.equal(await page.locator('#bpReceipt .bp-receipt-paper').evaluate(el=>getComputedStyle(el).animationName),'marina-feed-press');
       assert.equal(await page.locator('.catalog-wordmark').getAttribute('href'),null);
       assert.equal(await page.locator('#waMessage').isVisible(),false);
       if (process.env.BEACH_QA_OUTPUT && label==='mobile') {
         await page.waitForTimeout(1250);
         await page.screenshot({path:`${process.env.BEACH_QA_OUTPUT}/mobile-receipt.png`});
       }
+      await page.locator('#backPreview').click();
       await page.locator('#close').click();
       await page.locator('#categories').getByRole('button',{name:'Sobremesas',exact:true}).click();
       assert.equal(await page.locator('#menuGrid button').count(),5);
@@ -77,6 +89,13 @@ const assert = require('node:assert/strict');
       if(label==='mobile'){
         assert.ok(await search.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16),'Search focus must not trigger iOS input zoom');
       }
+      await search.fill('camarao');
+      await page.waitForFunction(()=>document.querySelector('#menuListTitle').textContent==='Resultados');
+      assert.ok(await page.locator('#menuGrid button').count()>0);
+      await page.locator('#menuGrid button').first().click();
+      await page.waitForTimeout(700);
+      assert.ok(await page.evaluate(()=>document.querySelector('#word').getBoundingClientRect().top>=document.querySelector('header').getBoundingClientRect().bottom+2),'Sticky header must clear selected product title');
+      assert.match(await page.locator('.marina-address').innerText(),/2750-800/);
       await search.fill('sombrero');
       await page.waitForFunction(()=>document.querySelectorAll('#menuGrid button').length===1);
       assert.equal(await page.locator('#menuGrid button').count(),1);
