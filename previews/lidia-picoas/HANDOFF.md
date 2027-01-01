@@ -17,3 +17,8 @@ Branch de trabalho: `demo/lidia-picoas`. Projeto independente em `previews/lidia
 - `site/core/film.js` liga três espaços fotografados e recortes culinários com o scroll. A sala e jardim vêm do perfil UMAI (imagens 33886 e 2831); a esplanada vem da [página Tripadvisor do Lídia](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/33/a4/2b/44/lidia-restaurante-bar.jpg). O logótipo vem da configuração pública da UMAI.
 - `originals/` guarda as cinco folhas dos pratos e do bar e o PNG do polvo da abertura. `assets.txt` identifica as células; `split-assets.sh` gera WebP com ImageMagick. Foram reaproveitados rúcula, cítrico, cappuccino e caipirinha do acervo LIVEON.
 - Servir localmente com `python3 -m http.server 8170 -d site`. Endereço público independente `/liveon-engine-test./lidia-picoas/`. Sem integração de comanda ou envio de pedidos.
+
+## REV02.1 — 1 janeiro 2027
+- Telefone harmonizado com UMAI e Tripadvisor: +351 21 330 4946; morada postal 1050-160 conforme Tripadvisor e Waze (UMAI lista 1050-227, divergência a confirmar pela casa). Horário normal 12h–23h todos os dias conforme UMAI; horários especiais sujeitos a confirmação.
+- Reserva: a hora é escolhida exclusivamente na UMAI; dia e número de pessoas são encaminhados. Não se promete pré-preenchimento da hora nem disponibilidade. Carrinho demonstrativo começa vazio em cada carregamento, mantendo seleção durante a visita. Cabeçalho sem duplicação e categorias fixas.
+- 11 referências sem preços confirmados permanecem identificadas como complementares; nenhuma estimativa inventada. Acabamento dos pratos: contenção visual no catálogo, recortes originais ainda requerem revisão visual individual.

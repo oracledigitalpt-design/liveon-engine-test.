@@ -3,7 +3,7 @@ export const venue = {
   menu:'https://umai-production-files.letsumai.com/uploads/venue/menu/2831/menu_lidia.pdf',
   instagram:'https://www.instagram.com/lidiarestaurantebar/',
   map:'https://www.google.com/maps/search/?api=1&query=L%C3%ADdia+Restaurante+%26+Bar%2C+Rua+Martens+Ferr%C3%A3o+32%2C+Lisboa',
-  phone:'+351210127524'
+  phone:'+351213304946'
 };
 
 const catalogue = [

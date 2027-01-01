@@ -9,16 +9,15 @@
   <title>Lídia Restaurante & Bar · Picoas | LIVEON</title>
   <link rel="icon" href="media/lidia-logo.webp">
   <link rel="preload" href="media/jardim-mobile.webp" as="image" media="(max-width: 700px)">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.1">
   <link rel="stylesheet" href="core/receipt.css">
   <script defer src="core/liveon-sensory.js"></script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2.1"></script>
 </head>
 <body>
   <a class="skip" href="#ementa">Saltar para a carta</a>
   <header class="top">
     <a class="identity" href="#inicio" aria-label="Lídia, início">
-      <img src="media/lidia-logo.webp" width="57" height="57" alt="" draggable="false">
       <span>Lídia<small>Restaurante & Bar</small></span>
     </a>
     <nav aria-label="Navegação principal">
@@ -82,7 +81,7 @@
         <label class="search"><span>Pesquisar na carta</span><input id="menu-search" type="search" placeholder="Polvo, risotto, tártaro…" autocomplete="off"></label>
       </div>
       <nav id="categories" aria-label="Categorias da carta"></nav>
-      <p class="menu-note">Imagens de pratos ilustrativas. Sobremesas e bebidas fora da carta pública estão sujeitas a confirmação. <a id="official-menu">Carta publicada pelo Lídia</a></p>
+      <p class="menu-note">Imagens ilustrativas. A carta publicada contém os preços dos pratos. As referências de sobremesas e bar são complementares, com preços e disponibilidade a confirmar na casa. <a id="official-menu">Carta publicada pelo Lídia</a></p>
       <p class="sr" id="results" role="status"></p>
       <div id="menu-grid"></div>
       <noscript><p>Consulta a <a href="https://umai-production-files.letsumai.com/uploads/venue/menu/2831/menu_lidia.pdf">carta publicada pelo Lídia</a>.</p></noscript>
@@ -93,10 +92,10 @@
         <form id="reservation-form">
           <div class="reservation-fields">
             <label for="reserve-date">Dia<input id="reserve-date" type="date" required></label>
-            <label for="reserve-time">Hora preferida<input id="reserve-time" type="time" value="19:30" required></label>
             <label for="reserve-guests">Pessoas<select id="reserve-guests"></select></label>
           </div>
-          <button type="submit" class="text-action">Preparar marcação</button>
+          <p class="demo">Escolhe a hora entre as disponibilidades reais no sistema oficial.</p>
+          <button type="submit" class="text-action">Consultar disponibilidade</button>
         </form>
         <div id="reservation-review" hidden>
           <p id="reservation-summary" role="status"></p>
@@ -109,8 +108,9 @@
     <section class="visit" id="visitar" aria-labelledby="visit-title">
       <picture><source media="(max-width:700px)" srcset="media/jardim-mobile.webp"><img src="media/jardim.webp" alt="Jardim interior do Lídia, com flores suspensas e lanternas quentes" loading="lazy" decoding="async" width="1400" height="840" draggable="false"></picture>
       <div class="visit-copy"><h2 id="visit-title">A tua mesa <em>em Picoas.</em></h2>
-        <p>Rua Martens Ferrão 32, Lisboa</p>
-        <div class="visit-links"><a class="text-action" href="#reservar">Escolher mesa</a><a id="map" class="text-action">Como chegar</a><a id="phone">21 012 75 24</a></div>
+        <p>Rua Martens Ferrão 32, 1050-160 Lisboa</p>
+        <p class="visit-hours">Todos os dias · 12h–23h <small>Confirma horários especiais na UMAI.</small></p>
+        <div class="visit-links"><a class="text-action" href="#reservar">Escolher mesa</a><a id="map" class="text-action">Como chegar</a><a id="phone">21 330 49 46</a></div>
       </div>
     </section>
   </main>

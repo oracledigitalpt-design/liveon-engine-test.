@@ -1,7 +1,7 @@
-import { items, categories, venue } from './menu.js';
+import { items, categories, venue } from './menu.js?v=2.1';
 import { mountFilm } from './core/film.js';
 import { mountReceipt } from './core/receipt.js';
-import { mountReservation } from './core/reservation.js';
+import { mountReservation } from './core/reservation.js?v=2.1';
 
 const $ = query => document.querySelector(query);
 const menu = $('#menu-grid');
@@ -13,7 +13,6 @@ const priceFormat = new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EU
 const money = cents => cents===null ? 'Sob consulta' : priceFormat.format(cents/100);
 const imagePath = id => 'media/'+id+'.webp';
 const clean = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-PT');
-const storageKey = 'lidia-picoas-cart-v1';
 const selection = new Map();
 let current = items[0], units = 1, category = 'Toda a carta', focusReturn = null, receiptFromCart = false;
 
@@ -31,15 +30,9 @@ function lineData(key) {
   return {item, variant, cents:item.cents===null ? null : item.cents+(variant?.[2]||0)};
 }
 
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(saved)) for(const [key,count] of saved) {
-    if(typeof key==='string' && Number.isInteger(count) && count>0 && count<=99 && lineData(key))selection.set(key,count);
-  }
-} catch {}
+// Each visit begins with an empty demonstration order.
 
 function persist() {
-  try {localStorage.setItem(storageKey,JSON.stringify([...selection]));} catch {}
   $('#bag-count').textContent=[...selection.values()].reduce((sum,count)=>sum+count,0);
 }
 
@@ -72,7 +65,7 @@ function menuCard(item,index) {
   name.textContent=item.name;
   const price=document.createElement('span');
   price.className='dish-price';
-  price.textContent=money(item.cents);
+  price.textContent=item.cents===null?'Confirmar na casa':money(item.cents);
   button.append(art,name,price);
   return button;
 }
@@ -99,10 +92,13 @@ function renderMenu() {
     section.className='menu-section';
     const title=document.createElement('h3');
     title.textContent=name;
+    if(group.every(item=>item.cents===null)){const note=document.createElement('p');note.className='reference-note';note.textContent='Referências da casa · preços a confirmar';section.append(title,note);}
+
     const row=document.createElement('div');
     row.className='dishes';
     row.append(...group.map(item=>menuCard(item,offset++)));
-    section.append(title,row);
+    if(!title.isConnected && !section.contains(title)) section.append(title);
+    section.append(row);
     menu.append(section);
   }
 }
@@ -118,6 +114,8 @@ for(const label of ['Toda a carta',...categories]){
     category=label;
     for(const tab of categoryList.children)tab.setAttribute('aria-pressed',String(tab===button));
     renderMenu();
+    const offset=categoryList.getBoundingClientRect().top-(document.querySelector('.top').getBoundingClientRect().bottom);
+    if(offset<4) document.querySelector('#menu-grid').scrollIntoView({block:'start',behavior:'smooth'});
   };
   categoryList.append(button);
 }

@@ -59,3 +59,9 @@ dialog.liveon-receipt{--body:DM,Arial,sans-serif;--display:var(--serif);backgrou
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
   .film{height:auto}.film-stage{position:relative;top:0}#atmosphere{display:none}.plate,.garnish,.room{will-change:auto}
 }
+
+/* REV02.1 — credibility, navigation and presentation refinements */
+.top{background:#102024;z-index:30;border-bottom-color:transparent}.identity>span{font-size:clamp(34px,4vw,48px);line-height:.82}.identity small{font-size:8px;letter-spacing:.11em;margin-top:5px}
+#categories{position:sticky;top:calc(var(--head) + env(safe-area-inset-top));z-index:8;background:#f6ecd7;border-top:0;border-bottom:1px solid #23372f2e;scrollbar-width:thin;overscroll-behavior-x:contain}
+#menu-grid{scroll-margin-top:54px}.reference-note{font-size:.77rem;line-height:1.4;color:#695a47;margin:0 0 11px}.visit-copy .visit-hours{margin:8px 0 12px;color:var(--gold);font-size:.94rem}.visit-hours small{display:block;color:var(--paper);font-size:.75rem;margin-top:3px}.reservation-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.reservation .text-action{min-height:44px}.dish-art{overflow:hidden;margin:0 0 5px}.dish img{width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 8px 8px #64432625)}
+@media(max-width:700px){.identity>span{font-size:34px}.identity small{font-size:7px}.reservation-fields label:first-child{grid-column:auto}.top nav{gap:9px}}

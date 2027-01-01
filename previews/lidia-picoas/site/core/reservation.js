@@ -4,7 +4,6 @@ const lisbonDay = () =>
 export function mountReservation(venue) {
   const form=document.querySelector('#reservation-form');
   const date=document.querySelector('#reserve-date');
-  const time=document.querySelector('#reserve-time');
   const guests=document.querySelector('#reserve-guests');
   const review=document.querySelector('#reservation-review');
   const summary=document.querySelector('#reservation-summary');
@@ -24,9 +23,9 @@ export function mountReservation(venue) {
     const dayLabel=new Intl.DateTimeFormat('pt-PT',{dateStyle:'long',timeZone:'Europe/Lisbon'})
       .format(new Date(date.value+'T12:00:00Z'));
     const number=Number(guests.value);
-    prepared='Lídia · '+dayLabel+' · '+time.value+' · '+number+(number===1?' pessoa':' pessoas');
+    prepared='Lídia · '+dayLabel+' · '+number+(number===1?' pessoa':' pessoas');
     summary.textContent=prepared;
-    note.textContent='Confirma a disponibilidade e seleciona a hora no sistema oficial.';
+    note.textContent='Seleciona a hora disponível no sistema oficial. A mesa só fica reservada após confirmação da UMAI.';
     const booking=new URL(venue.reservation);
     booking.searchParams.set('date',date.value);
     booking.searchParams.set('party_size',String(number));
