@@ -1,8 +1,8 @@
-import { asset, booking, currency, labWorlds, menu, packs, places, servicePrice } from './catalog.js?v=2.3';
-import { createBeautyBag } from './core/bag.js?v=2.3';
+import { asset, booking, currency, labWorlds, menu, packs, places, servicePrice } from './catalog.js?v=2.4';
+import { createBeautyBag } from './core/bag.js?v=2.4';
 import { sound, transitionSound, unlockSound } from './core/soundmotion.js';
 import { mountFilm } from './core/film.js';
-import { isCutout, mountWorlds } from './core/worlds.js?v=2.3';
+import { isCutout, mountWorlds } from './core/worlds.js?v=2.4';
 
 const $ = selector => document.querySelector(selector);
 const bag = createBeautyBag(labWorlds);
@@ -139,7 +139,7 @@ services.addEventListener('click',event=>{
 function renderPlace() {
   $('#place-tabs').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.place===place.id)));
   const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('BÆBE '+place.name+' '+place.address);
-  $('#place').innerHTML=`<h3>${place.name}</h3><p>${place.address}</p><p>${place.hours}</p><p><strong>${place.label}</strong></p><div class="place-actions"><a class="inline-action" href="${booking}">Marcar na BÆBE</a><a href="${map}">Como chegar</a>${place.tel ? `<a href="tel:${place.tel}">Ligar</a>` : ''}</div>`;
+  $('#place').innerHTML=`<h3>${place.name}</h3><p>${place.address}</p><p>${place.hours}</p><p><strong>${place.label}</strong></p><div class="place-actions"><a class="inline-action booking-cta" href="${booking}">Marcar na BÆBE</a><a href="${map}">Como chegar</a>${place.tel ? `<a href="tel:${place.tel}">Ligar</a>` : ''}</div>`;
   if(!reduce.matches) $('#place').animate([{opacity:.65,transform:'translateX(7px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
 }
 function movePlace(offset) {
@@ -186,8 +186,8 @@ function renderBag() {
     return;
   }
   const eligible = places.filter(location => items.every(({service: row}) => location.groups.includes(row.group)));
-  if (!eligible.some(item => item.id === bagPlace?.id)) bagPlace = eligible[0] || null;
-  if (!bagPlace) return;
+  if (!eligible.some(item => item.id === bagPlace?.id)) bagPlace = eligible.find(item => item.id === place.id) || eligible[0] || null;
+  if (!bagPlace) { content.innerHTML = '<p>Não existe um espaço com disponibilidade confirmada para toda esta seleção. Retira serviços e tenta novamente.</p><button class="action" type="button" data-bag-action="discover">Explorar serviços</button>'; return; }
   const summary = totals(items, bagPlace);
   const note = 'Os preços de referência são de Campo de Ourique. Confirma o valor e a duração no sistema oficial. A seleção fica neste dispositivo.';
   if (printed) {
@@ -195,14 +195,14 @@ function renderBag() {
       <p class="eyebrow">BÆBE / BEAUTY IN MOTION</p><h3>A tua seleção</h3><p>${bagPlace.name}</p>
       <ul>${items.map(({world: itemWorld, service: row, styleId}) => `<li><span>${row.name}<small>${itemWorld.styles.find(item => item[1] === styleId)?.[0] || itemWorld.title}</small></span><strong>${bagPlace.id === 'ourique' || row.group === 'jeitinho' ? servicePrice(row) : 'Sob consulta'}</strong></li>`).join('')}</ul>
       <p><strong>${summary.price}</strong></p><p>${summary.time}</p><small>Resumo de seleção · Demonstração PLUGUZ</small>
-    </div></div></div><p>${note}</p><div class="bag-actions"><a class="action add" href="${booking}">Continuar para a reserva oficial</a><button type="button" class="action secondary" data-bag-action="edit">Editar seleção</button></div>`;
+    </div></div></div><p>${note}</p><div class="bag-actions"><a class="action add booking-cta" href="${booking}">Continuar para a reserva oficial</a><button type="button" class="action secondary" data-bag-action="edit">Editar seleção</button></div>`;
     return;
   }
   content.innerHTML = `<ul class="bag-items">${items.map(({world: itemWorld, service: row, styleId}) => {
     const picked = itemWorld.styles.find(item => item[1] === styleId);
     return `<li><img src="${asset(row.art || styleId || itemWorld.art)}" alt="" width="52" height="52"><div><strong>${row.name}</strong><small>${picked ? picked[0] : itemWorld.title}</small></div><button type="button" data-remove="${row.id}" aria-label="Retirar ${row.name}">Retirar</button></li>`;
   }).join('')}</ul>
-  <div class="bag-locations"><label for="bag-place">Onde queres marcar?</label><select id="bag-place">${eligible.map(item => `<option value="${item.id}" ${item.id === bagPlace.id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></div>
+  <div class="bag-locations"><label for="bag-place">Onde queres marcar?</label><select id="bag-place">${places.map(item => { const available = eligible.some(location => location.id === item.id); return `<option value="${item.id}" ${item.id === bagPlace.id ? 'selected' : ''} ${available ? '' : 'disabled'}>${item.name}${available ? '' : ' · seleção não disponível'}</option>`; }).join('')}</select><small class="bag-location-note">Os sete espaços estão listados. Os espaços indisponíveis para a seleção atual aparecem desativados; confirma os serviços na reserva oficial.</small></div>
   <div class="bag-summary"><strong>${summary.price} · ${summary.time}</strong><small>${note}</small></div>
   <button type="button" class="action add" data-bag-action="print">Ver o meu resumo</button>`;
 }

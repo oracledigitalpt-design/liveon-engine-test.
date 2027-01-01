@@ -1,6 +1,6 @@
 import { combos, extra } from './full-menu.js';
 
-export const booking = 'https://www.styluson.pt/plataforma/index.php?cod=382';
+export const booking = 'https://styluson.pt/plataforma/index.php?cod=382';
 export const menu = 'https://www.baebemakeup.com/s/BAEBE_Services_Digital.pdf';
 export const coverage = 'https://www.timeout.pt/lisboa/pt/noticias/neste-grande-salao-rosa-ha-espaco-para-cabelos-unhas-maquilhagem-e-ate-massagens-121026';
 export const packs = 'https://www.baebemakeup.com/packs';
@@ -47,7 +47,7 @@ export const worlds = [
     ]
   },
   {
-    id: 'face', title: 'Face', headline: 'Uma pausa para a pele.', art: 'face', alt: 'Rosto com máscara facial e toalha lilás',
+    id: 'face', title: 'Face', headline: 'Uma pausa para a pele.', art: 'face', alt: 'Referência ilustrativa de cuidado facial',
     intro: 'Rituais de cuidado que cabem no dia, com tempo para respirar.',
     styles: [],
     services: [
@@ -90,6 +90,6 @@ export const places = [
   {id:'oeiras', name:'Wells Oeiras Parque', address:'Av. António Bernardo Cabral de Macedo, 2770-219 Oeiras', hours:'Sexta e sábado · 10h–19h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']},
   {id:'saldanha', name:'Wells Saldanha', address:'Saldanha Residence, Av. Fontes Pereira de Melo 42E, 1050-250 Lisboa', hours:'Sexta e sábado · 10h–19h', label:'Makeup e Jeitinho', groups:['makeup','jeitinho']}
 ];
-export const asset = id => 'assets/' + id + '.webp';
+export const asset = id => new URL('assets/' + (id === 'face' ? 'sculpt' : id) + '.webp', import.meta.url).href;
 export const currency = cents => new Intl.NumberFormat('pt-PT', {style:'currency', currency:'EUR'}).format(cents / 100);
 export const servicePrice = service => service.cents === null ? 'Sob consulta' : (service.kind === 'from' ? 'Desde ' : '') + currency(service.cents);

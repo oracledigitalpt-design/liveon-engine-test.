@@ -92,3 +92,19 @@ footer{padding:26px var(--gutter) max(30px,env(safe-area-inset-bottom));display:
 
 /* REV02.3: explicit compositing for Safari; keep original scene geometry. */
 .world-type{z-index:0}.world-art{z-index:1}.world-stage::after{z-index:2}.world-copy,.world-footer{position:relative;z-index:3}.world-photo{opacity:1;-webkit-mask-image:none;mask-image:none}.world-photo.world-mask{-webkit-mask-image:radial-gradient(ellipse at 56% 51%,#000 29%,#000e 55%,transparent 73%);mask-image:radial-gradient(ellipse at 56% 51%,#000 29%,#000e 55%,transparent 73%)}.style-buttons i{display:block;background-image:none;box-shadow:inset 0 0 0 1px #fff5;opacity:1}.film-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.film-actions .inline-action{color:var(--cream)}
+
+/* REV02.4 — production fixes: stable iOS compositing and booking hierarchy. */
+.top{z-index:100;background:var(--ink);border-bottom-color:transparent;isolation:isolate;}
+.film{overflow:visible;z-index:0;}
+.film-pin{overflow:hidden;isolation:isolate;}
+.worlds,.lab,.locations,footer{position:relative;z-index:1;}
+.world-art{z-index:1;transform:none;}
+.world-stage::after{z-index:2;background:linear-gradient(0deg,#1c0c35 0%,#1c0c35c9 12%,#1c0c3544 31%,transparent 54%);}
+.world-stage .world-photo{opacity:1;animation:none;-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:none;backface-visibility:visible;}
+.world-stage .world-photo.world-portrait{object-fit:contain;object-position:center center;}
+.world-stage[data-world=nails] .world-photo{transform:rotate(-14deg);}
+.top nav .top-book,.booking-cta,.film-actions .booking-cta,.place-actions .booking-cta,.drawer .booking-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px;border-radius:999px;background:var(--pink);color:var(--ink);text-decoration:none;text-shadow:none;font-weight:900;line-height:1.15;white-space:nowrap;}
+.booking-cta:hover,.top nav .top-book:hover{text-decoration:none;background:var(--cream);}
+.bag-location-note{display:block;font-size:.75rem;line-height:1.35;margin-top:8px;color:#ffddf2;}
+@media(max-width:700px){.top nav .top-book{padding:7px 10px;min-height:38px;}.film-actions .booking-cta{padding:8px 14px;min-height:44px;}.world-stage .world-photo.world-portrait{width:94%;right:3%;height:72%;bottom:18%;}.world-stage::after{background:linear-gradient(0deg,#1c0c35 0%,#1c0c35e0 12%,#1c0c3560 31%,transparent 55%);}}
+@media(max-width:345px){.top nav{gap:6px;}.top nav .top-book{padding-inline:7px;}.bag-open{gap:.2rem;}}

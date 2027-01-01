@@ -1,4 +1,4 @@
-import { asset, worlds } from '../catalog.js';
+import { asset, worlds } from '../catalog.js?v=2.4';
 
 const direction = {
   makeup: {props:['rev02-brush','rev02-powder'], views:[['Violeta','makeup'],['Coral','coral'],['Ameixa','evening']]},
@@ -30,11 +30,13 @@ export function mountWorlds(openLab, respond) {
     const first = art.querySelector('.world-photo');
     const id = ++renderId;
     const photo = new Image();
-    photo.className = 'world-photo' + (isCutout(image) ? '' : ' world-mask');
+    photo.className = 'world-photo' + (isCutout(image) ? ' world-cutout' : ' world-portrait');
     photo.alt = '';
     photo.draggable = false;
+    photo.decoding = 'async';
+    photo.loading = 'eager';
+    photo.onerror = () => { if (photo.dataset.fallback) return; photo.dataset.fallback = '1'; photo.src = asset(world.art === image ? 'hero' : world.art); };
     photo.src = asset(image);
-    photo.onerror = () => { if (photo.dataset.fallback) return; photo.dataset.fallback = '1'; photo.src = asset(world.art); };
     const applyArt = () => {
       if (id !== renderId) return;
       art.innerHTML = '<div class="world-orbit"></div>';
