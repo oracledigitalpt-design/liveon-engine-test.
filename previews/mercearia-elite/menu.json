@@ -527,7 +527,7 @@
     "name": "Bife da vazia grelhado",
     "price": 1690,
     "desc": "Com arroz, feijão preto, farofa e batata frita.",
-    "photo": null,
+    "photo": "lidia:steak",
     "offer": false
   },
   {
@@ -698,7 +698,7 @@
     "name": "Dose de salada mista",
     "price": 290,
     "desc": "Alface, tomate e cenoura.",
-    "photo": null,
+    "photo": "mcafe:salad-bowl",
     "offer": false
   },
   {
@@ -842,7 +842,7 @@
     "name": "Nestea limão 330 ml",
     "price": 320,
     "desc": "Chá frio de limão.",
-    "photo": null,
+    "photo": "beach:ice-tea",
     "offer": false
   }
 ]
