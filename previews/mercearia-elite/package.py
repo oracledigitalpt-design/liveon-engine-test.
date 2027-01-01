@@ -31,27 +31,12 @@ for name,(j,x0,y0,x1,y1) in zip(["arroz-pato","bac-bras","alheira","pudim","mous
     im=ImageOps.expand(Image.fromarray(c),border=12,fill=(0,0,0,0))
     assert im.getchannel('A').getextrema()==(0,255)
     im.save(generated/(name+'.webp'),quality=92,method=4)
-# Reassemble original generated sheet and crop only this independent catalog.
-from PIL import Image,ImageDraw,ImageFilter
-from io import BytesIO
-sheet=Image.open(BytesIO(b''.join(p.read_bytes() for p in sorted((src/'batch01').glob('*.part'))))).convert('RGBA')
-w,h=sheet.size
-names=["arroz-pato","bac-bras","alheira","pudim","mousse","quiche","caril-frango","tosta-atum","cheesecake-fatia"]
-for i,name in enumerate(names):
-    col,row=i%3,i//3
-    im=sheet.crop((round(col*w/3),round(row*h/3),round((col+1)*w/3),round((row+1)*h/3)))
-    # The generation has a studio backdrop; retain it rather than falsely claim alpha.
-    im.save(media/(name+'.webp'),quality=92,method=4)
-
 rows=json.loads((src/'menu.json').read_text(encoding='utf-8'))
 assert len(rows)>=90 and len({p['id'] for p in rows})==len(rows)
 sources={'generated':generated,'beach':root/'previews/beach-pizza/refinamento/site/menu-media','mcafe':root/'previews/m-cafe-rev03/site/media','lidia':root/'previews/lidia-picoas/site/media','brasita':root/'previews/brasita/catalog-assets','import':src/'imported'}
 for p in rows:
     photo=p.pop('photo')
-    if photo and photo.startswith('generated:'):
-        p['source']='media/'+p['id']+'.webp'
-        p['hasPhoto']=True
-    elif photo:
+    if photo:
         group,name=photo.split(':')
         source=sources[group]/(name+'.webp')
         assert source.is_file(),source
