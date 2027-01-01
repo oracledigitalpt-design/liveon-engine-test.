@@ -8,12 +8,14 @@
   <meta name="description" content="Entra no balcão JUJU, escolhe e prepara a tua visita ao Saldanha.">
   <title>JUJU Juice Bar · Ementa</title>
   <link rel="icon" href="media/juju.svg">
-  <link rel="preload" href="media/ice-scene.webp" as="image">
+  <link rel="preload" href="media/alpha/juju-the-juice.webp" as="image">
   <link rel="stylesheet" href="bar.css">
   <link rel="stylesheet" href="liveon-receipt.css">
   <script defer src="catalogue.js"></script>
   <script defer src="liveon-approved.js"></script>
+  <link rel="stylesheet" href="montra.css">
   <script defer src="bar.js"></script>
+  <script defer src="montra.js"></script>
 </head>
 <body class="direct-menu">
   <a class="skip" href="#balcao">Saltar para o balcão</a>
@@ -22,26 +24,25 @@
     <p>Saldanha, Lisboa</p>
     <nav aria-label="Navegação principal">
       <a href="#visita">Visitar</a>
-      <a href="#balcao" data-gallery>Ver ementa</a>
+      <a href="#ementa">Ver ementa</a>
       <a href="#canais" id="quick-order">Pedir</a>
     </nav>
   </header>
   <main id="inicio">
-    <section class="film" aria-labelledby="film-title">
+    <section class="film montra" aria-labelledby="film-title">
       <div class="film-frame">
-        <img class="film-macro" src="media/ice-scene.webp" alt="" fetchpriority="high" width="1450" height="967">
-        <div class="film-cup" aria-hidden="true">
-          <img class="film-drink" src="media/alpha/juju-the-juice.webp" alt="" width="352" height="591">
-          <img class="fruit fruit-orange" src="media/alpha/orange.webp" alt="" width="381" height="352">
-          <img class="fruit fruit-mint" src="media/alpha/mint.webp" alt="" width="356" height="345">
-          <img class="fruit fruit-ice" src="media/alpha/ice.webp" alt="" width="354" height="341">
-          <img class="fruit fruit-roma" src="media/alpha/pomegranate.webp" alt="" width="359" height="409">
+        <div class="montra-stage" id="rev06-stage" tabindex="0" role="region" aria-label="Carrossel de bebidas JUJU" aria-describedby="montra-hint">
+          <div class="montra-art" id="montra-art" aria-hidden="true"></div>
         </div>
         <div class="film-title">
           <h1 id="film-title">Primeiro<br><em>gole.</em></h1>
-          <a class="entry" href="#balcao">Escolher no balcão</a>
+          <a class="entry" id="montra-cta" href="#balcao">Escolher no balcão</a>
         </div>
-        <div class="film-label"><button type="button" class="quiet" data-details="juju-the-juice">JUJU The Juice</button><span>Romã, uva, laranja e hortelã</span></div>
+        <div class="montra-controls">
+          <nav id="montra-pages" aria-label="Bebidas em destaque"></nav>
+          <span id="montra-hint">Desliza para o lado</span>
+        </div>
+        <div class="film-label"><button type="button" class="quiet" id="montra-product" data-details="juju-the-juice">JUJU The Juice</button><span id="montra-ingredients">Romã, uva, laranja e hortelã</span></div>
         <span class="film-caption">Imagem ilustrativa</span>
       </div>
     </section>
@@ -49,7 +50,7 @@
     <section class="counter" id="balcao" aria-labelledby="counter-title" tabindex="-1">
       <div class="counter-top">
         <h2 id="counter-title">O balcão JUJU</h2>
-        <button type="button" class="quiet" data-gallery>Ver a carta completa</button>
+        <a class="quiet" href="#ementa">Ver a carta completa</a>
       </div>
       <nav class="categories" id="categories" aria-label="Categorias da ementa"></nav>
       <div class="counter-main">
@@ -75,13 +76,27 @@
       </div>
       <nav class="strip" id="strip" aria-label="Produtos da categoria"></nav>
       <div class="counter-bottom">
-        <button type="button" class="quiet" data-gallery>Pesquisar na ementa</button>
-        <button type="button" class="quiet" id="open-selection">A minha seleção <span id="selection-count" aria-label="Artigos na seleção">0</span></button>
+        <a class="quiet" href="#ementa">Pesquisar na ementa</a>
+        <button type="button" class="quiet" id="open-selection" data-selection>A minha seleção <span id="selection-count" aria-label="Artigos na seleção">0</span></button>
       </div>
       <p class="sr" id="notice" role="status"></p>
       <noscript><a href="https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4">Consultar a ementa de balcão</a></noscript>
     </section>
 
+    <section class="pairings" aria-labelledby="pairing-title">
+      <div class="pairing-lead"><p class="product-category">Do espresso ao último gole</p><h2 id="pairing-title">O que <em>combina?</em></h2></div>
+      <div class="pairing-body">
+        <nav id="pairing-tabs" aria-label="Escolher uma combinação"></nav>
+        <div class="pairing-art" id="pairing-art"></div>
+        <div class="pairing-copy"><h3 id="pairing-name"></h3><div id="pairing-items"></div><button class="add" id="pairing-add" type="button">Juntar os dois</button></div>
+      </div>
+    </section>
+    <section class="visual-menu" id="ementa" aria-labelledby="gallery-title" tabindex="-1">
+      <div class="menu-lead"><div><p class="product-category">JUJU · Saldanha</p><h2 id="gallery-title">A ementa <em>inteira.</em></h2></div><a class="quiet" href="#balcao">Voltar ao balcão</a></div>
+      <div class="gallery-controls"><label>Pesquisar <input id="query" type="search" placeholder="Nome ou ingrediente"></label><label>Categoria <select id="group-filter"></select></label></div>
+      <p id="matches" role="status"></p><div id="all-products"></div>
+      <button id="show-more" class="quiet" type="button">Mostrar mais artigos</button>
+    </section>
     <section class="visit" id="visita" aria-labelledby="visit-title">
       <div class="visit-images"><img src="media/balcao-juju.webp" alt="Logótipo no interior da JUJU" loading="lazy" width="230" height="304"><img src="media/balcao-produtos.webp" alt="Copos e fruta no balcão da JUJU" loading="lazy" width="230" height="305"></div>
       <div class="visit-copy"><h2 id="visit-title">Vem à <em>JUJU.</em></h2>
@@ -92,6 +107,7 @@
     </section>
   </main>
 
+  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>A minha seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><button type="button" data-order>Pedir</button></aside>
   <footer id="canais"><span>Demonstração PLUGUZ LIVEON</span><nav aria-label="Canais de pedido"><a href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis">Glovo</a><a href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ">Uber Eats</a></nav></footer>
 
   <dialog id="delivery" aria-labelledby="delivery-title">
@@ -101,17 +117,14 @@
       <a class="add" href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
     </div>
   </dialog>
-  <dialog id="gallery" aria-labelledby="gallery-title">
-    <div class="modal-head"><h2 id="gallery-title">A ementa.</h2><button class="close" type="button" data-close aria-label="Fechar ementa">×</button></div>
-    <div class="gallery-controls"><label>Pesquisar <input id="query" type="search" placeholder="Nome ou ingrediente"></label><label>Categoria <select id="group-filter"></select></label></div>
-    <p id="matches" role="status"></p><div id="all-products"></div>
-  </dialog>
   <dialog id="details" aria-labelledby="details-title">
     <div class="modal-head"><h2 id="details-title"></h2><button class="close" type="button" data-close aria-label="Fechar ficha">×</button></div><div id="details-body"></div>
   </dialog>
   <dialog id="selection" aria-labelledby="selection-title">
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
-    <div id="selection-items"></div><button type="button" id="receipt" class="add">Ver talão</button>
+    <div id="selection-items"></div>
+    <div class="selection-actions"><button type="button" id="receipt" class="add">Ver talão</button><button type="button" id="copy-selection" class="quiet">Copiar seleção</button></div>
+    <p id="copy-status" role="status"></p><textarea id="copy-fallback" aria-label="Texto da seleção" readonly hidden></textarea>
   </dialog>
 </body>
 </html>

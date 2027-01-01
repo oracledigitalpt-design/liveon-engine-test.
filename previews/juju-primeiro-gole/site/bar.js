@@ -24,13 +24,11 @@
   };
   const labels = {'signature-juices':'Sumos','juice-bar':'Sumos','smoothies':'Smoothies',
     'protein-shakes':'Batidos',sandwiches:'Sanduíches','salad-bar':'Saladas','cafe-co':'Café'};
-  const film = document.querySelector('.film');
   const counter = $('balcao');
   const canvas = $('canvas');
   const stack = $('food-stack');
   const categoryNav = $('categories');
   const strip = $('strip');
-  const gallery = $('gallery');
   const details = $('details');
   const selection = $('selection');
   const query = $('query');
@@ -42,10 +40,8 @@
   let category = groups[0];
   let selected = items[0];
   let gesture;
-  let raf = 0;
   let artworkRevision = 0;
-  let lastGalleryTrigger;
-  let galleryBuilt = false;
+  let shown = 18;
   const basket = new Map();
 
   function node(tag,text,className) {
@@ -179,48 +175,51 @@
     show(lookup(neighbors()[right ? 1 : 0].id),false,right ? 1 : -1);
   });
 
-  function renderFilm() {
-    raf=0;
-    const range=Math.max(100,film.offsetHeight-film.firstElementChild.offsetHeight);
-    const progress=Math.max(0,Math.min(1,-film.getBoundingClientRect().top/range));
-    film.style.setProperty('--progress', (1-(1-progress)**2).toFixed(3));
-  }
-  addEventListener('scroll',()=>{if(!raf && !reduced.matches)raf=requestAnimationFrame(renderFilm);},{passive:true});
-  renderFilm();
-
   function renderGallery() {
     const term = query.value.trim();
     const found = LiveonCatalogue.filterList(items.map(item=>({...item,category:item.group.label})),
       groupFilter.value || 'Todos',term);
-    $('matches').textContent=found.length+' '+(found.length===1?'artigo':'artigos');
-    $('all-products').replaceChildren(...found.map(item=>{
-      const button=node('button','','gallery-item');
-      button.type='button';
-      button.append(image(item,'',true),node('strong',item.name),node('span',money.format(price(item)/100)));
-      button.addEventListener('click',()=>{
-        lastGalleryTrigger=undefined;
-        gallery.close();
-        counter.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
-        show(lookup(item.id),false,1);
-        counter.focus({preventScroll:true});
-      });
-      return button;
+    $('matches').textContent=found.length+' '+(found.length===1?'artigo':'artigos')
+      +(found.length>shown?' · '+shown+' visíveis':'');
+    $('show-more').hidden=found.length<=shown;
+    $('all-products').replaceChildren(...found.slice(0,shown).map(item=>{
+      const card=node('article','','menu-item');
+      const open=node('button','','gallery-item');
+      open.type='button';
+      open.append(image(item,'',true),node('strong',item.name),node('span',money.format(price(item)/100)));
+      open.setAttribute('aria-label','Ver '+item.name+' no balcão');
+      open.dataset.stageProduct=item.id;
+      const add=node('button','+','quick-add');
+      add.type='button';
+      add.dataset.addProduct=item.id;
+      add.setAttribute('aria-label','Juntar '+item.name+' à seleção');
+      card.append(open,node('small',source(item)),add);
+      return card;
     }));
+    if(!found.length)$('all-products').append(node('p','Sem resultados. Experimenta pesquisar outro ingrediente.'));
   }
   for (const label of ['Todas as categorias',...groups.map(group=>group.label)]) {
     const option=node('option',label);
     option.value=label==='Todas as categorias'?'':label;
     groupFilter.append(option);
   }
-  query.addEventListener('input',renderGallery);
-  groupFilter.addEventListener('change',renderGallery);
-  for (const trigger of document.querySelectorAll('[data-gallery]')) trigger.addEventListener('click',event=>{
-    event.preventDefault();
-    lastGalleryTrigger=trigger;
-    if (!galleryBuilt){renderGallery();galleryBuilt=true;}
-    gallery.showModal();
+  function applyFilters(){shown=18;renderGallery();}
+  query.addEventListener('input',applyFilters);
+  groupFilter.addEventListener('change',applyFilters);
+  $('show-more').addEventListener('click',()=>{
+    shown+=18;
+    const previous=$('all-products').children.length;
+    renderGallery();
+    $('all-products').children[previous]?.querySelector('button')?.focus({preventScroll:true});
   });
-  gallery.addEventListener('close',()=>lastGalleryTrigger?.focus({preventScroll:true}));
+  renderGallery();
+
+  function goToItem(item) {
+    if(!item)return;
+    show(item,false,1);
+    counter.focus({preventScroll:true});
+    counter.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+  }
 
   function link(text,url,className) {
     const anchor=node('a',text,className);
@@ -242,13 +241,39 @@
       body.append(dl);
     }
     const viaUber=item.channel==='Uber Eats';
+    const add=node('button','Juntar à seleção','quiet');
+    add.type='button';
+    add.dataset.addProduct=item.id;
+    const share=node('button','Copiar ligação do artigo','quiet');
+    share.type='button';
+    const feedback=node('p');
+    feedback.setAttribute('role','status');
+    share.addEventListener('click',async()=>{
+      const itemURL=new URL('ementa.html',location.href);
+      itemURL.searchParams.set('produto',item.id);
+      if(await copy(itemURL.href))feedback.textContent='Ligação copiada.';
+      else{
+        const field=node('input');
+        field.value=itemURL.href;
+        field.readOnly=true;
+        field.setAttribute('aria-label','Ligação do artigo');
+        body.append(field);
+        field.select();
+      }
+    });
     body.append(node('p',money.format(item.price/100)+' · Entrega '+(viaUber?'Uber Eats':'Glovo')),
-      link(viaUber?'Pedir no Uber Eats':'Pedir na Glovo',viaUber?uber:glovo,'add'));
+      link(viaUber?'Pedir no Uber Eats':'Pedir na Glovo',viaUber?uber:glovo,'add'),add,share,feedback);
     details.showModal();
   }
   document.addEventListener('click',event=>{
     const trigger=event.target.closest('[data-details]');
     if(trigger)showDetails(lookup(trigger.dataset.details));
+    const stageTrigger=event.target.closest('[data-stage-product]');
+    if(stageTrigger){event.preventDefault();goToItem(lookup(stageTrigger.dataset.stageProduct));}
+    const addTrigger=event.target.closest('[data-add-product]');
+    if(addTrigger)addItems([lookup(addTrigger.dataset.addProduct)],addTrigger);
+    if(event.target.closest('[data-selection]')){updateBasket();selection.showModal();}
+    if(event.target.closest('[data-order]'))$('delivery').showModal();
     event.target.closest('[data-close]')?.closest('dialog')?.close();
   });
 
@@ -264,7 +289,10 @@
     try {
       sessionStorage.setItem('juju-selection',JSON.stringify([...basket].map(([id,line])=>[id,line.quantity])));
     } catch {}
-    $('selection-count').textContent=[...basket.values()].reduce((sum,entry)=>sum+entry.quantity,0);
+    const count=[...basket.values()].reduce((sum,entry)=>sum+entry.quantity,0);
+    $('selection-count').textContent=count;
+    $('dock-count').textContent=count;
+    $('copy-selection').disabled=!basket.size;
     $('receipt').disabled=!basket.size;
     $('selection-items').replaceChildren(...[...basket.values()].map(({item,quantity})=>{
       const row=node('div','','selection-line');
@@ -281,14 +309,63 @@
     }));
     if(!basket.size)$('selection-items').append(node('p','Ainda não juntaste produtos.'));
   }
-  $('add').addEventListener('click',()=>{
-    const item=selected;
-    basket.set(item.id,{item,quantity:Math.min(99,(basket.get(item.id)?.quantity||0)+1)});
+  function addItems(products, trigger) {
+    const chosen=products.filter(Boolean);
+    if(!chosen.length)return;
+    for(const item of chosen)basket.set(item.id,{item,quantity:Math.min(99,(basket.get(item.id)?.quantity||0)+1)});
     updateBasket();
-    $('notice').textContent=item.name+' na seleção';
+    $('notice').textContent=chosen.map(item=>item.name).join(' e ')+' na seleção';
+    if(trigger?.classList.contains('quick-add')){
+      trigger.textContent='✓';
+      if(trigger.feedback)clearTimeout(trigger.feedback);
+      trigger.feedback=setTimeout(()=>{trigger.textContent='+';},1000);
+    }
     if(!reduced.matches)$('selection-count').animate([{scale:1.35},{scale:1}],{duration:280});
+  }
+  $('add').addEventListener('click',()=>addItems([selected]));
+
+  async function copy(value) {
+    try{await navigator.clipboard.writeText(value);return true;}catch{return false;}
+  }
+  $('copy-selection').addEventListener('click',async()=>{
+    const rows=[...basket.values()].map(({item,quantity})=>quantity+' × '+item.name);
+    const value=['JUJU · Saldanha',...rows,'Av. Duque de Ávila 40A, Lisboa'].join('\n');
+    const fallback=$('copy-fallback');
+    fallback.hidden=await copy(value);
+    $('copy-status').textContent=fallback.hidden?'Seleção copiada.':'Seleciona o texto para copiar.';
+    if(!fallback.hidden){fallback.value=value;fallback.select();}
   });
-  $('open-selection').addEventListener('click',()=>{updateBasket();selection.showModal();});
+
+  const pairings=[
+    {label:'Pequeno-almoço',name:'Café & croissant',ids:['flat-white','croissant-de-compota-e-manteiga']},
+    {label:'Almoço',name:'Bagel & sumo',ids:['chicken-teriyaki','juju-the-juice']},
+    {label:'Lanche',name:'Smoothie & brownie',ids:['pink-therapy','brownie-de-chocolate']},
+  ];
+  let pairing=pairings[0];
+  function renderPairing(pair) {
+    pairing=pair;
+    $('pairing-name').textContent=pair.name;
+    const products=pair.ids.map(lookup);
+    $('pairing-art').replaceChildren(...products.map(item=>image(item,'',true)));
+    $('pairing-items').replaceChildren(...products.map(item=>{
+      const button=node('button',item.name,'quiet');
+      button.type='button';
+      button.dataset.details=item.id;
+      return button;
+    }));
+    [...$('pairing-tabs').children].forEach((button,index)=>button.setAttribute('aria-pressed',String(pairings[index]===pair)));
+  }
+  pairings.forEach(pair=>{
+    const button=node('button',pair.label);
+    button.type='button';
+    button.addEventListener('click',()=>renderPairing(pair));
+    $('pairing-tabs').append(button);
+  });
+  renderPairing(pairing);
+  $('pairing-add').addEventListener('click',event=>{
+    addItems(pairing.ids.map(lookup),event.currentTarget);
+    selection.showModal();
+  });
   $('quick-order').addEventListener('click',event=>{
     event.preventDefault();
     $('delivery').showModal();
@@ -308,11 +385,12 @@
     receipt.open({items:[...basket.values()].map(({item,quantity})=>({name:item.name,quantity,unitCents:price(item)}))});
   });
 
-  const route=new URLSearchParams(location.search).get('categoria');
-  const group=groups.find(entry=>entry.key===route);
-  if(group){
-    show(lookup(group.items.find(item=>item.lead)?.id||group.items[0].id));
-    requestAnimationFrame(()=>counter.scrollIntoView({block:'start',behavior:'instant'}));
+  const params=new URLSearchParams(location.search);
+  const group=groups.find(entry=>entry.key===params.get('categoria'));
+  const directItem=lookup(params.get('produto'));
+  if(directItem||group){
+    show(directItem||lookup(group.items.find(item=>item.lead)?.id||group.items[0].id));
+    if(!document.body.classList.contains('direct-menu'))requestAnimationFrame(()=>counter.scrollIntoView({block:'start',behavior:'instant'}));
   } else show(lookup('juju-the-juice'));
   updateBasket();
 })();

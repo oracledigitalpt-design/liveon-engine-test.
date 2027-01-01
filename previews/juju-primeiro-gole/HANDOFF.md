@@ -40,3 +40,9 @@ A abertura e a escolha dos destaques partilham a mesma cena. O deslizar vertical
 `index.html` passa da macro de gelo a uma composição do copo em camadas. `ementa.html` entra diretamente no balcão. A carta é uma galeria pesquisável com representação individual dos 88 produtos. Selecionar um resultado posiciona o produto na cena. O gesto lateral muda de produto. A versão foi feita a partir do motor aprovado em `previews/liveon-x/index.html`, blob `86c01510ddcb6525090ae5de5242b1971a75f5d8`. A implementação usa LiveonSensory para os gestos e motion, o filtro LIVEON X e o componente LiveonReceipt com envio de demonstração oculto e áudio desativado. A seleção é local à sessão. Os links abrem os canais oficiais. Os recortes gerados estão identificados como ilustrativos na ficha.
 
 Os 88 produtos têm representação individual sem fundo. A Galeria e o balcão usam a mesma versão WebP alfa de cada artigo. Os recortes feitos sobre fotografias do canal de pedido conservam a proveniência em `catalogue.js`. As imagens geradas para lacunas ou para substituir enquadramentos demasiado fechados estão marcadas como ilustrativas na ficha.
+
+## Montra imersiva e percursos de pedido
+
+A composição de oito bebidas parte da abertura JUJU mais recente em `910dd797a1a39ce757831ff76211ced8ce8d3431`. `site/montra.js` gere o gesto, os botões e as teclas da abertura. `site/montra.css` controla a luz e composição. `site/bar.js` integra a carta, as combinações e o talão com os componentes LIVEON. A carta usa os mesmos 88 artigos e 16 categorias de `catalogue.js`.
+
+`ementa.html` aceita `?categoria=` e `?produto=`. A seleção fica na sessão e pode ser copiada. Os botões de pedido abrem os canais da unidade. Os produtos da seleção são escolhidos de novo no serviço de entrega. Os horários e preços de balcão indicados como pendentes acima continuam a precisar de confirmação.

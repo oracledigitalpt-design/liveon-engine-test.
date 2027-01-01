@@ -33,18 +33,21 @@ const server = http.createServer(async (req,res) => {
       const cta=page.getByRole('link',{name:'Escolher no balcão'});
       assert(await cta.isVisible());
       assert(await cta.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight));
+      if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)) console.log(await page.evaluate(()=>[...document.querySelectorAll('body, body *')].map(e=>[e.tagName,e.id,e.className,e.clientWidth,e.scrollWidth,e.getBoundingClientRect().right]).filter(a=>a[5]>innerWidth||a[4]>a[3]+3).slice(0,70)));
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),await page.evaluate(()=>innerWidth));
+      assert.equal(await page.locator('#montra-pages button').count(),9);
+      assert.equal(await page.locator('.montra-cup').count(),8);
       if(name==='iPhone 13'||name==='Desktop'){
-        await page.locator('.film-macro').evaluate(img=>img.decode());
-        await page.screenshot({path:'/tmp/juju-r05-film-'+name.replace(' ','-')+'.png'});
+        await page.locator('.montra-cup').nth(4).evaluate(img=>img.decode());
+        await page.screenshot({path:'/tmp/juju-r06-film-'+name.replace(' ','-')+'.png'});
       }
-      if(opts.reducedMotion==='reduce'){
-        assert.equal(await page.locator('.film-frame').evaluate(el=>getComputedStyle(el).position),'relative');
-      }else{
-        await page.evaluate(()=>scrollTo({top:innerHeight*.34,behavior:'instant'}));
-        await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.film-cup')).opacity)>.6);
-        if(name==='iPhone 13')await page.screenshot({path:'/tmp/juju-r05-cup.png'});
-      }
+      const mainCarousel=page.locator('#rev06-stage');
+      await mainCarousel.focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('.montra-cup').count(),1);
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('#montra-product').innerText(),'Pink Therapy');
+      await page.keyboard.press('ArrowLeft');
       await cta.click();
       const stage=page.locator('#canvas');
       const title=page.locator('#product-title');
@@ -69,12 +72,16 @@ const server = http.createServer(async (req,res) => {
         assert.notEqual(await title.innerText(),'Chicken Teriyaki');
       }
       await page.getByRole('button',{name:'Juntar à seleção'}).click();
-      await page.getByRole('button',{name:'A minha seleção'}).click();
+      await page.locator('#open-selection').click();
       await page.getByRole('button',{name:'Ver talão'}).click();
       assert(await page.locator('.lr-items .lr-line').isVisible());
       assert(await page.getByRole('link',{name:'Pedir na Glovo',exact:true}).isVisible());
       await page.getByRole('button',{name:'Voltar à seleção'}).click();
-      await page.getByRole('button',{name:'Ver a carta completa'}).click();
+      await page.getByRole('link',{name:'Ver a carta completa'}).click();
+      assert.equal(await page.locator('.gallery-item').count(),18);
+      assert.match(await page.locator('#matches').innerText(),/88 artigos/);
+      const more=page.getByRole('button',{name:'Mostrar mais artigos'});
+      for(let i=0;i<4;i++)await more.click();
       assert.equal(await page.locator('.gallery-item').count(),88);
       const paths=await page.locator('.gallery-item img').evaluateAll(imgs=>imgs.map(img=>img.src));
       assert.equal(new Set(paths).size,88);
@@ -88,12 +95,20 @@ const server = http.createServer(async (req,res) => {
       }
       await page.locator('#query').fill('affogato');
       assert.equal(await page.locator('.gallery-item').count(),1);
+      await page.getByRole('button',{name:'Juntar AFFOGATO à seleção'}).click();
       await page.locator('.gallery-item').click();
       assert.equal(await title.innerText(),'AFFOGATO');
       await page.getByRole('button',{name:'Ver ficha'}).click();
       assert(await page.locator('#details').isVisible());
       assert.match(await page.getByRole('link',{name:'Pedir no Uber Eats'}).getAttribute('href'),/ubereats\.com/);
       await page.getByRole('button',{name:'Fechar ficha'}).click();
+      await page.getByRole('button',{name:'Almoço',exact:true}).click();
+      await page.getByRole('button',{name:'Juntar os dois'}).click();
+      assert.match(await page.locator('#selection-items').innerText(),/JUJU The Juice/);
+      assert.match(await page.locator('#selection-items').innerText(),/AFFOGATO/);
+      await page.getByRole('button',{name:'Fechar seleção'}).click();
+      await page.goto(new URL('ementa.html?produto=pink-therapy',url).href);
+      assert.equal(await page.locator('#product-title').innerText(),'Pink Therapy');
       assert.deepEqual(issues,[]);
       console.log(name+' · OK');
       await page.close();
