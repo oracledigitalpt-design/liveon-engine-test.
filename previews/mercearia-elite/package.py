@@ -31,6 +31,18 @@ for name,(j,x0,y0,x1,y1) in zip(["arroz-pato","bac-bras","alheira","pudim","mous
     im=ImageOps.expand(Image.fromarray(c),border=12,fill=(0,0,0,0))
     assert im.getchannel('A').getextrema()==(0,255)
     im.save(generated/(name+'.webp'),quality=92,method=4)
+# Reuse approved library images without new generations.
+from PIL import ImageDraw,ImageFilter,ImageChops
+scone=Image.open(root/'previews/juju-primeiro-gole/site/media/alpha/scone-de-compota-e-manteiga.webp').convert('RGBA')
+w,h=scone.size
+mask=Image.new('L',scone.size,0)
+ImageDraw.Draw(mask).polygon([(round(x*w/512),round(y*h/320)) for x,y in [(0,80),(165,67),(211,81),(246,104),(271,135),(295,174),(310,217),(309,260),(280,300),(230,320),(0,320)]],fill=255)
+scone.putalpha(ImageChops.multiply(scone.getchannel('A'),mask.filter(ImageFilter.GaussianBlur(.7))))
+scone=scone.crop(scone.getchannel('A').getbbox());scone.save(generated/'scone.webp',quality=92,method=4)
+# Two slices of garlic bread from the approved generic grill collection.
+garlic=Image.open(root/'templates/liveon-generic/assets/churrascaria/churrascaria/churrascaria-07.png').convert('RGBA')
+garlic.save(generated/'pao-alho.webp',quality=92,method=4)
+
 rows=json.loads((src/'menu.json').read_text(encoding='utf-8'))
 assert len(rows)>=90 and len({p['id'] for p in rows})==len(rows)
 sources={'generated':generated,'beach':root/'previews/beach-pizza/refinamento/site/menu-media','mcafe':root/'previews/m-cafe-rev03/site/media','lidia':root/'previews/lidia-picoas/site/media','brasita':root/'previews/brasita/catalog-assets','import':src/'imported'}

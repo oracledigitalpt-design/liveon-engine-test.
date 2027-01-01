@@ -14,7 +14,7 @@
     "name": "Fatia de bolo do dia",
     "price": 250,
     "desc": "O sabor varia de dia para dia.",
-    "photo": null,
+    "photo": "import:bolo-dia",
     "offer": false
   },
   {
@@ -77,7 +77,7 @@
     "name": "Scone simples",
     "price": 200,
     "desc": "Unidade.",
-    "photo": null,
+    "photo": "generated:scone",
     "offer": false
   },
   {
@@ -275,7 +275,7 @@
     "name": "Pão de alho",
     "price": 350,
     "desc": "Duas unidades.",
-    "photo": null,
+    "photo": "generated:pao-alho",
     "offer": false
   },
   {
