@@ -203,7 +203,7 @@
     "name": "Iogurte com granola e compota",
     "price": 430,
     "desc": "Compota de frutos vermelhos.",
-    "photo": null,
+    "photo": "mcafe:yo-morning",
     "offer": false
   },
   {
@@ -284,7 +284,7 @@
     "name": "Pastel de bacalhau",
     "price": 220,
     "desc": "Unidade.",
-    "photo": null,
+    "photo": "lidia:cod-cakes",
     "offer": false
   },
   {
@@ -410,7 +410,7 @@
     "name": "Arroz de pato",
     "price": 1700,
     "desc": "Arroz com pato e chouriço.",
-    "photo": null,
+    "photo": "lidia:duck",
     "offer": false
   },
   {
@@ -482,7 +482,7 @@
     "name": "Hambúrguer simples",
     "price": 1490,
     "desc": "Hambúrguer.",
-    "photo": null,
+    "photo": "lidia:burger",
     "offer": false
   },
   {
@@ -545,7 +545,7 @@
     "name": "Esparguete à bolonhesa",
     "price": 1290,
     "desc": "Esparguete com molho à bolonhesa.",
-    "photo": null,
+    "photo": "beach:bolognese",
     "offer": false
   },
   {
@@ -599,7 +599,7 @@
     "name": "Salada caprese",
     "price": 1190,
     "desc": "Tomate, mozarela e azeite de manjericão.",
-    "photo": null,
+    "photo": "beach:salada-caprese",
     "offer": false
   },
   {
@@ -833,7 +833,7 @@
     "name": "Cola zero 330 ml",
     "price": 320,
     "desc": "Refrigerante.",
-    "photo": null,
+    "photo": "beach:coca-cola-zero",
     "offer": false
   },
   {
