@@ -90,7 +90,8 @@
     };
   }
   function source(item) {
-    return item.counter ? item.counter[0].size+' · Balcão' : 'Entrega · '+(item.channel || 'Glovo');
+    if(!item.counter) return 'Entrega · '+(item.channel || 'Glovo');
+    return item.counter.map(variant=>variant.size).join(' / ')+' · Balcão';
   }
   function neighbors() {
     const index = category.items.findIndex(item => item.id === selected.id);
@@ -169,11 +170,9 @@
     $('product-category').textContent = item.group.label;
     $('product-title').textContent = item.name;
     $('product-desc').textContent = item.desc;
-    $('product-price').textContent = money.format(price(item)/100);
+    $('product-price').textContent = (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
     $('product-price-source').textContent = source(item);
     $('scene-credit').hidden = !(illustrative.has(item.id) || item.illustrative);
-    $('more').dataset.details = item.id;
-    $('add-label').textContent = hasSizes(item) ? 'Escolher tamanho' : 'Juntar à seleção';
     renderArt(item,dir);
   }
   for (const group of counterGroups) {
@@ -230,22 +229,20 @@
       const open=node('button','','gallery-item');
       open.type='button';
       const displayedPrice = (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
-      open.append(image(item,'',true),node('strong',item.name),node('span',displayedPrice));
-      open.setAttribute('aria-label','Ver ficha de '+item.name);
+      open.append(
+        image(item,'',true),node('strong',item.name),node('span',displayedPrice,'menu-item-price'),
+        node('span','Escolher','menu-item-action'),node('small',source(item))
+      );
+      open.setAttribute('aria-label','Escolher '+item.name);
       open.dataset.details=item.id;
-      const add=node('button',hasSizes(item) ? 'Tamanho' : 'Juntar','quick-add');
-      add.type='button';
-      add.dataset.addProduct=item.id;
-      add.setAttribute('aria-label',hasSizes(item)
-        ? 'Escolher tamanho de '+item.name : 'Juntar '+item.name+' à seleção');
-      card.append(open,node('small',source(item)),add);
+      card.append(open);
       return card;
     }));
     if(!found.length)$('all-products').append(node('p','Sem resultados. Experimenta pesquisar outro ingrediente.'));
   }
-  for (const label of ['Todas as categorias',...groups.map(group=>group.label)]) {
+  for (const label of ['Todas',...groups.map(group=>group.label)]) {
     const option=node('option',label);
-    option.value=label==='Todas as categorias'?'':label;
+    option.value=label==='Todas'?'':label;
     groupFilter.append(option);
   }
   function applyFilters(){shown=18;renderGallery();}
@@ -322,7 +319,7 @@
     }
 
     add.addEventListener('click',()=>{
-      addItems([item],null,size);
+      addItems([item],size);
       feedback.textContent=size ? size+' na seleção.' : 'Adicionado à seleção.';
       review.hidden=false;
     });
@@ -362,8 +359,6 @@
     if(trigger)showDetails(lookup(trigger.dataset.details));
     const stageTrigger=event.target.closest('[data-stage-product]');
     if(stageTrigger){event.preventDefault();goToItem(lookup(stageTrigger.dataset.stageProduct));}
-    const addTrigger=event.target.closest('[data-add-product]');
-    if(addTrigger)chooseOrAdd(lookup(addTrigger.dataset.addProduct),addTrigger);
     if(event.target.closest('[data-selection]')){updateBasket();selection.showModal();}
     if(event.target.closest('[data-order]'))$('delivery').showModal();
     event.target.closest('[data-close]')?.closest('dialog')?.close();
@@ -408,7 +403,7 @@
     }));
     if(!basket.size)$('selection-items').append(node('p','Ainda não juntaste produtos.'));
   }
-  function addItems(products, trigger, size) {
+  function addItems(products, size) {
     const chosen=products.filter(Boolean).map(item=>lineFor(item,size)).filter(Boolean);
     if(!chosen.length)return;
     for(const line of chosen){
@@ -417,19 +412,9 @@
     }
     updateBasket();
     $('notice').textContent=chosen.map(line=>line.name).join(' e ')+' na seleção';
-    if(trigger?.classList.contains('quick-add')){
-      trigger.textContent='Adicionado';
-      if(trigger.feedback)clearTimeout(trigger.feedback);
-      trigger.feedback=setTimeout(()=>{trigger.textContent='Juntar';},1250);
-    }
     if(!reduced.matches)$('selection-count').animate([{scale:1.35},{scale:1}],{duration:280});
   }
-  function chooseOrAdd(item, trigger) {
-    if(!item)return;
-    if(hasSizes(item))showDetails(item);
-    else addItems([item],trigger);
-  }
-  $('add').addEventListener('click',()=>chooseOrAdd(selected));
+  $('add').addEventListener('click',()=>showDetails(selected));
 
   async function copy(value) {
     try{await navigator.clipboard.writeText(value);return true;}catch{return false;}
@@ -469,8 +454,8 @@
     $('pairing-tabs').append(button);
   });
   renderPairing(pairing);
-  $('pairing-add').addEventListener('click',event=>{
-    addItems(pairing.ids.map(lookup),event.currentTarget);
+  $('pairing-add').addEventListener('click',()=>{
+    addItems(pairing.ids.map(lookup));
     selection.showModal();
   });
   $('quick-order').addEventListener('click',event=>{

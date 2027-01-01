@@ -70,8 +70,7 @@
           <h3 id="product-title" aria-live="polite"></h3>
           <p id="product-desc"></p>
           <div class="price-line"><strong id="product-price"></strong><small id="product-price-source"></small></div>
-          <button type="button" class="add" id="add"><span id="add-label">Juntar à seleção</span></button>
-          <button type="button" class="quiet product-more" id="more" data-details="">Ver ficha</button>
+          <button type="button" class="add" id="add">Escolher</button>
         </div>
       </div>
       <nav class="strip" id="strip" aria-label="Produtos da categoria"></nav>
@@ -93,7 +92,7 @@
     </section>
     <section class="visual-menu" id="ementa" aria-labelledby="gallery-title" tabindex="-1">
       <div class="menu-lead"><h2 id="gallery-title">Ementa</h2><a class="quiet" href="#balcao">Voltar ao balcão</a></div>
-      <div class="gallery-controls"><label>Pesquisar <input id="query" type="search" placeholder="Nome ou ingrediente"></label><label>Categoria <select id="group-filter"></select></label></div>
+      <div class="gallery-controls"><label>Pesquisar <input id="query" type="search" placeholder="Ex. laranja"></label><label>Categoria <select id="group-filter"></select></label></div>
       <p id="matches" role="status"></p><div id="all-products"></div>
       <button id="show-more" type="button">Mostrar mais artigos</button>
     </section>
@@ -118,7 +117,7 @@
     </section>
   </main>
 
-  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>A minha seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><button type="button" class="dock-order" data-order>Pedir</button></aside>
+  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><button type="button" class="dock-order" data-order>Pedir</button></aside>
   <footer id="canais"><span>PLUGUZ LIVEON</span><nav aria-label="Canais de pedido"><a href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis">Glovo</a><a href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ">Uber Eats</a></nav></footer>
 
   <dialog id="delivery" aria-labelledby="delivery-title">

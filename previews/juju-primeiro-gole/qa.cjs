@@ -57,7 +57,7 @@ const server = http.createServer(async (req,res) => {
       await categories.getByRole('button',{name:'Sumos de assinatura',exact:true}).click();
       assert.equal(await page.locator('#strip button').count(),3);
       await categories.getByRole('button',{name:'Todas as bebidas',exact:true}).click();
-      await page.getByRole('button',{name:'Escolher tamanho',exact:true}).click();
+      await page.locator('#add').click();
       const juice=page.locator('#details');
       for(const size of [450,350]){
         await juice.getByRole('radio',{name:new RegExp(size+' ml')}).check();
@@ -86,8 +86,9 @@ const server = http.createServer(async (req,res) => {
         await page.mouse.up();
         assert.notEqual(await title.innerText(),'Chicken Teriyaki');
       }
-      await page.getByRole('button',{name:'Juntar à seleção'}).click();
-      await page.locator('#open-selection').click();
+      await page.locator('#add').click();
+      await page.locator('#details').getByRole('button',{name:'Juntar à seleção',exact:true}).click();
+      await page.locator('#details').getByRole('button',{name:'Ver seleção',exact:true}).click();
       await page.getByRole('button',{name:'Ver talão'}).click();
       assert(await page.locator('.juju-receipt').isVisible());
       assert.match(await page.locator('.lr-items').innerText(),/450 ml[\s\S]*6,50/);
@@ -112,11 +113,11 @@ const server = http.createServer(async (req,res) => {
       }
       await page.locator('#query').fill('affogato');
       assert.equal(await page.locator('.gallery-item').count(),1);
-      await page.getByRole('button',{name:'Juntar AFFOGATO à seleção'}).click();
-      const result=page.getByRole('button',{name:'Ver ficha de AFFOGATO'});
+      const result=page.getByRole('button',{name:'Escolher AFFOGATO'});
       await result.click();
       assert(await page.locator('#details').isVisible());
       assert.equal(await page.locator('#details-title').innerText(),'AFFOGATO');
+      await page.locator('#details').getByRole('button',{name:'Juntar à seleção',exact:true}).click();
       assert.match(await page.getByRole('link',{name:'Pedir no Uber Eats'}).getAttribute('href'),/ubereats\.com/);
       await page.getByRole('button',{name:'Fechar ficha'}).click();
       assert(await result.evaluate(el=>document.activeElement===el));
