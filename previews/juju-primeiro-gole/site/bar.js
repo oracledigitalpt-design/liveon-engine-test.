@@ -187,8 +187,8 @@
       const open=node('button','','gallery-item');
       open.type='button';
       open.append(image(item,'',true),node('strong',item.name),node('span',money.format(price(item)/100)));
-      open.setAttribute('aria-label','Ver '+item.name+' no balcão');
-      open.dataset.stageProduct=item.id;
+      open.setAttribute('aria-label','Ver ficha de '+item.name);
+      open.dataset.details=item.id;
       const add=node('button','+','quick-add');
       add.type='button';
       add.dataset.addProduct=item.id;
@@ -261,8 +261,10 @@
         field.select();
       }
     });
+    const actions=node('div','','details-actions');
+    actions.append(link(viaUber?'Pedir no Uber Eats':'Pedir na Glovo',viaUber?uber:glovo,'add'),add);
     body.append(node('p',money.format(item.price/100)+' · Entrega '+(viaUber?'Uber Eats':'Glovo')),
-      link(viaUber?'Pedir no Uber Eats':'Pedir na Glovo',viaUber?uber:glovo,'add'),add,share,feedback);
+      actions,share,feedback);
     details.showModal();
   }
   document.addEventListener('click',event=>{
@@ -292,8 +294,9 @@
     const count=[...basket.values()].reduce((sum,entry)=>sum+entry.quantity,0);
     $('selection-count').textContent=count;
     $('dock-count').textContent=count;
-    $('copy-selection').disabled=!basket.size;
-    $('receipt').disabled=!basket.size;
+    $('selection-order').hidden=!count;
+    $('selection-tools').hidden=!count;
+    $('selection-browse').hidden=Boolean(count);
     $('selection-items').replaceChildren(...[...basket.values()].map(({item,quantity})=>{
       const row=node('div','','selection-line');
       const remove=node('button','Retirar 1');
@@ -319,6 +322,8 @@
       trigger.textContent='✓';
       if(trigger.feedback)clearTimeout(trigger.feedback);
       trigger.feedback=setTimeout(()=>{trigger.textContent='+';},1000);
+    } else if (trigger && details.contains(trigger)) {
+      trigger.textContent='Juntar outra unidade';
     }
     if(!reduced.matches)$('selection-count').animate([{scale:1.35},{scale:1}],{duration:280});
   }

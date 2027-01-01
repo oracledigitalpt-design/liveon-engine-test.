@@ -142,3 +142,66 @@ main{overflow-x:clip}
   .montra-cup,.montra-fruit,.montra-art::before{animation:none!important}
   #montra-pause{display:none}
 }
+
+#show-more{
+  display:block;margin:28px auto 0;padding:10px 24px;min-height:44px;
+  border:1px solid #71465d5c;border-radius:100px;font-weight:720
+}
+#show-more:hover{background:#f4e3e3}
+
+.visit{
+  --visit-night:#2b0d27;--visit-zest:#e5f290;
+  display:grid;grid-template:"heading visual" auto "info visual" auto / minmax(0,1.05fr) minmax(0,1fr);
+  align-content:center;align-items:end;column-gap:4%;padding:clamp(44px,7vw,112px) var(--edge);
+  overflow:hidden;isolation:isolate;color:#fff4df;
+  background:radial-gradient(ellipse at 82% 45%,#57314b 0,transparent 58%),var(--visit-night)
+}
+.visit-heading{grid-area:heading;position:relative;z-index:1}
+.visit-heading p{margin-bottom:20px;font-size:.81rem;font-weight:700;color:#e5c4db}
+.visit-heading h2{font-size:clamp(4.6rem,9.3vw,10rem);line-height:.84}
+.visit-heading em{color:var(--visit-zest)}
+.visit-visual{
+  grid-area:visual;position:relative;isolation:isolate;align-self:center;aspect-ratio:1.04;
+  width:100%;margin:0
+}
+.visit-visual::before{
+  content:"";position:absolute;inset:5% 1% 7% 7%;border-radius:50%;
+  background:radial-gradient(ellipse at 45% 28%,#ebf3ab 0%,#bbd260 48%,#688e2d 93%);
+  box-shadow:0 10px 80px #2b0d274d
+}
+.visit-visual img{position:absolute;height:auto;object-fit:contain;filter:drop-shadow(10px 18px 13px #200f2060)}
+.visit-visual .visit-cup{inset:-1% 15% auto 13%;width:72%;height:94%;transform:rotate(-12deg)}
+.visit-visual .visit-kiwi{width:39%;right:-1%;bottom:3%;transform:rotate(11deg)}
+.visit-visual .visit-ice{width:23%;left:0;top:17%;transform:rotate(-19deg)}
+.visit-visual figcaption{position:absolute;right:3%;bottom:-1%;font-size:.68rem;color:#ffe9cf}
+.visit-info{grid-area:info;align-self:start;margin-top:30px}
+.visit-info address{font-size:clamp(1rem,1.5vw,1.25rem);font-weight:730;font-style:normal}
+.visit-info address span{display:block;color:#e5c4db;font-size:.85em;font-weight:480}
+.visit-actions{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:14px}
+.visit-route.add{min-height:48px;padding-inline:24px;border-radius:100px;background:var(--visit-zest);color:#2c142a}
+.visit-route:hover{background:#f2fac0}
+.visit-hours{font-size:.82rem;color:#e5c4db}
+#canais{background:#250b22;color:#e7ccdd;padding-block:12px}
+#canais nav a{display:inline-flex;align-items:center;min-height:44px}
+.details-actions,.delivery-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.details-actions .add,.delivery-links .add,#selection-browse{border-radius:100px}
+#selection-order p{margin-bottom:10px;font-size:.85rem}
+#selection-tools{margin-top:12px}
+.commerce-dock .dock-order{
+  min-height:40px;padding-inline:clamp(10px,4vw,25px);border-radius:100px;
+  background:#e5f290;color:#35102e
+}
+@media(max-width:720px){
+  .visit{
+    grid-template:"heading" auto "visual" auto "info" auto / minmax(0,1fr);
+    padding-block:34px 32px;background:radial-gradient(ellipse at 73% 49%,#57314b 0,transparent 58%),var(--visit-night)
+  }
+  .visit-heading h2{font-size:clamp(3.75rem,13.7vw,6.6rem)}
+  .visit-heading p{margin-bottom:15px}
+  .visit-visual{justify-self:end;width:min(100%,360px);height:clamp(218px,66vw,318px);margin-top:12px}
+  .visit-visual::before{inset:3% 6% 6% 19%}
+  .visit-visual .visit-cup{left:21%}
+  .visit-visual .visit-ice{left:10%}
+  .visit-info{margin-top:15px}
+  .visit-actions{gap:2px 14px}
+}

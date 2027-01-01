@@ -95,20 +95,31 @@
       <div class="menu-lead"><div><p class="product-category">JUJU · Saldanha</p><h2 id="gallery-title">A ementa <em>inteira.</em></h2></div><a class="quiet" href="#balcao">Voltar ao balcão</a></div>
       <div class="gallery-controls"><label>Pesquisar <input id="query" type="search" placeholder="Nome ou ingrediente"></label><label>Categoria <select id="group-filter"></select></label></div>
       <p id="matches" role="status"></p><div id="all-products"></div>
-      <button id="show-more" class="quiet" type="button">Mostrar mais artigos</button>
+      <button id="show-more" type="button">Mostrar mais artigos</button>
     </section>
     <section class="visit" id="visita" aria-labelledby="visit-title">
-      <div class="visit-images"><img src="media/balcao-juju.webp" alt="Logótipo no interior da JUJU" loading="lazy" width="230" height="304"><img src="media/balcao-produtos.webp" alt="Copos e fruta no balcão da JUJU" loading="lazy" width="230" height="305"></div>
-      <div class="visit-copy"><h2 id="visit-title">Vem à <em>JUJU.</em></h2>
-        <p>Av. Duque de Ávila 40A<br>1050-083 Lisboa</p>
-        <a class="add" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Duque+de+%C3%81vila+40A%2C+1050-083+Lisboa">Como chegar</a>
-        <a class="quiet" href="https://www.instagram.com/jujuthejuicebar/">Horário no Instagram</a>
+      <div class="visit-heading">
+        <p>JUJU Juice Bar · Lisboa</p>
+        <h2 id="visit-title">Até já,<br><em>Saldanha.</em></h2>
+      </div>
+      <figure class="visit-visual">
+        <img class="visit-cup" src="media/alpha/green-please.webp" alt="" loading="lazy" decoding="async">
+        <img class="visit-kiwi" src="media/alpha/kiwi.webp" alt="" loading="lazy" decoding="async">
+        <img class="visit-ice" src="media/alpha/ice.webp" alt="" loading="lazy" decoding="async">
+        <figcaption>Green, Please! · Imagem ilustrativa</figcaption>
+      </figure>
+      <div class="visit-info">
+        <address>Av. Duque de Ávila 40A<span>1050-083 Lisboa</span></address>
+        <div class="visit-actions">
+          <a class="add visit-route" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Duque+de+%C3%81vila+40A%2C+1050-083+Lisboa">Como chegar</a>
+          <a class="quiet visit-hours" href="https://www.instagram.com/jujuthejuicebar/">Horário no Instagram</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>A minha seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><button type="button" data-order>Pedir</button></aside>
-  <footer id="canais"><span>Demonstração PLUGUZ LIVEON</span><nav aria-label="Canais de pedido"><a href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis">Glovo</a><a href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ">Uber Eats</a></nav></footer>
+  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>A minha seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><button type="button" class="dock-order" data-order>Pedir</button></aside>
+  <footer id="canais"><span>PLUGUZ LIVEON</span><nav aria-label="Canais de pedido"><a href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis">Glovo</a><a href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ">Uber Eats</a></nav></footer>
 
   <dialog id="delivery" aria-labelledby="delivery-title">
     <div class="modal-head"><h2 id="delivery-title">Pedir JUJU.</h2><button class="close" type="button" data-close aria-label="Fechar canais de pedido">×</button></div>
@@ -123,7 +134,15 @@
   <dialog id="selection" aria-labelledby="selection-title">
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
     <div id="selection-items"></div>
-    <div class="selection-actions"><button type="button" id="receipt" class="add">Ver talão</button><button type="button" id="copy-selection" class="quiet">Copiar seleção</button></div>
+    <div id="selection-order" hidden>
+      <p>Escolhe os artigos novamente na app de entrega.</p>
+      <div class="delivery-links">
+        <a class="add" href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Pedir na Glovo</a>
+        <a class="add" href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
+      </div>
+    </div>
+    <a id="selection-browse" data-close class="add" href="#ementa">Ver ementa</a>
+    <div class="selection-actions" id="selection-tools" hidden><button type="button" id="receipt" class="quiet">Ver talão</button><button type="button" id="copy-selection" class="quiet">Copiar seleção</button></div>
     <p id="copy-status" role="status"></p><textarea id="copy-fallback" aria-label="Texto da seleção" readonly hidden></textarea>
   </dialog>
 </body>

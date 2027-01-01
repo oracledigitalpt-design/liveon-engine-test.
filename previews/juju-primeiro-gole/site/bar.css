@@ -79,11 +79,6 @@ em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.085em}
 .strip img[data-framed=true]{mask-image:radial-gradient(ellipse,#000 47%,transparent 74%)}
 .counter-bottom{display:flex;justify-content:space-between;gap:18px;padding:6px 0}
 #selection-count{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--plum);color:var(--paper);font-size:.82rem;margin-left:10px}
-.visit{display:grid;grid-template-columns:1.25fr 1fr;background:#f0d7b6}
-.visit-images{display:grid;grid-template-columns:1fr 1fr;min-height:300px}
-.visit-images img{width:100%;height:100%;object-fit:cover}
-.visit-copy{display:grid;align-content:center;justify-items:start;gap:15px;padding:clamp(22px,6vw,96px)}
-.visit h2{font-size:clamp(3.2rem,7vw,8rem)}
 footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px var(--edge);background:var(--plum);color:var(--paper);font-size:.79rem}
 dialog{background:var(--paper);color:var(--ink);border:0;padding:clamp(18px,4vw,40px);width:min(720px,calc(100% - 24px));max-height:91dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#260c22aa}
@@ -138,8 +133,6 @@ html:has(dialog[open]){overflow:hidden}
   .product-side h3{font-size:clamp(2.3rem,11vw,4.4rem)}
   .counter-top .quiet{font-size:.83rem;text-align:right}
   .counter-bottom{gap:7px;font-size:.84rem}
-  .visit{grid-template-columns:1fr}
-  .visit-images{height:40svh;min-height:230px}
 }
 @media(max-width:360px){.product-side #add{gap:6px}.counter-top h2{font-size:1.85rem}}
 @media(prefers-reduced-motion:reduce){
