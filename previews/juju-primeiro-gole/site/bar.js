@@ -223,8 +223,7 @@
     const term = query.value.trim();
     const found = LiveonCatalogue.filterList(items.map(item=>({...item,category:item.group.label})),
       groupFilter.value || 'Todos',term);
-    $('matches').textContent=found.length+' '+(found.length===1?'artigo':'artigos')
-      +(found.length>shown?' · '+shown+' visíveis':'');
+    $('matches').textContent=found.length+' '+(found.length===1?'artigo':'artigos');
     $('show-more').hidden=found.length<=shown;
     $('all-products').replaceChildren(...found.slice(0,shown).map(item=>{
       const card=node('article','','menu-item');
@@ -277,15 +276,17 @@
   function showDetails(item) {
     if(!item) return;
     $('details-title').textContent=item.name;
+    $('details-category').textContent=item.group.label;
+    details.style.setProperty('--product-tint',item.group.tint);
     const body=$('details-body');
-    const artwork=node('figure','','details-art');
-    artwork.append(image(item,''));
+    const artwork=$('details-art');
+    artwork.replaceChildren(image(item,''));
     if(illustrative.has(item.id) || item.illustrative) artwork.append(node('figcaption','Imagem ilustrativa'));
-    body.replaceChildren(artwork);
-    if(item.desc)body.append(node('p',item.desc));
+    body.replaceChildren();
+    if(item.desc)body.append(node('p',item.desc,'detail-description'));
 
     let size = item.counter?.[0]?.size;
-    const add=node('button','Juntar à seleção','add');
+    const add=node('button','Juntar à seleção',size ? 'add' : 'quiet');
     add.type='button';
     const review=node('button','Ver seleção','quiet');
     review.type='button';
@@ -327,13 +328,12 @@
     });
     const actions=node('div','','details-actions');
     actions.append(add,review);
-    body.append(actions,feedback);
 
     const channel=item.channel==='Uber Eats' ? 'Uber Eats' : 'Glovo';
     const delivery=node('div','','detail-delivery');
     delivery.append(
-      link(channel==='Uber Eats' ? 'Pedir no Uber Eats' : 'Pedir na Glovo',channel==='Uber Eats' ? uber : glovo,'quiet'),
-      node('span',money.format(item.price/100)+' · Entrega')
+      node('span',money.format(item.price/100)+' · Entrega'),
+      link(channel==='Uber Eats' ? 'Pedir no Uber Eats' : 'Pedir na Glovo',channel==='Uber Eats' ? uber : glovo,size ? 'quiet' : 'add')
     );
     const share=node('button','Copiar ligação','quiet detail-share');
     share.type='button';
@@ -352,7 +352,9 @@
       share.replaceWith(field);
       field.select();
     });
-    body.append(delivery,share);
+    if(size)body.append(actions,feedback,delivery);
+    else body.append(delivery,actions,feedback);
+    body.append(share);
     details.showModal();
   }
   document.addEventListener('click',event=>{

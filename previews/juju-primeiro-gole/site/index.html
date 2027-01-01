@@ -85,7 +85,7 @@
     </section>
 
     <section class="pairings" aria-labelledby="pairing-title">
-      <div class="pairing-lead"><p class="product-category">Do espresso ao último gole</p><h2 id="pairing-title">O que <em>combina?</em></h2></div>
+      <div class="pairing-lead"><h2 id="pairing-title">O que <em>combina?</em></h2></div>
       <div class="pairing-body">
         <nav id="pairing-tabs" aria-label="Escolher uma combinação"></nav>
         <div class="pairing-art" id="pairing-art"></div>
@@ -93,7 +93,7 @@
       </div>
     </section>
     <section class="visual-menu" id="ementa" aria-labelledby="gallery-title" tabindex="-1">
-      <div class="menu-lead"><div><p class="product-category">JUJU · Saldanha</p><h2 id="gallery-title">A ementa <em>inteira.</em></h2></div><a class="quiet" href="#balcao">Voltar ao balcão</a></div>
+      <div class="menu-lead"><h2 id="gallery-title">Ementa</h2><a class="quiet" href="#balcao">Voltar ao balcão</a></div>
       <div class="gallery-controls"><label>Pesquisar <input id="query" type="search" placeholder="Nome ou ingrediente"></label><label>Categoria <select id="group-filter"></select></label></div>
       <p id="matches" role="status"></p><div id="all-products"></div>
       <button id="show-more" type="button">Mostrar mais artigos</button>
@@ -130,7 +130,14 @@
     </div>
   </dialog>
   <dialog id="details" aria-labelledby="details-title">
-    <div class="modal-head"><h2 id="details-title"></h2><button class="close" type="button" data-close aria-label="Fechar ficha">×</button></div><div id="details-body"></div>
+    <div class="detail-layout">
+      <header class="detail-hero">
+        <button class="close" type="button" data-close aria-label="Fechar ficha">×</button>
+        <div class="detail-identity"><p id="details-category"></p><h2 id="details-title"></h2></div>
+        <figure class="details-art" id="details-art"></figure>
+      </header>
+      <div id="details-body"></div>
+    </div>
   </dialog>
   <dialog id="selection" aria-labelledby="selection-title">
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
