@@ -7,7 +7,7 @@ dst.mkdir(parents=True,exist_ok=True)
 media=dst/'media';media.mkdir(exist_ok=True)
 rows=json.loads((src/'menu.json').read_text(encoding='utf-8'))
 assert len(rows)>=90 and len({p['id'] for p in rows})==len(rows)
-sources={'mcafe':root/'previews/m-cafe-rev03/site/media','lidia':root/'previews/lidia-picoas/site/media','brasita':root/'previews/brasita/catalog-assets','import':src/'imported'}
+sources={'beach':root/'previews/beach-pizza/refinamento/site/menu-media','mcafe':root/'previews/m-cafe-rev03/site/media','lidia':root/'previews/lidia-picoas/site/media','brasita':root/'previews/brasita/catalog-assets','import':src/'imported'}
 for p in rows:
     photo=p.pop('photo')
     if photo:
