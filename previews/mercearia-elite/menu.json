@@ -50,7 +50,7 @@
     "name": "Mousse de chocolate",
     "price": 450,
     "desc": "Dose individual.",
-    "photo": null,
+    "photo": "generated:mousse",
     "offer": false
   },
   {
@@ -86,7 +86,7 @@
     "name": "Fatia de pudim",
     "price": 410,
     "desc": "Pudim com caramelo.",
-    "photo": null,
+    "photo": "generated:pudim",
     "offer": false
   },
   {
@@ -113,7 +113,7 @@
     "name": "Cheesecake de frutos vermelhos",
     "price": 450,
     "desc": "Fatia individual.",
-    "photo": null,
+    "photo": "generated:cheesecake-fatia",
     "offer": false
   },
   {
@@ -266,7 +266,7 @@
     "name": "Quiche de legumes",
     "price": 440,
     "desc": "Fatia; sem acompanhamento.",
-    "photo": null,
+    "photo": "generated:quiche",
     "offer": false
   },
   {
@@ -383,7 +383,7 @@
     "name": "Tosta de pasta de atum",
     "price": 790,
     "desc": "Pasta de atum.",
-    "photo": null,
+    "photo": "generated:tosta-atum",
     "offer": false
   },
   {
@@ -410,7 +410,7 @@
     "name": "Arroz de pato",
     "price": 1700,
     "desc": "Arroz com pato e chouriço.",
-    "photo": "lidia:duck",
+    "photo": "generated:arroz-pato",
     "offer": false
   },
   {
@@ -419,7 +419,7 @@
     "name": "Bacalhau à Brás",
     "price": 1700,
     "desc": "Bacalhau, batata palha e ovo.",
-    "photo": null,
+    "photo": "generated:bac-bras",
     "offer": false
   },
   {
@@ -428,7 +428,7 @@
     "name": "Alheira frita",
     "price": 1590,
     "desc": "Com ovo estrelado e batatas fritas.",
-    "photo": null,
+    "photo": "generated:alheira",
     "offer": false
   },
   {
@@ -455,7 +455,7 @@
     "name": "Caril de frango",
     "price": 1590,
     "desc": "Frango em molho de caril.",
-    "photo": null,
+    "photo": "generated:caril-frango",
     "offer": false
   },
   {
