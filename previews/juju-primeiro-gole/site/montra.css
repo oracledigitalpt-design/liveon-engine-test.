@@ -199,9 +199,9 @@ main{overflow-x:clip}
 .visit-hours{font-size:.82rem;color:#e5c4db}
 #canais{background:#250b22;color:#e7ccdd;padding-block:12px}
 #canais nav a{display:inline-flex;align-items:center;min-height:44px}
-.details-actions,.delivery-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
-.details-actions .add,.delivery-links .add,#selection-browse{border-radius:100px}
-#selection-order p{margin-bottom:10px;font-size:.85rem}
+.details-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.details-actions .add,#selection-whatsapp,#selection-browse{border-radius:100px}
+#selection-order p{margin-top:8px;font-size:.85rem}
 #selection-tools{margin-top:12px}
 .commerce-dock .dock-order{
   min-height:44px;justify-self:end;width:min(100%,96px);border-radius:100px;
@@ -264,15 +264,8 @@ main{overflow-x:clip}
 .detail-size strong{grid-column:2}
 .detail-size:has(:checked){background:#ead2df;border-color:#94607d}
 .detail-size:has(:focus-visible){outline:2px solid currentColor;outline-offset:2px}
-.detail-single-size,.detail-notice,.detail-delivery{font-size:.82rem}
+.detail-single-size,.detail-notice{font-size:.82rem}
 .detail-notice:empty{display:none}
-.detail-delivery{
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;
-  border-top:1px solid #71465d3a
-}
-.detail-delivery a{min-height:44px;display:inline-flex;align-items:center;border-radius:100px}
-.detail-delivery:has(.add){border:0}
-.detail-delivery:has(.add) span{font-size:1rem;font-weight:720}
 @media(max-width:720px){
   #details{inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:91dvh;border-radius:24px 24px 0 0}
   .detail-layout{display:block}
@@ -330,8 +323,8 @@ dialog.juju-receipt{
 }
 .juju-receipt .lr-shell :focus-visible{outline-color:#fcdeb6}
 
-#delivery,#selection{border-radius:24px}
-#delivery .close,#selection .close{min-width:44px;min-height:44px;border-radius:50%;background:#ead9e0}
+#selection{border-radius:24px}
+#selection .close{min-width:44px;min-height:44px;border-radius:50%;background:#ead9e0}
 #open-selection{white-space:nowrap}
 #selection-count{margin-left:5px}
 @media(max-width:360px){

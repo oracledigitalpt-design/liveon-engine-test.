@@ -1,6 +1,6 @@
 # JUJU Juice Bar · Primeiro Gole
 
-Demonstração pública sem indexação para a unidade do Saldanha. A pasta `site/` é estática e pode ser servida diretamente. A versão publicada usa um site independente em Cloudflare. O código de catálogo e os padrões sensoriais partiram do LIVEON X, no commit `ff902fb5caac9bc72fb66dfa69532e4feb2f1fc5`. O fluxo comercial encaminha para a Glovo, Uber Eats ou visita ao balcão.
+Demonstração pública sem indexação para a unidade do Saldanha. A pasta `site/` é estática e pode ser servida diretamente. A versão publicada usa um site independente em Cloudflare. O código de catálogo e os padrões sensoriais partiram do LIVEON X, no commit `ff902fb5caac9bc72fb66dfa69532e4feb2f1fc5`. O fluxo atual abre o WhatsApp da JUJU no contacto público do Saldanha (+351 911 810 973), com os artigos, quantidades e tamanhos preenchidos para revisão e envio pelo cliente. Também inclui direções para visita ao balcão.
 
 ## Fontes e cobertura
 
@@ -46,3 +46,7 @@ Os 88 produtos têm representação individual sem fundo. A Galeria e o balcão 
 A composição de oito bebidas parte da abertura JUJU mais recente em `910dd797a1a39ce757831ff76211ced8ce8d3431`. `site/montra.js` gere o gesto, os botões e as teclas da abertura. `site/montra.css` controla a luz e composição. `site/bar.js` integra a carta, as combinações e o talão com os componentes LIVEON. A carta usa os mesmos 88 artigos e 16 categorias de `catalogue.js`.
 
 `ementa.html` aceita `?categoria=` e `?produto=`. A seleção fica na sessão e pode ser copiada. Os botões de pedido abrem os canais da unidade. Os produtos da seleção são escolhidos de novo no serviço de entrega. Os horários e preços de balcão indicados como pendentes acima continuam a precisar de confirmação.
+
+## Pedido direto
+
+O contacto +351 911 810 973 corresponde ao número público da unidade do Saldanha. A ligação click-to-chat foi verificada no endereço público do WhatsApp, sem envio de mensagens. A mensagem leva os artigos, quantidades e tamanhos. A loja confirma disponibilidade, preço e condições de recolha ou entrega. A montra e o talão apresentam valores de balcão apenas quando confirmados. Os dados das plataformas acima documentam a origem histórica do catálogo.

@@ -25,7 +25,7 @@
     <nav aria-label="Navegação principal">
       <a href="#visita">Visitar</a>
       <a href="#ementa">Ver ementa</a>
-      <a href="#canais" id="quick-order">Pedir</a>
+      <a href="https://wa.me/351911810973" data-order target="_blank" rel="noopener">Pedir</a>
     </nav>
   </header>
   <main id="inicio">
@@ -118,16 +118,15 @@
     </section>
   </main>
 
-  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><button type="button" class="dock-order" data-order>Pedir</button></aside>
-  <footer id="canais"><span>PLUGUZ LIVEON</span><nav aria-label="Canais de pedido"><a href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis">Glovo</a><a href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ">Uber Eats</a></nav></footer>
+  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><a class="dock-order" href="https://wa.me/351911810973" data-order target="_blank" rel="noopener">Pedir</a></aside>
+  <footer id="canais">
+    <span>PLUGUZ LIVEON</span>
+    <nav aria-label="Contacto da JUJU">
+      <a href="tel:+351911810973">Ligar</a>
+      <a href="https://wa.me/351911810973" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </footer>
 
-  <dialog id="delivery" aria-labelledby="delivery-title">
-    <div class="modal-head"><h2 id="delivery-title">Pedir JUJU.</h2><button class="close" type="button" data-close aria-label="Fechar canais de pedido">×</button></div>
-    <div class="delivery-links">
-      <a class="add" href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Pedir na Glovo</a>
-      <a class="add" href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
-    </div>
-  </dialog>
   <dialog id="details" aria-labelledby="details-title">
     <div class="detail-layout">
       <header class="detail-hero">
@@ -142,11 +141,8 @@
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
     <div id="selection-items"></div>
     <div id="selection-order" hidden>
-      <p>Escolhe os artigos novamente na app de entrega.</p>
-      <div class="delivery-links">
-        <a class="add" href="https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis" target="_blank" rel="noopener">Pedir na Glovo</a>
-        <a class="add" href="https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ" target="_blank" rel="noopener">Pedir no Uber Eats</a>
-      </div>
+      <a class="add" id="selection-whatsapp" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      <p>Confirma o preço e a disponibilidade com a JUJU.</p>
     </div>
     <a id="selection-browse" data-close class="add" href="#ementa">Ver ementa</a>
     <div class="selection-actions" id="selection-tools" hidden><button type="button" id="receipt" class="quiet">Ver talão</button><button type="button" id="copy-selection" class="quiet">Copiar seleção</button></div>

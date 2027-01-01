@@ -52,8 +52,20 @@
   const groupFilter = $('group-filter');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const money = new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
-  const glovo = 'https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis';
-  const uber = 'https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ';
+  const whatsapp = document.querySelector('[data-order]').getAttribute('href');
+  function requestText(lines) {
+    return [
+      'Olá, JUJU Saldanha! Gostaria de pedir:',
+      ...lines.map(({name,quantity})=>quantity+' × '+name),
+      '',
+      'Podem confirmar a disponibilidade e o preço? Obrigado!',
+    ].join('\n');
+  }
+  function whatsappLink(lines) {
+    const url=new URL(whatsapp);
+    url.searchParams.set('text',lines.length ? requestText(lines) : 'Olá, JUJU Saldanha! Gostaria de fazer um pedido.');
+    return url.href;
+  }
   let category = allDrinks;
   let selected = items[0];
   let gesture;
@@ -78,7 +90,7 @@
     return img;
   }
   function lookup(id) { return items.find(item => item.id === id); }
-  function price(item) { return item.counter ? item.counter[0].price : item.price; }
+  function price(item) { return item.counter?.[0]?.price ?? null; }
   function hasSizes(item) { return item.counter?.length > 1; }
   function lineFor(item, size) {
     const variant = size ? item.counter?.find(option => option.size === size) : item.counter?.[0];
@@ -86,11 +98,11 @@
     return {
       key:JSON.stringify([item.id,variant?.size]), item, size:variant?.size,
       name:variant ? item.name+' · '+variant.size : item.name,
-      unitCents:variant?.price ?? item.price,
+      unitCents:variant?.price ?? null,
     };
   }
   function source(item) {
-    if(!item.counter) return 'Entrega · '+(item.channel || 'Glovo');
+    if(!item.counter) return '';
     return item.counter.map(variant=>variant.size).join(' / ')+' · Balcão';
   }
   function neighbors() {
@@ -170,8 +182,10 @@
     $('product-category').textContent = item.group.label;
     $('product-title').textContent = item.name;
     $('product-desc').textContent = item.desc;
-    $('product-price').textContent = (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
+    $('product-price').textContent = price(item) === null
+      ? 'Preço a confirmar' : (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
     $('product-price-source').textContent = source(item);
+    $('product-price-source').hidden = !item.counter;
     $('scene-credit').hidden = !(illustrative.has(item.id) || item.illustrative);
     renderArt(item,dir);
   }
@@ -228,11 +242,13 @@
       const card=node('article','','menu-item');
       const open=node('button','','gallery-item');
       open.type='button';
-      const displayedPrice = (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
+      const displayedPrice = price(item) === null
+        ? 'Preço a confirmar' : (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
       open.append(
         image(item,'',true),node('strong',item.name),node('span',displayedPrice,'menu-item-price'),
-        node('span','Escolher','menu-item-action'),node('small',source(item))
+        node('span','Escolher','menu-item-action')
       );
+      if(item.counter)open.append(node('small',source(item)));
       open.setAttribute('aria-label','Escolher '+item.name);
       open.dataset.details=item.id;
       card.append(open);
@@ -283,7 +299,7 @@
     if(item.desc)body.append(node('p',item.desc,'detail-description'));
 
     let size = item.counter?.[0]?.size;
-    const add=node('button','Juntar à seleção',size ? 'add' : 'quiet');
+    const add=node('button','Juntar à seleção','add');
     add.type='button';
     const review=node('button','Ver seleção','quiet');
     review.type='button';
@@ -309,6 +325,7 @@
           size=variant.size;
           feedback.textContent='';
           review.hidden=true;
+          direct.href=whatsappLink([{...lineFor(item,size),quantity:1}]);
         });
         option.append(input,node('span',variant.size),node('strong',money.format(variant.price/100)));
         sizes.append(option);
@@ -326,12 +343,8 @@
     const actions=node('div','','details-actions');
     actions.append(add,review);
 
-    const channel=item.channel==='Uber Eats' ? 'Uber Eats' : 'Glovo';
-    const delivery=node('div','','detail-delivery');
-    delivery.append(
-      node('span',money.format(item.price/100)+' · Entrega'),
-      link(channel==='Uber Eats' ? 'Pedir no Uber Eats' : 'Pedir na Glovo',channel==='Uber Eats' ? uber : glovo,size ? 'quiet' : 'add')
-    );
+    const direct=link('Pedir este artigo no WhatsApp',whatsappLink([{...lineFor(item,size),quantity:1}]),'quiet');
+    if(!size)body.append(node('p','Preço a confirmar com a JUJU.','detail-single-size'));
     const share=node('button','Copiar ligação','quiet detail-share');
     share.type='button';
     share.setAttribute('aria-label','Copiar ligação do artigo');
@@ -349,9 +362,7 @@
       share.replaceWith(field);
       field.select();
     });
-    if(size)body.append(actions,feedback,delivery);
-    else body.append(delivery,actions,feedback);
-    body.append(share);
+    body.append(actions,feedback,direct,share);
     details.showModal();
   }
   document.addEventListener('click',event=>{
@@ -360,7 +371,10 @@
     const stageTrigger=event.target.closest('[data-stage-product]');
     if(stageTrigger){event.preventDefault();goToItem(lookup(stageTrigger.dataset.stageProduct));}
     if(event.target.closest('[data-selection]')){updateBasket();selection.showModal();}
-    if(event.target.closest('[data-order]'))$('delivery').showModal();
+    if(event.target.closest('[data-order]') && basket.size){
+      event.preventDefault();
+      selection.showModal();
+    }
     event.target.closest('[data-close]')?.closest('dialog')?.close();
   });
 
@@ -383,6 +397,9 @@
     $('selection-count').textContent=count;
     $('dock-count').textContent=count;
     $('selection-order').hidden=!count;
+    const messageLink=whatsappLink([...basket.values()]);
+    $('selection-whatsapp').href=messageLink;
+    document.querySelectorAll('[data-order]').forEach(anchor=>anchor.href=messageLink);
     $('selection-tools').hidden=!count;
     $('selection-browse').hidden=Boolean(count);
     $('selection-items').replaceChildren(...[...basket.values()].map(line=>{
@@ -397,7 +414,7 @@
         updateBasket();
       });
       const description=node('span',name);
-      if(line.size)description.append(node('small',money.format(line.unitCents/100)+' · Balcão','selection-unit'));
+      description.append(node('small',line.size ? money.format(line.unitCents/100)+' · Balcão' : 'Preço a confirmar','selection-unit'));
       row.append(description,node('strong','× '+quantity),remove);
       return row;
     }));
@@ -420,8 +437,7 @@
     try{await navigator.clipboard.writeText(value);return true;}catch{return false;}
   }
   $('copy-selection').addEventListener('click',async()=>{
-    const rows=[...basket.values()].map(({name,quantity})=>quantity+' × '+name);
-    const value=['JUJU · Saldanha',...rows,'Av. Duque de Ávila 40A, Lisboa'].join('\n');
+    const value=requestText([...basket.values()]);
     const fallback=$('copy-fallback');
     fallback.hidden=await copy(value);
     $('copy-status').textContent=fallback.hidden?'Seleção copiada.':'Seleciona o texto para copiar.';
@@ -458,10 +474,6 @@
     addItems(pairing.ids.map(lookup));
     selection.showModal();
   });
-  $('quick-order').addEventListener('click',event=>{
-    event.preventDefault();
-    $('delivery').showModal();
-  });
   const receipt=LiveonReceipt.mount({
     brand:'JUJU Juice Bar', subtitle:'Saldanha · Lisboa', sound:false,
     onBack:()=>{ if(!selection.open)selection.showModal(); },
@@ -476,13 +488,15 @@
   brandMark.height=82;
   paper.querySelector('.lr-brand').replaceChildren(brandMark);
   paper.querySelector('.lr-heading').textContent='A tua seleção';
-  paper.querySelector('.lr-fiscal').textContent='Preços de referência · Sem valor fiscal';
+  paper.querySelector('.lr-fiscal').textContent='Confirma disponibilidade e preço com a JUJU.';
   const channels=node('div','','lr-links');
-  channels.append(link('Pedir na Glovo',glovo),link('Pedir no Uber Eats',uber));
+  const receiptWhatsApp=link('Pedir no WhatsApp',whatsappLink([]));
+  channels.append(receiptWhatsApp);
   paper.querySelector('.lr-shell').append(channels);
   $('receipt').addEventListener('click',()=>{
     if(!basket.size)return;
     selection.close();
+    receiptWhatsApp.href=whatsappLink([...basket.values()]);
     receipt.open({items:[...basket.values()].map(({name,quantity,unitCents})=>({name,quantity,unitCents}))});
   });
 
