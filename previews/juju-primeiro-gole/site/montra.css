@@ -15,10 +15,46 @@ main{overflow-x:clip}
 .montra-fruit.fruit-2{right:4%;bottom:1%;--rotation:24deg;height:26%}
 .montra-fruit.fruit-3{left:4%;top:14%;--rotation:-15deg;height:21%}
 .montra-art[data-single=true] .fruit-1{top:12%;bottom:auto;right:9%}
-.montra[data-playing] .montra-cup{animation:montra-float 5.2s ease-in-out infinite alternate;animation-delay:calc(var(--depth)*-.31s)}
-.montra[data-playing] .montra-fruit{animation:montra-fruit 5.6s ease-in-out infinite alternate;animation-delay:-.8s}
-@keyframes montra-float{from{transform:translate(-50%,-49%) rotate(var(--angle)) scale(var(--scale))}to{transform:translate(-50%,-52%) rotate(calc(var(--angle) + 2deg)) scale(var(--scale))}}
-@keyframes montra-fruit{from{transform:translateY(0) rotate(var(--rotation))}to{transform:translateY(-13px) rotate(calc(var(--rotation) + 6deg))}}
+/* Keep the photographic layers independent so motion only needs compositing. */
+.montra-cup,.montra-fruit,.montra-art::before{animation-play-state:paused}
+.montra-art::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 53% 55%,var(--accent),transparent 58%);
+  opacity:0;animation:montra-light 5.2s ease-in-out infinite alternate paused
+}
+.montra-cup{
+  animation:montra-cup-drift var(--tempo) ease-in-out infinite alternate paused;
+  animation-delay:var(--phase)
+}
+.montra-art[data-single=false] .montra-cup{
+  animation:montra-unfold .94s cubic-bezier(.15,.72,.26,1) var(--unfold-delay) backwards paused,
+    montra-cup-drift var(--tempo) ease-in-out calc(.94s + var(--unfold-delay)) infinite alternate paused
+}
+.montra-fruit{
+  --fruit-x:-9px;--fruit-y:-21px;--fruit-turn:13deg;
+  transform:rotate(var(--rotation));animation:montra-ingredient 2.85s ease-in-out infinite alternate paused
+}
+.montra-fruit.fruit-1{--fruit-x:15px;--fruit-y:-17px;--fruit-turn:-15deg;animation-delay:-1.6s}
+.montra-fruit.fruit-2{--fruit-x:-14px;--fruit-y:-27px;--fruit-turn:18deg;animation-delay:-.34s}
+.montra-fruit.fruit-3{--fruit-x:17px;--fruit-y:-29px;--fruit-turn:24deg;animation-delay:-1.08s}
+.montra[data-playing]:not([data-motion-paused]) .montra-cup,
+.montra[data-playing]:not([data-motion-paused]) .montra-fruit,
+.montra[data-playing]:not([data-motion-paused]) .montra-art::before{animation-play-state:running}
+@keyframes montra-unfold{
+  from{transform:translate(calc(-50% - var(--x)*.58),-43%) rotate(calc(var(--angle)*.42)) scale(calc(var(--scale)*.84))}
+  to{transform:translate(-50%,-50%) rotate(var(--angle)) scale(var(--scale))}
+}
+@keyframes montra-cup-drift{
+  from{transform:translate(-50%,-50%) rotate(var(--angle)) scale(var(--scale))}
+  to{transform:translate(calc(-50% + var(--drift-x)),calc(-50% - var(--drift-y))) rotate(calc(var(--angle) + var(--tilt))) scale(calc(var(--scale)*1.025))}
+}
+@keyframes montra-ingredient{
+  from{transform:translate(0,0) rotate(var(--rotation))}
+  to{transform:translate(var(--fruit-x),var(--fruit-y)) rotate(calc(var(--rotation) + var(--fruit-turn)))}
+}
+@keyframes montra-light{
+  to{opacity:.13;transform:translate(2%,-4%) scale(1.09)}
+}
 .montra .film-title{z-index:2;pointer-events:none}
 .montra .film-title h1{font-size:clamp(5rem,10vw,11rem);line-height:.81;text-shadow:0 6px 26px #24061964}
 .montra .film-title em{color:var(--accent)}
@@ -26,9 +62,16 @@ main{overflow-x:clip}
 .montra .film-label,.montra .film-caption{z-index:2}
 .montra-controls{position:absolute;z-index:2;bottom:30px;left:var(--edge);display:grid;gap:2px}
 .montra-controls nav{display:flex;align-items:center}
-.montra-controls button{display:grid;place-items:center;width:27px;height:40px;padding:0;min-width:0}
-.montra-controls button::after{content:"";width:6px;height:6px;border-radius:50%;background:#ffe5d397}
-.montra-controls button[aria-current=true]::after{background:var(--accent);box-shadow:0 0 0 3px #ffd9bf50}
+#montra-pages button{display:grid;place-items:center;width:27px;height:40px;padding:0;min-width:0}
+#montra-pages button::after{content:"";width:6px;height:6px;border-radius:50%;background:#ffe5d397}
+#montra-pages button[aria-current=true]::after{background:var(--accent);box-shadow:0 0 0 3px #ffd9bf50}
+#montra-pause{
+  position:absolute;bottom:15px;left:100%;width:44px;height:44px;
+  display:grid;place-items:center;padding:0;color:#ffe1cf
+}
+#montra-pause[hidden]{display:none}
+#montra-pause::after{content:"";height:11px;width:3px;border-inline:2px solid currentColor;box-sizing:content-box}
+#montra-pause[aria-pressed=true]::after{height:0;width:0;border:6px solid transparent;border-left:9px solid currentColor;margin-left:6px}
 .montra-controls span{font-size:.77rem;color:#ffe1cf}
 
 .pairings{overflow:hidden;background:#572440;color:#fff0d9;padding:clamp(32px,6.6vw,104px) var(--edge)}
@@ -79,7 +122,7 @@ main{overflow-x:clip}
   .montra .film-label{bottom:22px}
   .montra .film-label .quiet{min-height:26px}
   .montra-controls{bottom:72px}
-  .montra-controls button{width:24px;height:37px}
+  #montra-pages button{width:24px;height:37px}
   .montra .film-caption{bottom:5px}
   .pairing-body{grid-template-columns:minmax(0,1fr)}
   .pairing-art{min-height:0;aspect-ratio:1.6}
@@ -95,4 +138,7 @@ main{overflow-x:clip}
   .montra .film-title{bottom:119px}
   .montra-stage{inset:10% 0 43%}
 }
-@media(prefers-reduced-motion:reduce){.montra-cup,.montra-fruit{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .montra-cup,.montra-fruit,.montra-art::before{animation:none!important}
+  #montra-pause{display:none}
+}

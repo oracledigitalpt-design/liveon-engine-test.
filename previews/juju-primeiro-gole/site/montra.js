@@ -6,6 +6,7 @@
   const canvas = document.getElementById('rev06-stage');
   const art = document.getElementById('montra-art');
   const pages = document.getElementById('montra-pages');
+  const pause = document.getElementById('montra-pause');
   const product = document.getElementById('montra-product');
   const description = document.getElementById('montra-ingredients');
   const heading = document.getElementById('film-title');
@@ -41,12 +42,20 @@
     image.src = 'media/alpha/'+id+'.webp';
     return image;
   }
-  function cup(id,x,y,scale,angle,depth) {
+  function cup(id,x,y,scale,angle,depth,order=0) {
     const image=asset(id,'montra-cup');
-    image.style.cssText='--x:'+x+'%;--y:'+y+'%;--scale:'+scale+';--angle:'+angle+'deg;--depth:'+depth;
+    const drift = x < 0 ? -1 : 1;
+    const distance = Math.min(24, Math.round(Math.abs(x)*.48)+5);
+    image.style.cssText = [
+      '--x:'+x+'%', '--y:'+y+'%', '--scale:'+scale, '--angle:'+angle+'deg', '--depth:'+depth,
+      '--drift-x:'+distance*drift+'px', '--drift-y:'+(12+order%3*7)+'px',
+      '--tilt:'+(x === 0 ? 2 : drift*5)+'deg',
+      '--tempo:'+(2.05+order%4*.28)+'s', '--phase:'+(-order*.21)+'s',
+      '--unfold-delay:'+Math.abs(order-4)*55+'ms',
+    ].join(';');
     return image;
   }
-  const ensemble=composition.map(args=>cup(...args));
+  const ensemble=composition.map((args,index)=>cup(...args,index));
   const shared=ingredients.map((id,i)=>asset(id,'montra-fruit fruit-'+i));
 
   function render(index,dir=0) {
@@ -70,14 +79,14 @@
     cta.dataset.stageProduct=item.id;
     pages.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-current',String(i===active)));
     pose(0,0);
-    if(dir && !reduced.matches){
+    if(dir && !reduced.matches && !opening.hasAttribute('data-motion-paused')){
       art.getAnimations().filter(a=>!a.id).forEach(a=>a.cancel());
       art.animate([{opacity:.35,translate:(dir*36)+'px 5px'},{opacity:1,translate:'0px 0px'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'});
     }
   }
 
   function pose(dx,dy) {
-    if(reduced.matches)return;
+    if(reduced.matches || opening.hasAttribute('data-motion-paused'))return;
     motion=[dx,dy];
     if(frame)return;
     frame=requestAnimationFrame(()=>{
@@ -93,6 +102,16 @@
     button.setAttribute('aria-label',name);
     button.addEventListener('click',()=>render(index,index>=active?1:-1));
     pages.append(button);
+  });
+  pause.hidden = false;
+  pause.addEventListener('click', () => {
+    const paused = opening.toggleAttribute('data-motion-paused');
+    pause.setAttribute('aria-pressed', String(paused));
+    if (paused) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      art.style.removeProperty('transform');
+    }
   });
   const visibility=new IntersectionObserver(([entry])=>opening.toggleAttribute('data-playing',entry.isIntersecting),{threshold:.12});
   visibility.observe(opening);
