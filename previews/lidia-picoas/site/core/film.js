@@ -6,7 +6,38 @@ const qs = (node, query) => [...node.querySelectorAll(query)];
 export function mountFilm() {
   const film = document.querySelector('.film');
   const stage = film.querySelector('.film-stage');
-  const rooms = qs(stage, '.room');
+  const photograph = stage.querySelector('#room-photograph');
+  const media = matchMedia('(max-width: 700px)');
+  const photos = [
+    {desktop:'jardim.webp',mobile:'jardim-mobile.webp',alt:'Jardim interior do Lídia'},
+    {desktop:'sala.webp',mobile:'sala.webp',alt:'Sala do Lídia'},
+    {desktop:'esplanada.webp',mobile:'esplanada.webp',alt:'Esplanada do Lídia'}
+  ];
+  const photoURL = index => new URL('../media/'+photos[index][media.matches?'mobile':'desktop']+'?v=023',import.meta.url).href;
+  const preloaded = new Map();
+  function preload(index) {
+    const url=photoURL(index);
+    if(!preloaded.has(url)) {
+      const img=new Image();
+      img.src=url;
+      preloaded.set(url,img);
+    }
+    return preloaded.get(url);
+  }
+  let photoRequest=0;
+  function showPhoto(index) {
+    const token=++photoRequest;
+    const candidate=preload(index);
+    const apply=()=>{
+      if(token!==photoRequest || !candidate.naturalWidth)return;
+      photograph.src=candidate.src;
+      photograph.alt=photos[index].alt;
+      photograph.dataset.scene=String(index);
+    };
+    if(candidate.complete && candidate.naturalWidth)apply();
+    else candidate.addEventListener('load',apply,{once:true});
+  }
+  photos.forEach((_,i)=>preload(i));
   const plates = qs(stage, '.plate');
   const garnishes = qs(stage, '.garnish');
   const captions = qs(stage, '[data-copy]');
@@ -39,6 +70,7 @@ export function mountFilm() {
     if (index===active) return;
     active=index;
     stage.dataset.beat=String(index);
+    showPhoto(index);
     captions.forEach((element,i) => element.hidden=i!==index);
     choices.forEach((element,i)=>element.setAttribute('aria-pressed',String(i===index)));
   }
@@ -60,11 +92,6 @@ export function mountFilm() {
     stage.style.setProperty('--y',y+'px');
     stage.style.setProperty('--p',p);
     const opacity=index=>index===from ? 1-t : index===from+1 ? t : 0;
-    // Keep an opaque base during a crossfade, rather than fading both photos into the stage background.
-    rooms.forEach((room,i)=>{
-      room.style.zIndex=String(i===from+1?2:i===from?1:0);
-      room.style.opacity=String(i===from?1:i===from+1?t:0);
-    });
     plates.forEach((plate,i)=>{
       const alpha=opacity(i);
       plate.style.opacity=alpha;
@@ -112,5 +139,7 @@ export function mountFilm() {
   document.addEventListener('visibilitychange',request);
   new ResizeObserver(layout).observe(stage);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;request();}).observe(film);
+  media.addEventListener('change',()=>showPhoto(active));
+  showPhoto(0);
   layout();
 }

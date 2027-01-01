@@ -1,7 +1,7 @@
-import { items, categories, venue } from './menu.js?v=2.2';
-import { mountFilm } from './core/film.js?v=2.2';
+import { items, categories, venue } from './menu.js?v=2.3';
+import { mountFilm } from './core/film-rev023.js';
 import { mountReceipt } from './core/receipt.js';
-import { mountReservation } from './core/reservation.js?v=2.2';
+import { mountReservation } from './core/reservation.js?v=2.3';
 
 const $ = query => document.querySelector(query);
 const menu = $('#menu-grid');
