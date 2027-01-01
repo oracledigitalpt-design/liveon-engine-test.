@@ -331,6 +331,7 @@ jobs:
         run: |
           mkdir -p dist/lidia-picoas
           cp -a previews/lidia-picoas/site/. dist/lidia-picoas/
+          python previews/lidia-picoas/clean-cutouts.py dist/lidia-picoas/media
           test -f dist/lidia-picoas/media/polvo-cinema.webp
           test -f dist/lidia-picoas/core/reservation.js
           test "$(find dist/lidia-picoas/media -name '*.webp' | wc -l)" -eq 55
