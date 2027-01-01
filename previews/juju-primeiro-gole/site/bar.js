@@ -96,7 +96,7 @@
     img.draggable = false;
     img.decoding = 'async';
     if (lazy) img.loading = 'lazy';
-    img.src = alpha(item.id);
+    img.src = alpha(item.alphaId || item.id);
     return img;
   }
   function lookup(id) { return items.find(item => item.id === id); }
@@ -156,7 +156,7 @@
     [...canvas.querySelectorAll('.peek')].forEach((peek,index)=>{
       const next = neighbors()[index];
       peek.hidden = category.items.length < 2;
-      if (next && !peek.hidden) peek.src = alpha(next.id);
+      if (next && !peek.hidden) peek.src = alpha(next.alphaId || next.id);
     });
   }
   function revealInStrip(container, element) {
@@ -559,7 +559,8 @@
 
   const params=new URLSearchParams(location.search);
   const group=counterGroups.find(entry=>entry.key===params.get('categoria'));
-  const directItem=lookup(params.get('produto'));
+  const directProduct=params.get('produto');
+  const directItem=lookup(directProduct==='pao-de-queijo-3unid' ? 'pao-de-queijo' : directProduct);
   if(directItem||group){
     const initialGroup = directItem?.group || group;
     show(directItem || firstProduct(initialGroup),0,initialGroup);

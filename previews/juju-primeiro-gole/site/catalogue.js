@@ -1026,13 +1026,22 @@ window.jujuCatalogue = [
     "name": "Bakery",
     "items": [
       {
-        "name": "Pão de queijo (3unid)",
+        "name": "Pão de queijo",
         "price": 540,
-        "desc": "3 unidades",
-        "id": "pao-de-queijo-3unid",
+        "desc": "Vendido à unidade.",
+        "id": "pao-de-queijo",
         "lead": false,
         "photo": "media/pao-de-queijo-3unid.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223543210504412.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223543210504412.jpg",
+        "alphaId": "pao-de-queijo-3unid",
+        "counter": [
+          {
+            "size": "1 unidade",
+            "price": 180
+          }
+        ],
+        "illustrative": true,
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9455/products/50346"
       },
       {
         "name": "Croissant de compota e manteiga",
@@ -1239,7 +1248,9 @@ window.jujuCatalogue = [
         "id": "cookie-de-aveia-chocolate-negro",
         "lead": false,
         "photo": "media/cookie-de-aveia-chocolate-negro.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429831/9c5cdd24-fb06-4e8b-b54e-ed0b12ea9963.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429831/9c5cdd24-fb06-4e8b-b54e-ed0b12ea9963.jpg",
+        "counterPrice": 250,
+        "counterSource": "Preço de balcão indicado na captura fornecida pelo utilizador"
       },
       {
         "name": "Cookie de Aveia Chocolate Branco",
@@ -1248,7 +1259,9 @@ window.jujuCatalogue = [
         "id": "cookie-de-aveia-chocolate-branco",
         "lead": false,
         "photo": "media/cookie-de-aveia-chocolate-branco.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429843/40f87b79-42dc-49c7-af58-98d1ae0463e1.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429843/40f87b79-42dc-49c7-af58-98d1ae0463e1.jpg",
+        "counterPrice": 250,
+        "counterSource": "Preço de balcão indicado na captura fornecida pelo utilizador"
       }
     ],
     "label": "Doces",

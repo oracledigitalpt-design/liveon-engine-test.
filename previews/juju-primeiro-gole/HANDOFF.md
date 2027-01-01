@@ -56,3 +56,7 @@ O contacto +351 911 810 973 corresponde ao número público da unidade do Saldan
 Consulta de 1 de janeiro de 2027 à carta oficial do Saldanha no DoleyApp. 81 dos 88 artigos têm correspondência de preço com a carta de balcão e guardam a ligação individual em `counterUrl`. O pão de queijo de três unidades, dois cookies e quatro chocolates quentes ficam a confirmar. Seis fichas de salada aceitam até três extras publicados. A Thai não tem extras confirmados. Os tamanhos maiores são vendidos apenas quando o respetivo preço foi confirmado. A seleção, o talão e o WhatsApp distinguem total estimado de subtotal confirmado quando há valores pendentes.
 
 Horário habitual de segunda a sábado, 08h00–19h30, conforme o perfil público da unidade no Google Maps e a captura do Instagram da JUJU. O horário de feriados pode variar.
+
+## Atualização de padaria e doces
+
+A ementa passa a apresentar 84 dos 88 artigos com preço de balcão. Os dois cookies custam 2,50 € cada, conforme os valores fornecidos na captura. O pão de queijo substitui a referência de três unidades pela venda à unidade por 1,80 €, conforme a carta oficial do balcão. Seleções antigas da embalagem anterior não são convertidas automaticamente. Pistachio, White Mocha Salted Caramel, Purple Pumpkin Spice e Classic continuam na categoria Chocolate quente com preço de balcão a confirmar.
