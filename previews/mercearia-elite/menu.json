@@ -221,7 +221,7 @@
     "name": "Menu do dia",
     "price": 1250,
     "desc": "Sopa ou sobremesa, prato principal e bebida. Almoço de segunda a sexta, exceto feriados.",
-    "photo": null,
+    "photo": "import:menu-dia",
     "offer": true
   },
   {
@@ -788,7 +788,7 @@
     "name": "Compal de laranja do Algarve",
     "price": 300,
     "desc": "Sumo de fruta.",
-    "photo": null,
+    "photo": "import:compal-laranja",
     "offer": false
   },
   {
