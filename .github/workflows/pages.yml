@@ -280,6 +280,8 @@ jobs:
           guard="""<script>(function(){const rev=REV;let busy=false;async function check(){if(busy)return;busy=true;try{const u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());const r=await fetch(u,{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.revision&&v.revision!==rev){const dest=new URL(location.href);dest.searchParams.set('v',v.revision);if(dest.href!==location.href)location.replace(dest.href);else location.reload()}}catch(e){}finally{busy=false}}addEventListener('pageshow',check);addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});check();setInterval(check,60000)})();</script>""".replace('REV',json.dumps(rev))
           f.write_text(h.replace('</head>',guard+'</head>',1))
           PY
+      - name: Publish independent Mercearia Elite catalog
+        run: python previews/mercearia-elite/package.py
       - name: Publish Gastrosse from LIVEON master
         run: |
           python - <<'PY'

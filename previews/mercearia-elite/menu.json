@@ -1,0 +1,848 @@
+[
+  {
+    "category": "Doçaria",
+    "id": "brownie",
+    "name": "Brownie de chocolate da casa",
+    "price": 480,
+    "desc": "Fatia de brownie de chocolate.",
+    "photo": "import:brownie",
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "bolo-dia",
+    "name": "Fatia de bolo do dia",
+    "price": 250,
+    "desc": "O sabor varia de dia para dia.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "arroz-doce",
+    "name": "Arroz doce individual",
+    "price": 450,
+    "desc": "Arroz doce com canela.",
+    "photo": "lidia:arroz-doce",
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "farofias",
+    "name": "Farófias",
+    "price": 480,
+    "desc": "Claras cozidas em leite, com canela.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "crumble",
+    "name": "Tarte crumble de maçã",
+    "price": 490,
+    "desc": "Fatia de tarte de maçã.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "mousse",
+    "name": "Mousse de chocolate",
+    "price": 450,
+    "desc": "Dose individual.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "muffin-maca",
+    "name": "Muffin de maçã e canela",
+    "price": 320,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "muffin-choc",
+    "name": "Muffin de chocolate",
+    "price": 320,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "scone",
+    "name": "Scone simples",
+    "price": 200,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "pudim",
+    "name": "Fatia de pudim",
+    "price": 410,
+    "desc": "Pudim com caramelo.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "muffin-frutos",
+    "name": "Muffin de frutos vermelhos",
+    "price": 320,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "bolo-mousse-fatia",
+    "name": "Fatia de bolo mousse de chocolate",
+    "price": 450,
+    "desc": "Fatia individual.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "cheesecake-fatia",
+    "name": "Cheesecake de frutos vermelhos",
+    "price": 450,
+    "desc": "Fatia individual.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "maracuja-fatia",
+    "name": "Tarte de maracujá",
+    "price": 450,
+    "desc": "Fatia individual.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "bolo-limao",
+    "name": "Bolo inglês de limão",
+    "price": 330,
+    "desc": "Fatia com glacé.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Doçaria",
+    "id": "bolo-cenoura",
+    "name": "Bolo inglês de cenoura",
+    "price": 330,
+    "desc": "Fatia com brigadeiro.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bolos inteiros",
+    "id": "baby-iogurte",
+    "name": "Bolo baby de iogurte",
+    "price": 900,
+    "desc": "Sabor do dia; confirma disponibilidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bolos inteiros",
+    "id": "cheesecake",
+    "name": "Cheesecake de frutos vermelhos inteiro",
+    "price": 3500,
+    "desc": "Bolo inteiro.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bolos inteiros",
+    "id": "bolo-mousse",
+    "name": "Bolo mousse de chocolate inteiro",
+    "price": 3500,
+    "desc": "Bolo inteiro.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bolos inteiros",
+    "id": "semifrio",
+    "name": "Semifrio de três chocolates",
+    "price": 3800,
+    "desc": "Bolo inteiro.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bolos inteiros",
+    "id": "farofias-bowl",
+    "name": "Farófias para partilhar",
+    "price": 850,
+    "desc": "Com leite-creme e canela; 2–3 pessoas.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pequeno-almoço",
+    "id": "ovos",
+    "name": "Ovos mexidos com pão torrado",
+    "price": 690,
+    "desc": "Ovos mexidos acompanhados de torradas.",
+    "photo": "import:eggs",
+    "offer": false
+  },
+  {
+    "category": "Pequeno-almoço",
+    "id": "iogurte",
+    "name": "Iogurte com granola e compota",
+    "price": 430,
+    "desc": "Compota de frutos vermelhos.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pequeno-almoço",
+    "id": "torrada",
+    "name": "Torrada com manteiga",
+    "price": 300,
+    "desc": "Pão torrado com manteiga.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Menu do dia",
+    "id": "menu-dia",
+    "name": "Menu do dia",
+    "price": 1250,
+    "desc": "Sopa ou sobremesa, prato principal e bebida. Almoço de segunda a sexta, exceto feriados.",
+    "photo": null,
+    "offer": true
+  },
+  {
+    "category": "Menu do dia",
+    "id": "sopa",
+    "name": "Sopa do dia",
+    "price": 340,
+    "desc": "Receita variável.",
+    "photo": "import:soup",
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "rissol",
+    "name": "Rissol de camarão",
+    "price": 220,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "farinheira",
+    "name": "Ovos com farinheira e pão torrado",
+    "price": 850,
+    "desc": "Ovos, farinheira e torradas.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "coxinha",
+    "name": "Coxinha de galinha",
+    "price": 220,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "quiche",
+    "name": "Quiche de legumes",
+    "price": 440,
+    "desc": "Fatia; sem acompanhamento.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "pao-alho",
+    "name": "Pão de alho",
+    "price": 350,
+    "desc": "Duas unidades.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "pastel-bac",
+    "name": "Pastel de bacalhau",
+    "price": 220,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "croquete",
+    "name": "Croquete de carne",
+    "price": 220,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "croquete-alheira",
+    "name": "Croquete de alheira e grão",
+    "price": 220,
+    "desc": "Unidade.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "choco",
+    "name": "Tiras de choco fritas",
+    "price": 980,
+    "desc": "Porção de choco frito.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "empada",
+    "name": "Empada de galinha caseira",
+    "price": 260,
+    "desc": "Unidade individual.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "empada-familiar",
+    "name": "Empada familiar de frango e milho",
+    "price": 1980,
+    "desc": "Para quatro pessoas; confirma recheio com a casa.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Salgados e entradas",
+    "id": "bola",
+    "name": "Bola de carnes frias",
+    "price": 1750,
+    "desc": "700 g.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Tostas XL",
+    "id": "tosta-mista",
+    "name": "Tosta mista",
+    "price": 690,
+    "desc": "Queijo e fiambre.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Tostas XL",
+    "id": "tosta-cabra",
+    "name": "Tosta de queijo de cabra",
+    "price": 960,
+    "desc": "Com mel e nozes.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Tostas XL",
+    "id": "tosta-frango",
+    "name": "Tosta de pasta de frango",
+    "price": 790,
+    "desc": "Pasta de frango.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Tostas XL",
+    "id": "tosta-mozarela",
+    "name": "Tosta de mozarela e tomate",
+    "price": 790,
+    "desc": "Mozarela e tomate.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Tostas XL",
+    "id": "tosta-atum",
+    "name": "Tosta de pasta de atum",
+    "price": 790,
+    "desc": "Pasta de atum.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Tostas XL",
+    "id": "tosta-queijo",
+    "name": "Tosta de queijo",
+    "price": 590,
+    "desc": "Queijo.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "rissois-arroz",
+    "name": "Rissóis de camarão com arroz",
+    "price": 1530,
+    "desc": "Com arroz branco.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "arroz-pato",
+    "name": "Arroz de pato",
+    "price": 1700,
+    "desc": "Arroz com pato e chouriço.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "bac-bras",
+    "name": "Bacalhau à Brás",
+    "price": 1700,
+    "desc": "Bacalhau, batata palha e ovo.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "alheira",
+    "name": "Alheira frita",
+    "price": 1590,
+    "desc": "Com ovo estrelado e batatas fritas.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "bac-natas",
+    "name": "Bacalhau com natas",
+    "price": 1700,
+    "desc": "Gratinado no forno.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "lasanha",
+    "name": "Lasanha de espinafres e requeijão",
+    "price": 1700,
+    "desc": "Massa gratinada com espinafres e requeijão.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "caril-frango",
+    "name": "Caril de frango",
+    "price": 1590,
+    "desc": "Frango em molho de caril.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "caril-gambas",
+    "name": "Caril de gambas",
+    "price": 1790,
+    "desc": "Gambas em molho de caril.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "prego",
+    "name": "Prego no pão com chips",
+    "price": 950,
+    "desc": "Prego no pão e batatas chips.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "hamb-simples",
+    "name": "Hambúrguer simples",
+    "price": 1490,
+    "desc": "Hambúrguer.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "hamb-elite",
+    "name": "Hambúrguer Elite",
+    "price": 1690,
+    "desc": "Especialidade da casa.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "hamb-prato",
+    "name": "Hambúrguer grelhado",
+    "price": 1490,
+    "desc": "Com arroz, feijão preto, farofa e batata frita.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "maminha",
+    "name": "Maminha grelhada",
+    "price": 1690,
+    "desc": "Com arroz, feijão preto, farofa e batata frita.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "bife-frango",
+    "name": "Bife de frango grelhado",
+    "price": 1590,
+    "desc": "Com arroz, feijão preto, farofa e batata frita.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "bife-vazia",
+    "name": "Bife da vazia grelhado",
+    "price": 1690,
+    "desc": "Com arroz, feijão preto, farofa e batata frita.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Pratos da casa",
+    "id": "bife-peru",
+    "name": "Bife de peru grelhado",
+    "price": 1590,
+    "desc": "Com arroz, feijão preto, farofa e batata frita.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Massas",
+    "id": "bolonhesa",
+    "name": "Esparguete à bolonhesa",
+    "price": 1290,
+    "desc": "Esparguete com molho à bolonhesa.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Massas",
+    "id": "carbonara",
+    "name": "Esparguete à carbonara",
+    "price": 1250,
+    "desc": "Esparguete à carbonara.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Massas",
+    "id": "penne",
+    "name": "Penne com frango, bacon, azeitonas e mozarela",
+    "price": 1200,
+    "desc": "Confirma os ingredientes com a casa; a descrição de delivery diverge.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Massas",
+    "id": "fusilli",
+    "name": "Fusilli com camarão",
+    "price": 1290,
+    "desc": "Ovo cozido, feta, ananás e pesto.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Saladas",
+    "id": "camponesa",
+    "name": "Salada camponesa",
+    "price": 1350,
+    "desc": "Alface, frango, mozarela e pesto.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Saladas",
+    "id": "pastor",
+    "name": "Salada pastor",
+    "price": 1320,
+    "desc": "Queijo de cabra, mel, nozes e maçã.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Saladas",
+    "id": "caprese",
+    "name": "Salada caprese",
+    "price": 1190,
+    "desc": "Tomate, mozarela e azeite de manjericão.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Saladas",
+    "id": "grega",
+    "name": "Salada grega",
+    "price": 1200,
+    "desc": "Alface, tomate, azeitonas, feta e vinagrete.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Crepes salgados",
+    "id": "crepe-camarao",
+    "name": "Crepe de camarão",
+    "price": 1240,
+    "desc": "Sem salada.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Crepes salgados",
+    "id": "crepe-frango",
+    "name": "Crepe de frango",
+    "price": 1040,
+    "desc": "Sem salada.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Crepes salgados",
+    "id": "crepe-misto",
+    "name": "Crepe misto",
+    "price": 870,
+    "desc": "Queijo e fiambre; sem salada.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Crepes salgados",
+    "id": "crepe-cogumelos",
+    "name": "Crepe de cogumelos",
+    "price": 1040,
+    "desc": "Sem salada.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Omeletes",
+    "id": "om-mista",
+    "name": "Omelete mista com arroz",
+    "price": 1040,
+    "desc": "Com arroz.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Omeletes",
+    "id": "om-frango",
+    "name": "Omelete de frango com arroz",
+    "price": 1140,
+    "desc": "Com arroz.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Omeletes",
+    "id": "om-simples",
+    "name": "Omelete simples com arroz",
+    "price": 940,
+    "desc": "Com arroz.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Omeletes",
+    "id": "om-cogumelos",
+    "name": "Omelete de cogumelos com arroz",
+    "price": 1140,
+    "desc": "Com arroz.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Omeletes",
+    "id": "om-camarao",
+    "name": "Omelete de camarão com arroz",
+    "price": 1240,
+    "desc": "Com arroz.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Acompanhamentos",
+    "id": "salada-mista",
+    "name": "Dose de salada mista",
+    "price": 290,
+    "desc": "Alface, tomate e cenoura.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Acompanhamentos",
+    "id": "batatas",
+    "name": "Batatas fritas caseiras",
+    "price": 450,
+    "desc": "Dose de batatas fritas.",
+    "photo": "brasita:batatas",
+    "offer": false
+  },
+  {
+    "category": "Acompanhamentos",
+    "id": "arroz",
+    "name": "Dose de arroz branco",
+    "price": 290,
+    "desc": "Arroz branco.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Acompanhamentos",
+    "id": "esparguete",
+    "name": "Dose de esparguete salteado",
+    "price": 390,
+    "desc": "Esparguete salteado.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Cafetaria",
+    "id": "expresso",
+    "name": "Café expresso",
+    "price": 180,
+    "desc": "Café curto.",
+    "photo": "mcafe:expresso",
+    "offer": false
+  },
+  {
+    "category": "Cafetaria",
+    "id": "galao",
+    "name": "Galão",
+    "price": 300,
+    "desc": "Café com leite.",
+    "photo": "import:galao",
+    "offer": false
+  },
+  {
+    "category": "Cafetaria",
+    "id": "leite-choc",
+    "name": "Leite com chocolate",
+    "price": 290,
+    "desc": "Bebida de leite e chocolate.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Cafetaria",
+    "id": "chocolate-quente",
+    "name": "Chocolate quente",
+    "price": 390,
+    "desc": "Bebida quente.",
+    "photo": "mcafe:hot-chocolate",
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "sumo",
+    "name": "Sumo do dia",
+    "price": 410,
+    "desc": "O sabor varia.",
+    "photo": "mcafe:sumo-dia",
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "compal-pessego",
+    "name": "Compal de pêssego",
+    "price": 290,
+    "desc": "Sumo de fruta.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "compal-laranja",
+    "name": "Compal de laranja do Algarve",
+    "price": 300,
+    "desc": "Sumo de fruta.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "compal-maracuja",
+    "name": "Compal de maracujá",
+    "price": 290,
+    "desc": "Sumo de fruta.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "compal-pera",
+    "name": "Compal de pera",
+    "price": 300,
+    "desc": "Sumo de fruta.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "compal-manga",
+    "name": "Compal de manga e laranja",
+    "price": 320,
+    "desc": "Sumo de fruta.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "compal-frutos",
+    "name": "Compal de frutos vermelhos",
+    "price": 300,
+    "desc": "Sumo de fruta.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "cola-zero",
+    "name": "Cola zero 330 ml",
+    "price": 320,
+    "desc": "Refrigerante.",
+    "photo": null,
+    "offer": false
+  },
+  {
+    "category": "Bebidas",
+    "id": "nestea",
+    "name": "Nestea limão 330 ml",
+    "price": 320,
+    "desc": "Chá frio de limão.",
+    "photo": null,
+    "offer": false
+  }
+]

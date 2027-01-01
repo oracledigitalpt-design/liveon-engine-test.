@@ -1,0 +1,73 @@
+from pathlib import Path
+import json,re,shutil,html,os,subprocess
+root=Path(__file__).resolve().parents[2]
+src=Path(__file__).parent
+dst=root/'dist/mercearia-elite'
+dst.mkdir(parents=True,exist_ok=True)
+media=dst/'media';media.mkdir(exist_ok=True)
+rows=json.loads((src/'menu.json').read_text(encoding='utf-8'))
+assert len(rows)>=90 and len({p['id'] for p in rows})==len(rows)
+sources={'mcafe':root/'previews/m-cafe-rev03/site/media','lidia':root/'previews/lidia-picoas/site/media','brasita':root/'previews/brasita/catalog-assets','import':src/'imported'}
+for p in rows:
+    photo=p.pop('photo')
+    if photo:
+        group,name=photo.split(':')
+        source=sources[group]/(name+'.webp')
+        assert source.is_file(),source
+        filename=p['id']+'.webp'
+        shutil.copy2(source,media/filename)
+        p['source']='media/'+filename
+        p['hasPhoto']=True
+    else:
+        p['source']='media/sem-fotografia.svg'
+        p['hasPhoto']=False
+    p['extra']=['',0]
+    p['desc']+= ' · Preço da casa (menu de almoço).' if p['offer'] else ' · Preço de referência Uber Eats.'
+assert all(isinstance(p['price'],int) and p['price']>0 for p in rows)
+(media/'sem-fotografia.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><g fill="none" stroke="#709b88" stroke-width="2"><circle cx="320" cy="214" r="118" stroke-dasharray="2 12"/><circle cx="320" cy="214" r="99"/></g><g fill="#203c35" font-family="Arial,sans-serif" text-anchor="middle" font-weight="800"><text x="320" y="205" font-size="29" letter-spacing="3">MERCEARIA</text><text x="320" y="253" font-size="68" letter-spacing="-2">ELITE</text><text x="320" y="363" font-size="15" font-weight="400" letter-spacing="1">FOTOGRAFIA A CONFIRMAR</text></g></svg>',encoding='utf-8')
+h=(root/'previews/liveon-generic/index.html').read_text(encoding='utf-8')
+def replace(old,new):
+    global h
+    assert old in h,old[:120]
+    h=h.replace(old,new,1)
+a=h.index('const ACERVO=')
+b=h.index('const PROFILES=',a)
+h=h[:a]+'const ACERVO='+json.dumps({'pastelaria':{'label':'Mercearia Elite','items':rows}},ensure_ascii=False)+';\n'+h[b:]
+replace("const requestedProfile=new URLSearchParams(location.search).get('nicho');","const requestedProfile='pastelaria';")
+a=h.index('const P=(ACERVO[')
+b=h.index('const picker=',a)
+h=h[:a]+'const P=ACERVO.pastelaria.items;\n'+h[b:]
+a=h.index("if(PROFILES[profileKey]){const back=")
+b=h.index("const root=",a)
+h=h[:a]+h[b:]
+h=h.replace('MARCA','MERCEARIA ELITE').replace('liveon-generic-','mercearia-elite-v1-')
+h=h.replace("document.title='LIVEON · '+profile[0]","document.title='Mercearia Elite — Catálogo'")
+h=h.replace('Liveon X — menu','Mercearia Elite — início').replace('· Seleção X','· São Pedro do Estoril').replace('Referência selecionada','Seleção').replace('Fotografia de produto · Catálogo demonstrativo','Imagem ilustrativa · Demonstração PLUGUZ')
+replace('cp.append(name,price);',"const description=document.createElement('span');description.className='elite-card-desc';description.textContent=p.desc.split(' · Preço')[0];cp.append(name,description,price);tile.dataset.photo=String(p.hasPhoto);")
+replace("stage.dataset.kind=p.category;","stage.dataset.kind=p.category;stage.dataset.photo=String(p.hasPhoto);document.querySelector('.detail-note').textContent=p.hasPhoto?'Imagem ilustrativa do acervo LIVEON':'Fotografia do produto a confirmar';")
+replace("const palettes={","const palettes={'Doçaria':['#e6d9c4','#628f8a'],'Bolos inteiros':['#f3e5ce','#87afa2'],'Pequeno-almoço':['#e2efe0','#7ca895'],'Menu do dia':['#d8e6d5','#6a9691'],'Salgados e entradas':['#e8e4d3','#85a49b'],'Tostas XL':['#f0e2c7','#97b4a1'],'Pratos da casa':['#e1ead5','#82a398'],'Cafetaria':['#e6e3d8','#7fa59d'],")
+replace('>Ofertas</button>','>Menu do dia</button>')
+h=h.replace("view==='offers'?'Ofertas'","view==='offers'?'Menu do dia'")
+h=h.replace('preço base','preço de referência').replace('Referência visual · preço ilustrativo','Preço publicado')
+h=h.replace('Demonstração de conceito · Preços ilustrativos','Demonstração independente PLUGUZ · Imagens ilustrativas; preços de delivery sujeitos a confirmação')
+h=h.replace("subtitle:' · Pedido personalizado',demo:true","subtitle:'São Pedro do Estoril · Seleção demonstrativa',demo:true")
+h=h.replace("let mode=storage.load('mode','Recolha');","let mode='Recolha';")
+h=h.replace("document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));setMode(mode);","document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>setMode(b.dataset.mode);if(b.dataset.mode==='Entrega')b.hidden=true;});setMode(mode);")
+replace('<section class="workbench" aria-label="Experiência do produto">','<section class="elite-intro"><div><p class="elite-eyebrow">SÃO PEDRO DO ESTORIL · DESDE A MANHÃ ATÉ AO LANCHE</p><h2>O sabor de <em>casa.</em></h2><p>Pequenos-almoços, almoços e doçaria artesanal. Escolhe o que te apetece.</p></div><a class="elite-daily" href="#ementa" id="elite-daily"><small>ALMOÇO DURANTE A SEMANA</small><strong>12,50 €</strong><span>Menu do dia</span></a></section><section class="workbench" aria-label="Experiência do produto">')
+replace('<section class="explorer" aria-label="Explorar o catálogo">','<section class="explorer" id="ementa" aria-label="Explorar o catálogo">')
+replace('<footer class="footer">','<section class="elite-visit"><div><p class="elite-eyebrow">A TUA MERCEARIA</p><h2>Encontramo-nos<br>em São Pedro.</h2><p>Rua Dom Afonso de Albuquerque 255, São Pedro do Estoril</p><p>Terça a sábado: 09h–19h30 · Domingo e segunda: 09h–18h</p></div><div class="elite-contact"><a href="tel:+351917647300">917 647 300</a><a href="https://restaurante.covermanager.com/mercearia-elite/">Reservas oficiais</a><a href="https://www.instagram.com/mercearia.elite/">Instagram</a><a href="https://merceariaelite.eatbu.com/?lang=pt">Site oficial</a><a href="https://www.ubereats.com/pt/store/mercearia-elite/DxPa6D-HTR6nqDazkNUBww">Carta e preços de delivery</a></div></section><footer class="footer">')
+replace("window.liveonX={","document.getElementById('elite-daily').addEventListener('click',()=>{document.querySelector('[data-view=offers]').click();});\nwindow.liveonX={")
+replace('</head>','<meta name="robots" content="noindex"><meta name="description" content="Mercearia Elite, catálogo demonstrativo LIVEON por PLUGUZ."><style>'+ (src/'brand.css').read_text(encoding='utf-8')+'</style></head>')
+(dst/'index.html').write_text(h,encoding='utf-8')
+fonts=root/'previews/brasita/fonts'
+if fonts.is_dir():shutil.copytree(fonts,dst/'fonts',dirs_exist_ok=True)
+(dst/'version.json').write_text(json.dumps({'revision':os.environ.get('GITHUB_SHA','local'),'items':len(rows),'illustrated':sum(p['hasPhoto'] for p in rows)}))
+assert 'const requestedProfile=\'pastelaria\'' in h and 'const P=ACERVO.pastelaria.items' in h
+assert 'const back=' not in h and 'id="menuTray"' in h
+assert all((dst/p['source']).is_file() for p in rows)
+for i,match in enumerate(re.finditer(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',h)):
+    temp=dst/f'.qa-script-{i}.js'
+    temp.write_text(match.group(1),encoding='utf-8')
+    try:subprocess.run(['node','--check',str(temp)],check=True)
+    finally:temp.unlink()
+print(f'Mercearia Elite: {len(rows)} artigos, {len(set(p["category"] for p in rows))} categorias, {sum(p["hasPhoto"] for p in rows)} imagens reutilizadas, JavaScript validado.')
