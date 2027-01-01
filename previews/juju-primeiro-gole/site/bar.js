@@ -4,6 +4,23 @@
   const $ = id => document.getElementById(id);
   const groups = window.jujuCatalogue;
   const items = groups.flatMap(group => group.items.map(item => ({...item,group})));
+  const beverageGroups = new Set([
+    'signature-juices', 'juice-bar', 'smoothies', 'protein-shakes',
+    'lattes', 'shots', 'protein-hot-chocolate', 'cafe-co',
+  ]);
+  const openingDrinks = [
+    'juju-the-juice', 'pink-therapy', 'green-please', 'sun-kissed',
+    'smart-berry', 'bee-tropical', 'cold-brew-latte', 'summer-glow',
+  ];
+  const drinks = items.filter(item => beverageGroups.has(item.group.key));
+  const allDrinks = {
+    key:'all-drinks', label:'Todas as bebidas',
+    items:[
+      ...openingDrinks.map(id => drinks.find(item => item.id === id)).filter(Boolean),
+      ...drinks.filter(item => !openingDrinks.includes(item.id)),
+    ],
+  };
+  const counterGroups = [allDrinks,...groups];
   const illustrative = new Set([
     'juju-the-juice','pink-therapy','green-please','chicken-teriyaki','thai','burrata','pink-cloud',
     'brownie-de-chocolate','antiox','croissant-salmon','empanada-de-pato-com-laranja',
@@ -37,7 +54,7 @@
   const money = new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
   const glovo = 'https://glovoapp.com/pt/pt/lisboa/stores/juju-juice-bar-lis';
   const uber = 'https://www.ubereats.com/pt/store/juju-juice-bar-saldanha/9X2qoHgpQHqJS5edGOMztQ';
-  let category = groups[0];
+  let category = allDrinks;
   let selected = items[0];
   let gesture;
   let artworkRevision = 0;
@@ -62,6 +79,16 @@
   }
   function lookup(id) { return items.find(item => item.id === id); }
   function price(item) { return item.counter ? item.counter[0].price : item.price; }
+  function hasSizes(item) { return item.counter?.length > 1; }
+  function lineFor(item, size) {
+    const variant = size ? item.counter?.find(option => option.size === size) : item.counter?.[0];
+    if (size && !variant) return;
+    return {
+      key:JSON.stringify([item.id,variant?.size]), item, size:variant?.size,
+      name:variant ? item.name+' · '+variant.size : item.name,
+      unitCents:variant?.price ?? item.price,
+    };
+  }
   function source(item) {
     return item.counter ? item.counter[0].size+' · Balcão' : 'Entrega · '+(item.channel || 'Glovo');
   }
@@ -71,7 +98,7 @@
   }
   function pose(dx=0,dy=0) {
     if (reduced.matches) return;
-    const profile = ['sandwiches','bagels','salad-bar','quiches'].includes(category.key) ? 'heavy' : 'liquid';
+    const profile = ['sandwiches','bagels','salad-bar','quiches'].includes(selected.group.key) ? 'heavy' : 'liquid';
     const [pan,lift,pitch,rotate] = LiveonSensory.motion(dx,dy,canvas.clientWidth,profile);
     for (const [key,value] of Object.entries({pan:pan+'px',lift:lift+'px',pitch:pitch+'deg',rotate:rotate+'deg',light:LiveonSensory.light(pan)+'%'})) {
       counter.style.setProperty('--'+key,value);
@@ -103,10 +130,16 @@
       if (next && !peek.hidden) peek.src = alpha(next.id);
     });
   }
-  function show(item, jump=false,dir=0) {
+  function revealInStrip(container, element) {
+    const row = container.getBoundingClientRect();
+    const chip = element.getBoundingClientRect();
+    if (chip.left < row.left) container.scrollLeft += chip.left - row.left;
+    if (chip.right > row.right) container.scrollLeft += chip.right - row.right;
+  }
+  function show(item, dir=0, group=category) {
     if (!item) return;
-    const changed = category !== item.group;
-    category = item.group;
+    const changed = category !== group;
+    category = group;
     selected = item;
     if (changed || !strip.children.length) {
       strip.replaceChildren(...category.items.map(entry => {
@@ -115,33 +148,44 @@
         button.type = 'button';
         button.dataset.product = product.id;
         button.append(image(product,'',true),node('span',product.name));
-        button.addEventListener('click',()=>show(product,true,1));
+        button.addEventListener('click',()=>show(product,1));
         return button;
       }));
     }
     for (const button of categoryNav.children) button.setAttribute('aria-pressed',String(button.dataset.key===category.key));
     for (const button of strip.children) button.setAttribute('aria-pressed',String(button.dataset.product===item.id));
-    if (jump) {
-      categoryNav.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-      strip.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    if (changed) {
+      revealInStrip(categoryNav,categoryNav.querySelector('[aria-pressed=true]'));
+      strip.scrollLeft = 0;
     }
-    counter.style.setProperty('--tint',category.tint);
-    $('shelf-name').textContent = labels[category.key] || category.label;
-    $('product-category').textContent = category.label;
+    const activeProduct = strip.querySelector('[aria-pressed=true]');
+    if (activeProduct) revealInStrip(strip,activeProduct);
+    const position = category.items.findIndex(entry => entry.id === item.id) + 1;
+    $('gesture').textContent = category.items.length > 1
+      ? position+' de '+category.items.length+' · Desliza'
+      : '1 artigo';
+    counter.style.setProperty('--tint',item.group.tint);
+    $('shelf-name').textContent = labels[item.group.key] || item.group.label;
+    $('product-category').textContent = item.group.label;
     $('product-title').textContent = item.name;
     $('product-desc').textContent = item.desc;
     $('product-price').textContent = money.format(price(item)/100);
     $('product-price-source').textContent = source(item);
     $('scene-credit').hidden = !(illustrative.has(item.id) || item.illustrative);
     $('more').dataset.details = item.id;
+    $('add-label').textContent = hasSizes(item) ? 'Escolher tamanho' : 'Juntar à seleção';
     renderArt(item,dir);
   }
-  for (const group of groups) {
+  for (const group of counterGroups) {
     const button = node('button',group.label);
     button.type = 'button';
     button.dataset.key = group.key;
-    button.addEventListener('click',()=>show(lookup(group.items.find(item=>item.lead)?.id || group.items[0].id),false,1));
+    button.addEventListener('click',()=>show(firstProduct(group),1,group));
     categoryNav.append(button);
+  }
+
+  function firstProduct(group) {
+    return lookup(group.items.find(item => item.lead)?.id || group.items[0].id);
   }
 
   canvas.addEventListener('pointerdown',event=>{
@@ -165,14 +209,14 @@
     pose();
     if (Math.abs(dx)<43 || Math.abs(dx)<Math.abs(dy)*1.15 || category.items.length<2) return;
     const candidates=neighbors();
-    show(lookup(candidates[dx>0?0:1].id),false,dx>0?-1:1);
+    show(lookup(candidates[dx>0?0:1].id),dx>0?-1:1);
   });
 
   canvas.addEventListener('keydown', event=>{
     if (!['ArrowLeft','ArrowRight'].includes(event.key) || category.items.length<2) return;
     event.preventDefault();
     const right=event.key==='ArrowRight';
-    show(lookup(neighbors()[right ? 1 : 0].id),false,right ? 1 : -1);
+    show(lookup(neighbors()[right ? 1 : 0].id),right ? 1 : -1);
   });
 
   function renderGallery() {
@@ -186,13 +230,15 @@
       const card=node('article','','menu-item');
       const open=node('button','','gallery-item');
       open.type='button';
-      open.append(image(item,'',true),node('strong',item.name),node('span',money.format(price(item)/100)));
+      const displayedPrice = (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
+      open.append(image(item,'',true),node('strong',item.name),node('span',displayedPrice));
       open.setAttribute('aria-label','Ver ficha de '+item.name);
       open.dataset.details=item.id;
       const add=node('button','+','quick-add');
       add.type='button';
       add.dataset.addProduct=item.id;
-      add.setAttribute('aria-label','Juntar '+item.name+' à seleção');
+      add.setAttribute('aria-label',hasSizes(item)
+        ? 'Escolher tamanho de '+item.name : 'Juntar '+item.name+' à seleção');
       card.append(open,node('small',source(item)),add);
       return card;
     }));
@@ -216,7 +262,7 @@
 
   function goToItem(item) {
     if(!item)return;
-    show(item,false,1);
+    show(item,1,beverageGroups.has(item.group.key) ? allDrinks : item.group);
     counter.focus({preventScroll:true});
     counter.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
   }
@@ -232,39 +278,81 @@
     if(!item) return;
     $('details-title').textContent=item.name;
     const body=$('details-body');
-    body.replaceChildren(image(item,''));
-    if(illustrative.has(item.id) || item.illustrative) body.append(node('small','Imagem ilustrativa'));
+    const artwork=node('figure','','details-art');
+    artwork.append(image(item,''));
+    if(illustrative.has(item.id) || item.illustrative) artwork.append(node('figcaption','Imagem ilustrativa'));
+    body.replaceChildren(artwork);
     if(item.desc)body.append(node('p',item.desc));
-    if(item.counter){
-      const dl=node('dl');
-      for(const row of item.counter)dl.append(node('dt',row.size+' ao balcão'),node('dd',money.format(row.price/100)));
-      body.append(dl);
-    }
-    const viaUber=item.channel==='Uber Eats';
-    const add=node('button','Juntar à seleção','quiet');
+
+    let size = item.counter?.[0]?.size;
+    const add=node('button','Juntar à seleção','add');
     add.type='button';
-    add.dataset.addProduct=item.id;
-    const share=node('button','Copiar ligação do artigo','quiet');
-    share.type='button';
-    const feedback=node('p');
+    const review=node('button','Ver seleção','quiet');
+    review.type='button';
+    review.hidden=true;
+    review.addEventListener('click',()=>{
+      details.close();
+      selection.showModal();
+    });
+    const feedback=node('p','','detail-notice');
     feedback.setAttribute('role','status');
+
+    if(hasSizes(item)){
+      const sizes=node('fieldset','','detail-sizes');
+      sizes.append(node('legend','Tamanho ao balcão'));
+      item.counter.forEach((variant,index)=>{
+        const option=node('label','','detail-size');
+        const input=node('input');
+        input.type='radio';
+        input.name='counter-size';
+        input.value=variant.size;
+        input.checked=index===0;
+        input.addEventListener('change',()=>{
+          size=variant.size;
+          feedback.textContent='';
+          review.hidden=true;
+        });
+        option.append(input,node('span',variant.size),node('strong',money.format(variant.price/100)));
+        sizes.append(option);
+      });
+      body.append(sizes);
+    } else if(size) {
+      body.append(node('p',size+' · '+money.format(price(item)/100)+' ao balcão','detail-single-size'));
+    }
+
+    add.addEventListener('click',()=>{
+      addItems([item],null,size);
+      feedback.textContent=size ? size+' na seleção.' : 'Adicionado à seleção.';
+      review.hidden=false;
+    });
+    const actions=node('div','','details-actions');
+    actions.append(add,review);
+    body.append(actions,feedback);
+
+    const channel=item.channel==='Uber Eats' ? 'Uber Eats' : 'Glovo';
+    const delivery=node('div','','detail-delivery');
+    delivery.append(
+      link(channel==='Uber Eats' ? 'Pedir no Uber Eats' : 'Pedir na Glovo',channel==='Uber Eats' ? uber : glovo,'quiet'),
+      node('span',money.format(item.price/100)+' · Entrega')
+    );
+    const share=node('button','Copiar ligação','quiet detail-share');
+    share.type='button';
+    share.setAttribute('aria-label','Copiar ligação do artigo');
     share.addEventListener('click',async()=>{
       const itemURL=new URL('ementa.html',location.href);
       itemURL.searchParams.set('produto',item.id);
-      if(await copy(itemURL.href))feedback.textContent='Ligação copiada.';
-      else{
-        const field=node('input');
-        field.value=itemURL.href;
-        field.readOnly=true;
-        field.setAttribute('aria-label','Ligação do artigo');
-        body.append(field);
-        field.select();
+      if(await copy(itemURL.href)){
+        share.textContent='Ligação copiada';
+        return;
       }
+      const field=node('input');
+      field.value=itemURL.href;
+      field.readOnly=true;
+      field.setAttribute('aria-label','Ligação do artigo');
+      share.replaceWith(field);
+      field.select();
     });
-    const actions=node('div','','details-actions');
-    actions.append(link(viaUber?'Pedir no Uber Eats':'Pedir na Glovo',viaUber?uber:glovo,'add'),add);
-    body.append(node('p',money.format(item.price/100)+' · Entrega '+(viaUber?'Uber Eats':'Glovo')),
-      actions,share,feedback);
+    body.append(delivery,share);
     details.showModal();
   }
   document.addEventListener('click',event=>{
@@ -273,7 +361,7 @@
     const stageTrigger=event.target.closest('[data-stage-product]');
     if(stageTrigger){event.preventDefault();goToItem(lookup(stageTrigger.dataset.stageProduct));}
     const addTrigger=event.target.closest('[data-add-product]');
-    if(addTrigger)addItems([lookup(addTrigger.dataset.addProduct)],addTrigger);
+    if(addTrigger)chooseOrAdd(lookup(addTrigger.dataset.addProduct),addTrigger);
     if(event.target.closest('[data-selection]')){updateBasket();selection.showModal();}
     if(event.target.closest('[data-order]'))$('delivery').showModal();
     event.target.closest('[data-close]')?.closest('dialog')?.close();
@@ -281,15 +369,18 @@
 
   try {
     const saved=JSON.parse(sessionStorage.getItem('juju-selection') || '[]');
-    for (const [id, quantity] of saved) {
+    for (const [id, quantity, size] of saved) {
       const item=lookup(id);
-      if (item && Number.isInteger(quantity) && quantity>0 && quantity<=99) basket.set(id,{item,quantity});
+      const line=item && lineFor(item,size);
+      if (line && Number.isInteger(quantity) && quantity>0 && quantity<=99) {
+        basket.set(line.key,{...line,quantity});
+      }
     }
   } catch {}
 
   function updateBasket() {
     try {
-      sessionStorage.setItem('juju-selection',JSON.stringify([...basket].map(([id,line])=>[id,line.quantity])));
+      sessionStorage.setItem('juju-selection',JSON.stringify([...basket.values()].map(({item,quantity,size})=>[item.id,quantity,size])));
     } catch {}
     const count=[...basket.values()].reduce((sum,entry)=>sum+entry.quantity,0);
     $('selection-count').textContent=count;
@@ -297,43 +388,52 @@
     $('selection-order').hidden=!count;
     $('selection-tools').hidden=!count;
     $('selection-browse').hidden=Boolean(count);
-    $('selection-items').replaceChildren(...[...basket.values()].map(({item,quantity})=>{
+    $('selection-items').replaceChildren(...[...basket.values()].map(line=>{
+      const {key,name,quantity}=line;
       const row=node('div','','selection-line');
       const remove=node('button','Retirar 1');
       remove.type='button';
-      remove.setAttribute('aria-label','Retirar uma unidade de '+item.name);
+      remove.setAttribute('aria-label','Retirar uma unidade de '+name);
       remove.addEventListener('click',()=>{
-        if(quantity>1)basket.set(item.id,{item,quantity:quantity-1});
-        else basket.delete(item.id);
+        if(quantity>1)basket.set(key,{...line,quantity:quantity-1});
+        else basket.delete(key);
         updateBasket();
       });
-      row.append(node('span',item.name),node('strong','× '+quantity),remove);
+      const description=node('span',name);
+      if(line.size)description.append(node('small',money.format(line.unitCents/100)+' · Balcão','selection-unit'));
+      row.append(description,node('strong','× '+quantity),remove);
       return row;
     }));
     if(!basket.size)$('selection-items').append(node('p','Ainda não juntaste produtos.'));
   }
-  function addItems(products, trigger) {
-    const chosen=products.filter(Boolean);
+  function addItems(products, trigger, size) {
+    const chosen=products.filter(Boolean).map(item=>lineFor(item,size)).filter(Boolean);
     if(!chosen.length)return;
-    for(const item of chosen)basket.set(item.id,{item,quantity:Math.min(99,(basket.get(item.id)?.quantity||0)+1)});
+    for(const line of chosen){
+      const quantity=Math.min(99,(basket.get(line.key)?.quantity||0)+1);
+      basket.set(line.key,{...line,quantity});
+    }
     updateBasket();
-    $('notice').textContent=chosen.map(item=>item.name).join(' e ')+' na seleção';
+    $('notice').textContent=chosen.map(line=>line.name).join(' e ')+' na seleção';
     if(trigger?.classList.contains('quick-add')){
       trigger.textContent='✓';
       if(trigger.feedback)clearTimeout(trigger.feedback);
       trigger.feedback=setTimeout(()=>{trigger.textContent='+';},1000);
-    } else if (trigger && details.contains(trigger)) {
-      trigger.textContent='Juntar outra unidade';
     }
     if(!reduced.matches)$('selection-count').animate([{scale:1.35},{scale:1}],{duration:280});
   }
-  $('add').addEventListener('click',()=>addItems([selected]));
+  function chooseOrAdd(item, trigger) {
+    if(!item)return;
+    if(hasSizes(item))showDetails(item);
+    else addItems([item],trigger);
+  }
+  $('add').addEventListener('click',()=>chooseOrAdd(selected));
 
   async function copy(value) {
     try{await navigator.clipboard.writeText(value);return true;}catch{return false;}
   }
   $('copy-selection').addEventListener('click',async()=>{
-    const rows=[...basket.values()].map(({item,quantity})=>quantity+' × '+item.name);
+    const rows=[...basket.values()].map(({name,quantity})=>quantity+' × '+name);
     const value=['JUJU · Saldanha',...rows,'Av. Duque de Ávila 40A, Lisboa'].join('\n');
     const fallback=$('copy-fallback');
     fallback.hidden=await copy(value);
@@ -353,7 +453,7 @@
     const products=pair.ids.map(lookup);
     $('pairing-art').replaceChildren(...products.map(item=>image(item,'',true)));
     $('pairing-items').replaceChildren(...products.map(item=>{
-      const button=node('button',item.name,'quiet');
+      const button=node('button',lineFor(item).name,'quiet');
       button.type='button';
       button.dataset.details=item.id;
       return button;
@@ -375,26 +475,36 @@
     event.preventDefault();
     $('delivery').showModal();
   });
-  const receipt=LiveonReceipt.mount({brand:'JUJU',subtitle:'Seleção de sabores · Saldanha',sound:false});
+  const receipt=LiveonReceipt.mount({
+    brand:'JUJU Juice Bar', subtitle:'Saldanha · Lisboa', sound:false,
+    onBack:()=>{ if(!selection.open)selection.showModal(); },
+  });
   const paper=document.querySelector('.liveon-receipt');
+  paper.classList.add('juju-receipt');
   paper.setAttribute('aria-label','Talão da seleção JUJU');
-  paper.querySelector('.lr-kicker').textContent='JUJU Juice Bar';
+  const brandMark=node('img');
+  brandMark.src='media/juju.svg';
+  brandMark.alt='JUJU Juice Bar';
+  brandMark.width=108;
+  brandMark.height=82;
+  paper.querySelector('.lr-brand').replaceChildren(brandMark);
   paper.querySelector('.lr-heading').textContent='A tua seleção';
-  paper.querySelector('.lr-fiscal').textContent='Seleção local · Confirma disponibilidade no canal de pedido.';
+  paper.querySelector('.lr-fiscal').textContent='Preços de referência · Sem valor fiscal';
   const channels=node('div','','lr-links');
   channels.append(link('Pedir na Glovo',glovo),link('Pedir no Uber Eats',uber));
   paper.querySelector('.lr-shell').append(channels);
   $('receipt').addEventListener('click',()=>{
     if(!basket.size)return;
     selection.close();
-    receipt.open({items:[...basket.values()].map(({item,quantity})=>({name:item.name,quantity,unitCents:price(item)}))});
+    receipt.open({items:[...basket.values()].map(({name,quantity,unitCents})=>({name,quantity,unitCents}))});
   });
 
   const params=new URLSearchParams(location.search);
-  const group=groups.find(entry=>entry.key===params.get('categoria'));
+  const group=counterGroups.find(entry=>entry.key===params.get('categoria'));
   const directItem=lookup(params.get('produto'));
   if(directItem||group){
-    show(directItem||lookup(group.items.find(item=>item.lead)?.id||group.items[0].id));
+    const initialGroup = directItem?.group || group;
+    show(directItem || firstProduct(initialGroup),0,initialGroup);
     if(!document.body.classList.contains('direct-menu'))requestAnimationFrame(()=>counter.scrollIntoView({block:'start',behavior:'instant'}));
   } else show(lookup('juju-the-juice'));
   updateBasket();

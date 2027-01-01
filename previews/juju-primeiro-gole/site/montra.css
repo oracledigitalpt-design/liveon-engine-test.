@@ -164,11 +164,6 @@ main{overflow-x:clip}
   grid-area:visual;position:relative;isolation:isolate;align-self:center;aspect-ratio:1.04;
   width:100%;margin:0
 }
-.visit-visual::before{
-  content:"";position:absolute;inset:5% 1% 7% 7%;border-radius:50%;
-  background:radial-gradient(ellipse at 45% 28%,#ebf3ab 0%,#bbd260 48%,#688e2d 93%);
-  box-shadow:0 10px 80px #2b0d274d
-}
 .visit-visual img{position:absolute;height:auto;object-fit:contain;filter:drop-shadow(10px 18px 13px #200f2060)}
 .visit-visual .visit-cup{inset:-1% 15% auto 13%;width:72%;height:94%;transform:rotate(-12deg)}
 .visit-visual .visit-kiwi{width:39%;right:-1%;bottom:3%;transform:rotate(11deg)}
@@ -199,9 +194,79 @@ main{overflow-x:clip}
   .visit-heading h2{font-size:clamp(3.75rem,13.7vw,6.6rem)}
   .visit-heading p{margin-bottom:15px}
   .visit-visual{justify-self:end;width:min(100%,360px);height:clamp(218px,66vw,318px);margin-top:12px}
-  .visit-visual::before{inset:3% 6% 6% 19%}
   .visit-visual .visit-cup{left:21%}
   .visit-visual .visit-ice{left:10%}
   .visit-info{margin-top:15px}
   .visit-actions{gap:2px 14px}
 }
+
+#add-label{font-size:inherit}
+#details{border-radius:24px}
+#details .modal-head{align-items:center;margin-bottom:8px}
+#details .close{min-width:44px;min-height:44px;border-radius:50%;background:#ead9e0}
+#details-body{gap:10px;justify-items:stretch}
+.details-art{
+  position:relative;display:grid;place-items:center;margin:0;
+  background:radial-gradient(ellipse at 50% 63%,#eacdc8 0%,transparent 71%)
+}
+#details-body img{height:clamp(115px,23dvh,230px);background:none}
+.details-art figcaption{font-size:.68rem;color:#664558;justify-self:end}
+.detail-sizes{min-inline-size:0;border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.detail-sizes legend{margin-block:0 6px;padding:0;font-size:.81rem;font-weight:720}
+.detail-size{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 6px;
+  min-height:52px;padding:6px 9px;border:1px solid #977486;border-radius:12px;cursor:pointer;font-size:.82rem
+}
+.detail-size input{margin:0;accent-color:var(--plum)}
+.detail-size strong{grid-column:2}
+.detail-size:has(:checked){background:#e5f290;border-color:var(--ink)}
+.detail-size:has(:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.detail-single-size,.detail-notice,.detail-delivery{font-size:.82rem}
+.detail-notice:empty{display:none}
+.detail-delivery{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;
+  border-top:1px solid #71465d3a
+}
+.detail-delivery a{min-height:44px;display:inline-flex;align-items:center}
+#details-body .detail-share{justify-self:end;min-height:44px;font-size:.78rem}
+.selection-line .selection-unit{display:block;font-size:.78rem;color:#664558}
+
+dialog.juju-receipt{
+  background:radial-gradient(ellipse at 58% 28%,#702a50,#36132e 57%,#250b22 86%)!important;
+  color:#fff1df!important
+}
+.juju-receipt::backdrop{background:#250b22}
+.juju-receipt .lr-shell{width:min(100%,520px);margin-inline:auto;padding-inline:16px;gap:14px}
+.juju-receipt .lr-kicker,.juju-receipt .lr-finish,.juju-receipt .lr-barcode{display:none}
+.juju-receipt .lr-back{
+  font-family:system-ui,sans-serif;font-size:.82rem;font-weight:720;
+  border:1px solid #f4d0e17d;border-radius:100px;padding-inline:14px
+}
+.juju-receipt .lr-printer{width:100%;margin-top:5px}
+.juju-receipt .lr-slot{background:#1d091a;box-shadow:0 2px 6px #210418bc}
+.juju-receipt .lr-paper{
+  background:#faeeda;color:#37102e;padding:14px clamp(17px,5vw,36px) 25px;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%)
+}
+.juju-receipt .lr-paper::after{
+  content:"";position:absolute;inset:auto 0 0;height:6px;pointer-events:none;
+  background:radial-gradient(circle at 50% 100%,#3b1633 0 4px,transparent 4.5px) 0 0/14px 6px repeat-x
+}
+.juju-receipt .lr-brand{
+  display:grid;place-items:center;width:82px;height:82px;margin:0 auto;border-radius:50%;
+  background:#42143a
+}
+.juju-receipt .lr-brand img{width:67px;height:67px;object-fit:contain}
+.juju-receipt .lr-meta{margin:8px 0 14px;font:700 .65rem/1.35 system-ui,sans-serif;letter-spacing:.14em}
+.juju-receipt .lr-heading{font:400 1.65rem/.97 Shrimp,system-ui,sans-serif;margin:0 0 12px}
+.juju-receipt .lr-rule{border-color:#9b6b85}
+.juju-receipt .lr-line{font-family:system-ui,sans-serif;line-height:1.45}
+.juju-receipt .lr-line span:last-child{font-weight:740}
+.juju-receipt .lr-fiscal{font:500 .69rem/1.4 system-ui,sans-serif;color:#65465c}
+.juju-receipt .lr-links{align-self:stretch;gap:8px}
+.juju-receipt .lr-links a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  border-radius:100px;padding:8px 12px;background:#faeeda;color:#42143a;
+  font:750 .8rem/1.15 system-ui,sans-serif;text-decoration:none
+}
+.juju-receipt .lr-shell :focus-visible{outline-color:#fcdeb6}

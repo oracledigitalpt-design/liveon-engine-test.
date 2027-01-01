@@ -52,6 +52,21 @@ const server = http.createServer(async (req,res) => {
       const stage=page.locator('#canvas');
       const title=page.locator('#product-title');
       assert.equal(await title.innerText(),'JUJU The Juice');
+      assert.equal(await page.locator('#strip button').count(),49);
+      const categories=page.locator('#categories');
+      await categories.getByRole('button',{name:'Sumos de assinatura',exact:true}).click();
+      assert.equal(await page.locator('#strip button').count(),3);
+      await categories.getByRole('button',{name:'Todas as bebidas',exact:true}).click();
+      await page.getByRole('button',{name:'Escolher tamanho',exact:true}).click();
+      const juice=page.locator('#details');
+      for(const size of [450,350]){
+        await juice.getByRole('radio',{name:new RegExp(size+' ml')}).check();
+        await juice.getByRole('button',{name:'Juntar à seleção',exact:true}).click();
+      }
+      await juice.getByRole('button',{name:'Ver seleção',exact:true}).click();
+      assert.match(await page.locator('#selection-items').innerText(),/450 ml[\s\S]*6,50/);
+      assert.match(await page.locator('#selection-items').innerText(),/350 ml[\s\S]*5,10/);
+      await page.getByRole('button',{name:'Fechar seleção'}).click();
       await stage.focus();
       await page.keyboard.press('ArrowRight');
       assert.notEqual(await title.innerText(),'JUJU The Juice');
@@ -74,9 +89,11 @@ const server = http.createServer(async (req,res) => {
       await page.getByRole('button',{name:'Juntar à seleção'}).click();
       await page.locator('#open-selection').click();
       await page.getByRole('button',{name:'Ver talão'}).click();
-      assert(await page.locator('.lr-items .lr-line').isVisible());
+      assert(await page.locator('.juju-receipt').isVisible());
+      assert.match(await page.locator('.lr-items').innerText(),/450 ml[\s\S]*6,50/);
       assert(await page.getByRole('link',{name:'Pedir na Glovo',exact:true}).isVisible());
       await page.getByRole('button',{name:'Voltar à seleção'}).click();
+      await page.getByRole('button',{name:'Fechar seleção'}).click();
       await page.getByRole('link',{name:'Ver a carta completa'}).click();
       assert.equal(await page.locator('.gallery-item').count(),18);
       assert.match(await page.locator('#matches').innerText(),/88 artigos/);
