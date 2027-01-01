@@ -108,7 +108,7 @@ html:has(dialog[open]){overflow:hidden}
 .selection-line button{font-size:.8rem;min-height:44px;color:#684658}
 #selection-items{margin-bottom:20px}
 #receipt:disabled{opacity:.5;cursor:default}
-.lr-finish .lr-ready,.lr-finish .lr-status,.lr-send,.lr-total{display:none!important}
+.lr-finish .lr-ready,.lr-finish .lr-status,.lr-send{display:none!important}
 .lr-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 .lr-links a{color:var(--paper);font-weight:700}
 @media(max-width:720px){

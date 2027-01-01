@@ -132,7 +132,9 @@ main{overflow-x:clip}
 #copy-fallback{width:100%;min-height:95px;font:inherit}
 @media(max-width:720px){
   :root{--dock-size:calc(55px + env(safe-area-inset-bottom))}
-  body{padding-bottom:var(--dock-size)}
+  body{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+  .browse-pane{position:relative;min-height:0;min-width:0;overflow:auto;overscroll-behavior-y:contain;scroll-behavior:smooth;scroll-padding-bottom:6px}
+  @media(prefers-reduced-motion:reduce){.browse-pane{scroll-behavior:auto}}
   .montra .film-frame{min-height:640px;height:100svh}
   .montra-stage{inset:9% 0 41%}
   .montra-cup{height:82%;width:50%}
@@ -150,7 +152,7 @@ main{overflow-x:clip}
   .pairing-copy{padding-bottom:0}
   .visual-menu #all-products{gap:17px 13px}
   .visual-menu .gallery-controls label{width:auto;flex:1 1 124px}
-  .commerce-dock{position:fixed;z-index:7;inset:auto 0 0;display:grid;width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:stretch;gap:3px;background:#3d1436;color:#fff1df;padding:4px max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));min-height:var(--dock-size);font-size:.82rem;font-weight:700}
+  .commerce-dock{position:relative;z-index:7;display:grid;width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:stretch;gap:3px;background:#3d1436;color:#fff1df;padding:4px max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));min-height:var(--dock-size);font-size:.82rem;font-weight:700}
   .commerce-dock a,.commerce-dock button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-align:center;white-space:nowrap;padding:0 4px}
   #dock-count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#f2d4d8;color:#42143a;font-size:.73rem}
 }
@@ -331,3 +333,19 @@ dialog.juju-receipt{
   .visual-menu .gallery-controls label{flex-basis:100%}
   .visual-menu .gallery-controls{gap:7px}
 }
+
+.commerce-dock .dock-order{flex-direction:column;gap:0;line-height:1.15;min-height:44px}
+#dock-order-value{font-size:.64rem;font-weight:650;white-space:nowrap}
+.visit-time{font-size:.85rem;color:#ffe1ce;margin-top:8px}
+.selection-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 12px}
+.selection-total strong{font-size:1.25rem}
+.juju-receipt .lr-total strong{font:740 1.15rem/1.2 system-ui,sans-serif}
+.detail-extras{border:0;padding:0;margin:0;min-inline-size:0}
+.detail-extras legend{font-size:.85rem;font-weight:740;margin-bottom:4px}
+.detail-extra{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:8px;min-height:44px;font-size:.81rem;padding:3px 0
+}
+.detail-extra input{accent-color:var(--plum)}
+.detail-extra strong{white-space:nowrap}
+.detail-extra:has(:disabled){opacity:.58}

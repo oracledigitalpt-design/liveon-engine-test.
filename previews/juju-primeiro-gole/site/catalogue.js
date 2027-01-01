@@ -35,6 +35,10 @@ window.jujuCatalogue = [
           {
             "size": "350 ml",
             "price": 470
+          },
+          {
+            "size": "450 ml",
+            "price": 595
           }
         ]
       },
@@ -51,6 +55,10 @@ window.jujuCatalogue = [
           {
             "size": "350 ml",
             "price": 470
+          },
+          {
+            "size": "450 ml",
+            "price": 595
           }
         ]
       }
@@ -69,7 +77,18 @@ window.jujuCatalogue = [
         "id": "green-please",
         "lead": false,
         "photo": "media/green-please.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429858/d921dfd7-a626-4a7b-ac5d-66fa86becd0f.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429858/d921dfd7-a626-4a7b-ac5d-66fa86becd0f.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60133",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 590
+          },
+          {
+            "size": "450 ml",
+            "price": 750
+          }
+        ]
       },
       {
         "name": "Avocado Dream",
@@ -78,7 +97,18 @@ window.jujuCatalogue = [
         "id": "avocado-dream",
         "lead": false,
         "photo": "media/avocado-dream.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429860/d829a29d-b4b2-494d-839a-1fff00afe5a2.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429860/d829a29d-b4b2-494d-839a-1fff00afe5a2.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60134",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 590
+          },
+          {
+            "size": "450 ml",
+            "price": 750
+          }
+        ]
       },
       {
         "name": "Red Velvet",
@@ -87,7 +117,18 @@ window.jujuCatalogue = [
         "id": "red-velvet",
         "lead": true,
         "photo": "media/red-velvet.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429847/e3c600c6-8de5-4f03-b6cb-cf9c86dbf7fc.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429847/e3c600c6-8de5-4f03-b6cb-cf9c86dbf7fc.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60132",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 510
+          },
+          {
+            "size": "450 ml",
+            "price": 650
+          }
+        ]
       },
       {
         "name": "Pink Paradise",
@@ -96,7 +137,18 @@ window.jujuCatalogue = [
         "id": "pink-paradise",
         "lead": false,
         "photo": "media/pink-paradise.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429859/d30a3c4f-7f54-437a-8fd9-c3bcd11208cd.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429859/d30a3c4f-7f54-437a-8fd9-c3bcd11208cd.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60131",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 510
+          },
+          {
+            "size": "450 ml",
+            "price": 650
+          }
+        ]
       },
       {
         "name": "Wake Me Up!",
@@ -105,7 +157,18 @@ window.jujuCatalogue = [
         "id": "wake-me-up",
         "lead": false,
         "photo": "media/wake-me-up.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429836/0f4e96e2-66df-4f71-ad86-1003ce576e07.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429836/0f4e96e2-66df-4f71-ad86-1003ce576e07.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60130",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 470
+          },
+          {
+            "size": "450 ml",
+            "price": 595
+          }
+        ]
       },
       {
         "name": "Sumo de Laranja",
@@ -114,7 +177,18 @@ window.jujuCatalogue = [
         "id": "sumo-de-laranja",
         "lead": false,
         "photo": "media/sumo-de-laranja.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429835/537d910e-638c-42e2-893c-4e9e83137a07.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429835/537d910e-638c-42e2-893c-4e9e83137a07.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60129",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 320
+          },
+          {
+            "size": "450 ml",
+            "price": 400
+          }
+        ]
       },
       {
         "name": "Limonada",
@@ -123,7 +197,18 @@ window.jujuCatalogue = [
         "id": "limonada",
         "lead": false,
         "photo": "media/limonada.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429852/b33dfd99-91f9-4c25-9f24-e2c7122a02a8.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429852/b33dfd99-91f9-4c25-9f24-e2c7122a02a8.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10736/products/60128",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 280
+          },
+          {
+            "size": "450 ml",
+            "price": 350
+          }
+        ]
       }
     ],
     "label": "Sumos",
@@ -140,7 +225,18 @@ window.jujuCatalogue = [
         "id": "pink-therapy",
         "lead": true,
         "photo": "media/pink-therapy.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429850/df113c20-c111-4c62-9be3-e20e16b9b27e.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429850/df113c20-c111-4c62-9be3-e20e16b9b27e.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60150",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 740
+          },
+          {
+            "size": "450 ml",
+            "price": 950
+          }
+        ]
       },
       {
         "name": "Smart Berry",
@@ -149,7 +245,18 @@ window.jujuCatalogue = [
         "id": "smart-berry",
         "lead": false,
         "photo": "media/smart-berry.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429869/0dbbf8ba-018d-45db-a5ee-1ded2ca79d29.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429869/0dbbf8ba-018d-45db-a5ee-1ded2ca79d29.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60149",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 740
+          },
+          {
+            "size": "450 ml",
+            "price": 950
+          }
+        ]
       },
       {
         "name": "Green Glow",
@@ -158,7 +265,18 @@ window.jujuCatalogue = [
         "id": "green-glow",
         "lead": false,
         "photo": "media/green-glow.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429870/3d0a64d2-eed9-4446-90b0-99b7210d064d.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429870/3d0a64d2-eed9-4446-90b0-99b7210d064d.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60148",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 740
+          },
+          {
+            "size": "450 ml",
+            "price": 950
+          }
+        ]
       },
       {
         "name": "Bee Tropical",
@@ -167,7 +285,18 @@ window.jujuCatalogue = [
         "id": "bee-tropical",
         "lead": false,
         "photo": "media/bee-tropical.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429873/b3a72f8a-79d0-4113-9cb7-34567cb59196.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429873/b3a72f8a-79d0-4113-9cb7-34567cb59196.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60151",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 740
+          },
+          {
+            "size": "450 ml",
+            "price": 950
+          }
+        ]
       },
       {
         "name": "Cacao Crush",
@@ -176,7 +305,18 @@ window.jujuCatalogue = [
         "id": "cacao-crush",
         "lead": false,
         "photo": "media/cacao-crush.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429853/6535a33a-2790-47d9-b18e-d3d311657472.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429853/6535a33a-2790-47d9-b18e-d3d311657472.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60146",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 590
+          },
+          {
+            "size": "450 ml",
+            "price": 750
+          }
+        ]
       },
       {
         "name": "Ultra Violet",
@@ -185,7 +325,18 @@ window.jujuCatalogue = [
         "id": "ultra-violet",
         "lead": false,
         "photo": "media/ultra-violet.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429855/0445c29b-d46d-49d4-9fdc-bee12ed1e6b5.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429855/0445c29b-d46d-49d4-9fdc-bee12ed1e6b5.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60147",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 590
+          },
+          {
+            "size": "450 ml",
+            "price": 750
+          }
+        ]
       },
       {
         "name": "Pink Banana",
@@ -194,7 +345,18 @@ window.jujuCatalogue = [
         "id": "pink-banana",
         "lead": false,
         "photo": "media/pink-banana.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429854/7c153946-6b77-41a9-8e39-b8949c0df372.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429854/7c153946-6b77-41a9-8e39-b8949c0df372.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60143",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 540
+          },
+          {
+            "size": "450 ml",
+            "price": 690
+          }
+        ]
       },
       {
         "name": "Sun-Kissed",
@@ -203,7 +365,18 @@ window.jujuCatalogue = [
         "id": "sun-kissed",
         "lead": false,
         "photo": "media/sun-kissed.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429862/5e0be46a-590b-4e89-8051-619c05ddfe39.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429862/5e0be46a-590b-4e89-8051-619c05ddfe39.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60145",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 540
+          },
+          {
+            "size": "450 ml",
+            "price": 690
+          }
+        ]
       },
       {
         "name": "Detox",
@@ -212,7 +385,18 @@ window.jujuCatalogue = [
         "id": "smoothie-detox",
         "lead": false,
         "photo": "media/smoothie-detox.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429866/793fb38a-5ee2-4738-88bf-dcd5bed91a3c.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429866/793fb38a-5ee2-4738-88bf-dcd5bed91a3c.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10739/products/60144",
+        "counter": [
+          {
+            "size": "350 ml",
+            "price": 540
+          },
+          {
+            "size": "450 ml",
+            "price": 690
+          }
+        ]
       }
     ],
     "label": "Smoothies",
@@ -229,7 +413,14 @@ window.jujuCatalogue = [
         "id": "choco-pump",
         "lead": false,
         "photo": "media/choco-pump.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429861/8f255cc6-ea3c-4146-8b43-bfebf00dbf20.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429861/8f255cc6-ea3c-4146-8b43-bfebf00dbf20.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10740/products/60154",
+        "counter": [
+          {
+            "size": "450 ml",
+            "price": 720
+          }
+        ]
       },
       {
         "name": "SWEET RECOVERY",
@@ -238,7 +429,14 @@ window.jujuCatalogue = [
         "id": "sweet-recovery",
         "lead": false,
         "photo": "media/sweet-recovery.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429863/58c96cb9-e364-4bb0-9c3e-c98aee1cc90a.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429863/58c96cb9-e364-4bb0-9c3e-c98aee1cc90a.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10740/products/60152",
+        "counter": [
+          {
+            "size": "450 ml",
+            "price": 720
+          }
+        ]
       },
       {
         "name": "PINK CLOUD",
@@ -247,7 +445,14 @@ window.jujuCatalogue = [
         "id": "pink-cloud",
         "lead": true,
         "photo": "media/pink-cloud.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429867/3b109969-6afd-4705-828c-57a97519aaa5.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429867/3b109969-6afd-4705-828c-57a97519aaa5.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10740/products/60153",
+        "counter": [
+          {
+            "size": "450 ml",
+            "price": 720
+          }
+        ]
       }
     ],
     "label": "Batidos proteicos",
@@ -265,35 +470,45 @@ window.jujuCatalogue = [
         "name": "AFFOGATO",
         "price": 520,
         "desc": "Gelado de nata e café expresso",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60156",
+        "counterPrice": 490
       },
       {
         "id": "salted-caramel",
         "name": "SALTED CARAMEL",
         "price": 570,
         "desc": "Café expresso, caramelo salgado e leite inteiro",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60155",
+        "counterPrice": 490
       },
       {
         "id": "chocolat",
         "name": "CHOCOLAT",
         "price": 570,
         "desc": "Café expresso, ganache de chocolate negro e leite inteiro",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60158",
+        "counterPrice": 490
       },
       {
         "id": "golden-latte",
         "name": "GOLDEN LATTE",
         "price": 640,
         "desc": "Cúrcuma em pó, mel JUJU, canela, gengibre e leite inteiro",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60157",
+        "counterPrice": 490
       },
       {
         "id": "mango-matcha",
         "name": "MANGO MATCHA",
         "price": 640,
         "desc": "Matcha, puré de manga e leite inteiro",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60159",
+        "counterPrice": 520
       },
       {
         "id": "strawberry-matcha",
@@ -301,14 +516,18 @@ window.jujuCatalogue = [
         "price": 640,
         "desc": "Matcha, puré de morango e leite inteiro",
         "channel": "Uber Eats",
-        "lead": true
+        "lead": true,
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60160",
+        "counterPrice": 520
       },
       {
         "id": "purple-chocolate-cookie",
         "name": "PURPLE CHOCOLATE COOKIE",
         "price": 680,
         "desc": "Leite condensado, Ube, café expresso, topping de chocolate cookie e leite inteiro",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10742/products/60161",
+        "counterPrice": 520
       }
     ]
   },
@@ -322,7 +541,9 @@ window.jujuCatalogue = [
         "id": "detox",
         "lead": false,
         "photo": "media/detox.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/263e6497c2af60dfe4329192206b22bd87f6c7a0b6114e4ee134d8f1b25a9e60"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/263e6497c2af60dfe4329192206b22bd87f6c7a0b6114e4ee134d8f1b25a9e60",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10735/products/60127",
+        "counterPrice": 250
       },
       {
         "name": "Antiox",
@@ -331,7 +552,9 @@ window.jujuCatalogue = [
         "id": "antiox",
         "lead": true,
         "photo": "media/antiox.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/b722ff7e4f74ca77885a42be7e74bd630384f2daa5fa143730143d63b58e9e42"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/b722ff7e4f74ca77885a42be7e74bd630384f2daa5fa143730143d63b58e9e42",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10735/products/60126",
+        "counterPrice": 250
       },
       {
         "name": "Immune Booster",
@@ -340,7 +563,9 @@ window.jujuCatalogue = [
         "id": "immune-booster",
         "lead": false,
         "photo": "media/immune-booster.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/25ead63241f98fcd96b8a604a6584d2699559f9269bb39f3fabfe981ef350f95"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/25ead63241f98fcd96b8a604a6584d2699559f9269bb39f3fabfe981ef350f95",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10734/10735/products/60125",
+        "counterPrice": 250
       }
     ],
     "label": "Shots",
@@ -357,7 +582,9 @@ window.jujuCatalogue = [
         "id": "ham-e-twist",
         "lead": false,
         "photo": "media/ham-e-twist.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223148847851101.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223148847851101.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9453/products/60099",
+        "counterPrice": 1050
       },
       {
         "name": "Chicken Teriyaki",
@@ -366,7 +593,9 @@ window.jujuCatalogue = [
         "id": "chicken-teriyaki",
         "lead": true,
         "photo": "media/chicken-teriyaki.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223223438914973.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223223438914973.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9453/products/60101",
+        "counterPrice": 1050
       },
       {
         "name": "Egg & Bacon",
@@ -375,7 +604,9 @@ window.jujuCatalogue = [
         "id": "egg-e-bacon",
         "lead": false,
         "photo": "media/egg-e-bacon.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223264663229582.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223264663229582.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9453/products/60102",
+        "counterPrice": 1050
       },
       {
         "name": "Salmon",
@@ -384,7 +615,9 @@ window.jujuCatalogue = [
         "id": "salmon",
         "lead": false,
         "photo": "media/salmon.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223185496384553.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223185496384553.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9453/products/60100",
+        "counterPrice": 1050
       },
       {
         "name": "Garlic Club",
@@ -393,7 +626,9 @@ window.jujuCatalogue = [
         "id": "garlic-club",
         "lead": false,
         "photo": "media/garlic-club.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223095538313521.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223095538313521.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9453/products/60098",
+        "counterPrice": 990
       }
     ],
     "label": "Bagels",
@@ -410,7 +645,9 @@ window.jujuCatalogue = [
         "id": "roast-beef",
         "lead": true,
         "photo": "media/roast-beef.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223417116485814.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223417116485814.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9454/products/60105",
+        "counterPrice": 1250
       },
       {
         "name": "Pulled Pork",
@@ -419,7 +656,9 @@ window.jujuCatalogue = [
         "id": "pulled-pork",
         "lead": false,
         "photo": "media/pulled-pork.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223486830057754.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223486830057754.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9454/products/60107",
+        "counterPrice": 1250
       },
       {
         "name": "Burrata",
@@ -428,7 +667,9 @@ window.jujuCatalogue = [
         "id": "burrata",
         "lead": false,
         "photo": "media/burrata.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223451235650697.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223451235650697.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9454/products/60106",
+        "counterPrice": 1250
       },
       {
         "name": "Juju Wasabi",
@@ -437,7 +678,9 @@ window.jujuCatalogue = [
         "id": "juju-wasabi",
         "lead": false,
         "photo": "media/juju-wasabi.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223383660327693.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223383660327693.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9454/products/60104",
+        "counterPrice": 1090
       },
       {
         "name": "Veggie",
@@ -446,7 +689,9 @@ window.jujuCatalogue = [
         "id": "veggie",
         "lead": false,
         "photo": "media/veggie.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223343339256608.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223343339256608.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9454/products/60103",
+        "counterPrice": 990
       }
     ],
     "label": "Sanduíches",
@@ -463,7 +708,9 @@ window.jujuCatalogue = [
         "id": "thai",
         "lead": true,
         "photo": "media/thai.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223003554058977.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223003554058977.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60094",
+        "counterPrice": 1250
       },
       {
         "name": "Mr. Potato",
@@ -472,7 +719,42 @@ window.jujuCatalogue = [
         "id": "mr-potato",
         "lead": false,
         "photo": "media/mr-potato.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222942417804435.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222942417804435.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60093",
+        "counterPrice": 850,
+        "extras": {
+          "max": 3,
+          "items": [
+            {
+              "name": "Legumes Assados",
+              "price": 300
+            },
+            {
+              "name": "Frango",
+              "price": 300
+            },
+            {
+              "name": "Peito de Peru a Baixa Temperatura",
+              "price": 350
+            },
+            {
+              "name": "Pulled Pork",
+              "price": 350
+            },
+            {
+              "name": "Salmão Fumado",
+              "price": 400
+            },
+            {
+              "name": "Camarão C/ Sweet Chili",
+              "price": 450
+            },
+            {
+              "name": "Rosbife",
+              "price": 450
+            }
+          ]
+        }
       },
       {
         "name": "Quinoa",
@@ -481,7 +763,42 @@ window.jujuCatalogue = [
         "id": "quinoa",
         "lead": false,
         "photo": "media/quinoa.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222907960491007.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222907960491007.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60092",
+        "counterPrice": 850,
+        "extras": {
+          "max": 3,
+          "items": [
+            {
+              "name": "Legumes Assados",
+              "price": 300
+            },
+            {
+              "name": "Frango",
+              "price": 300
+            },
+            {
+              "name": "Peito de Peru a Baixa Temperatura",
+              "price": 350
+            },
+            {
+              "name": "Pulled Pork",
+              "price": 350
+            },
+            {
+              "name": "Salmão Fumado",
+              "price": 400
+            },
+            {
+              "name": "Camarão C/ Sweet Chili",
+              "price": 450
+            },
+            {
+              "name": "Rosbife",
+              "price": 450
+            }
+          ]
+        }
       },
       {
         "name": "Black Garden",
@@ -490,7 +807,42 @@ window.jujuCatalogue = [
         "id": "black-garden",
         "lead": false,
         "photo": "media/black-garden.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222868931263357.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222868931263357.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60091",
+        "counterPrice": 850,
+        "extras": {
+          "max": 3,
+          "items": [
+            {
+              "name": "Legumes Assados",
+              "price": 300
+            },
+            {
+              "name": "Frango",
+              "price": 300
+            },
+            {
+              "name": "Peito de Peru a Baixa Temperatura",
+              "price": 350
+            },
+            {
+              "name": "Pulled Pork",
+              "price": 350
+            },
+            {
+              "name": "Salmão Fumado",
+              "price": 400
+            },
+            {
+              "name": "Camarão C/ Sweet Chili",
+              "price": 450
+            },
+            {
+              "name": "Rosbife",
+              "price": 450
+            }
+          ]
+        }
       },
       {
         "name": "Cesar Salad",
@@ -499,7 +851,42 @@ window.jujuCatalogue = [
         "id": "cesar-salad",
         "lead": false,
         "photo": "media/cesar-salad.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/4076bf26cad793a727bf00d3364121e3aa64b4f9de4ae481ae38b428eae176fc"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/4076bf26cad793a727bf00d3364121e3aa64b4f9de4ae481ae38b428eae176fc",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60090",
+        "counterPrice": 800,
+        "extras": {
+          "max": 3,
+          "items": [
+            {
+              "name": "Legumes Assados",
+              "price": 300
+            },
+            {
+              "name": "Frango",
+              "price": 300
+            },
+            {
+              "name": "Peito de Peru a Baixa Temperatura",
+              "price": 350
+            },
+            {
+              "name": "Pulled Pork",
+              "price": 350
+            },
+            {
+              "name": "Salmão Fumado",
+              "price": 400
+            },
+            {
+              "name": "Camarão C/ Sweet Chili",
+              "price": 450
+            },
+            {
+              "name": "Rosbife",
+              "price": 450
+            }
+          ]
+        }
       },
       {
         "name": "Roasted",
@@ -508,7 +895,42 @@ window.jujuCatalogue = [
         "id": "roasted",
         "lead": false,
         "photo": "media/roasted.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222489577066959.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222489577066959.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60089",
+        "counterPrice": 750,
+        "extras": {
+          "max": 3,
+          "items": [
+            {
+              "name": "Legumes Assados",
+              "price": 300
+            },
+            {
+              "name": "Frango",
+              "price": 300
+            },
+            {
+              "name": "Peito de Peru a Baixa Temperatura",
+              "price": 350
+            },
+            {
+              "name": "Pulled Pork",
+              "price": 350
+            },
+            {
+              "name": "Salmão Fumado",
+              "price": 400
+            },
+            {
+              "name": "Camarão C/ Sweet Chili",
+              "price": 450
+            },
+            {
+              "name": "Rosbife",
+              "price": 450
+            }
+          ]
+        }
       },
       {
         "name": "Juju Fresh",
@@ -517,7 +939,42 @@ window.jujuCatalogue = [
         "id": "juju-fresh",
         "lead": false,
         "photo": "media/juju-fresh.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222309541728989.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794222309541728989.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9451/products/60088",
+        "counterPrice": 750,
+        "extras": {
+          "max": 3,
+          "items": [
+            {
+              "name": "Legumes Assados",
+              "price": 300
+            },
+            {
+              "name": "Frango",
+              "price": 300
+            },
+            {
+              "name": "Peito de Peru a Baixa Temperatura",
+              "price": 350
+            },
+            {
+              "name": "Pulled Pork",
+              "price": 350
+            },
+            {
+              "name": "Salmão Fumado",
+              "price": 400
+            },
+            {
+              "name": "Camarão C/ Sweet Chili",
+              "price": 450
+            },
+            {
+              "name": "Rosbife",
+              "price": 450
+            }
+          ]
+        }
       }
     ],
     "label": "Saladas",
@@ -534,7 +991,9 @@ window.jujuCatalogue = [
         "id": "croissant-salmon",
         "lead": true,
         "photo": "media/croissant-salmon.webp",
-        "illustrative": true
+        "illustrative": true,
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9452/products/60096",
+        "counterPrice": 700
       },
       {
         "name": "Egg & Bacon Croissant",
@@ -543,7 +1002,9 @@ window.jujuCatalogue = [
         "id": "croissant-egg-bacon",
         "lead": false,
         "photo": "media/croissant-egg-bacon.webp",
-        "illustrative": true
+        "illustrative": true,
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9452/products/60097",
+        "counterPrice": 650
       },
       {
         "name": "Ham & Twist Croissant",
@@ -552,7 +1013,9 @@ window.jujuCatalogue = [
         "id": "croissant-ham-e-twist",
         "lead": false,
         "photo": "media/croissant-ham-e-twist.webp",
-        "illustrative": true
+        "illustrative": true,
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9452/products/60095",
+        "counterPrice": 650
       }
     ],
     "label": "Croissants",
@@ -578,7 +1041,9 @@ window.jujuCatalogue = [
         "id": "croissant-de-compota-e-manteiga",
         "lead": true,
         "photo": "media/croissant-de-compota-e-manteiga.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223793046542960.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223793046542960.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9455/products/60109",
+        "counterPrice": 350
       },
       {
         "name": "Scone de compota e manteiga",
@@ -587,7 +1052,9 @@ window.jujuCatalogue = [
         "id": "scone-de-compota-e-manteiga",
         "lead": false,
         "photo": "media/scone-de-compota-e-manteiga.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223634717253635.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223634717253635.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9455/products/60108",
+        "counterPrice": 350
       }
     ],
     "label": "Padaria",
@@ -604,7 +1071,9 @@ window.jujuCatalogue = [
         "id": "salmao-fumado-espinafres-e-queijo-feta",
         "lead": true,
         "photo": "media/salmao-fumado-espinafres-e-queijo-feta.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224321861364197.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224321861364197.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10748/products/60123",
+        "counterPrice": 850
       },
       {
         "name": "Frango, cebola roxa caramelizada e queijo brie",
@@ -613,7 +1082,9 @@ window.jujuCatalogue = [
         "id": "frango-cebola-roxa-caramelizada-e-queijo-brie",
         "lead": false,
         "photo": "media/frango-cebola-roxa-caramelizada-e-queijo-brie.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224250481091742.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224250481091742.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10748/products/60124",
+        "counterPrice": 850
       },
       {
         "name": "Legumes assados",
@@ -622,7 +1093,9 @@ window.jujuCatalogue = [
         "id": "legumes-assados",
         "lead": false,
         "photo": "media/legumes-assados.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224165131199591.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224165131199591.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10748/products/60121",
+        "counterPrice": 650
       },
       {
         "name": "Bacon e alho francês",
@@ -631,7 +1104,9 @@ window.jujuCatalogue = [
         "id": "bacon-e-alho-frances",
         "lead": false,
         "photo": "media/bacon-e-alho-frances.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224222660717748.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224222660717748.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10748/products/60122",
+        "counterPrice": 650
       }
     ],
     "label": "Quiches",
@@ -648,7 +1123,9 @@ window.jujuCatalogue = [
         "id": "empanada-de-pato-com-laranja",
         "lead": true,
         "photo": "media/empanada-de-pato-com-laranja.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224031750211329.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224031750211329.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60118",
+        "counterPrice": 450
       },
       {
         "name": "Empanada de novilho e cebola frita",
@@ -657,7 +1134,9 @@ window.jujuCatalogue = [
         "id": "empanada-de-novilho-e-cebola-frita",
         "lead": false,
         "photo": "media/empanada-de-novilho-e-cebola-frita.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224054258606440.png"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224054258606440.png",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60119",
+        "counterPrice": 450
       },
       {
         "name": "Empanada de queijo e fiambre",
@@ -666,7 +1145,9 @@ window.jujuCatalogue = [
         "id": "empanada-de-queijo-e-fiambre",
         "lead": false,
         "photo": "media/empanada-de-queijo-e-fiambre.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224078809456443.png"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794224078809456443.png",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60120",
+        "counterPrice": 450
       },
       {
         "name": "Empanada de frango, palmito e queijo de cabra",
@@ -675,7 +1156,9 @@ window.jujuCatalogue = [
         "id": "empanada-de-frango-palmito-e-queijo-de-cabra",
         "lead": false,
         "photo": "media/empanada-de-frango-palmito-e-queijo-de-cabra.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223995226610055.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223995226610055.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60117",
+        "counterPrice": 450
       },
       {
         "name": "Empanada de banana, manteiga de amendoim e chocolate",
@@ -684,7 +1167,9 @@ window.jujuCatalogue = [
         "id": "empanada-de-banana-manteiga-de-amendoim-e-chocolate",
         "lead": false,
         "photo": "media/empanada-de-banana-manteiga-de-amendoim-e-chocolate.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223933512153951.png"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223933512153951.png",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60115",
+        "counterPrice": 390
       },
       {
         "name": "Empanada de maçã e canela",
@@ -693,7 +1178,9 @@ window.jujuCatalogue = [
         "id": "empanada-de-maca-e-canela",
         "lead": false,
         "photo": "media/empanada-de-maca-e-canela.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223962692519869.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223962692519869.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60116",
+        "counterPrice": 390
       },
       {
         "name": "Empanada de legumes e tomate seco",
@@ -702,14 +1189,18 @@ window.jujuCatalogue = [
         "id": "empanada-de-legumes-e-tomate-seco",
         "lead": false,
         "photo": "media/empanada-de-legumes-e-tomate-seco.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223902364665739.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/vso-so-backend/GV_PT/HSHAWK/attachment__1794223902364665739.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10747/products/60114",
+        "counterPrice": 390
       },
       {
         "id": "espinafres-e-ricota-unidade",
         "name": "Espinafres e Ricota (Unidade)",
         "price": 320,
         "desc": "Massa de farinha de aveia e batata doce.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10745/10746/products/60112",
+        "counterPrice": 320
       }
     ],
     "label": "Empanadas",
@@ -726,7 +1217,9 @@ window.jujuCatalogue = [
         "id": "brownie-de-chocolate",
         "lead": true,
         "photo": "media/brownie-de-chocolate.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429857/57419545-e0d0-4dd6-9ad2-b17c91ed484e.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429857/57419545-e0d0-4dd6-9ad2-b17c91ed484e.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9458/products/50351",
+        "counterPrice": 400
       },
       {
         "name": "Banana Bread",
@@ -735,7 +1228,9 @@ window.jujuCatalogue = [
         "id": "banana-bread",
         "lead": false,
         "photo": "media/banana-bread.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429856/5b38f2ca-9ba2-477d-a91a-615308576abb.jpg"
+        "photoSource": "https://glovo.dhmedia.io/image/global-menu-service/GV_PT/vendor/982575/product/42374429856/5b38f2ca-9ba2-477d-a91a-615308576abb.jpg",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/9458/products/50348",
+        "counterPrice": 390
       },
       {
         "name": "Cookie de Aveia Chocolate Negro",
@@ -814,7 +1309,9 @@ window.jujuCatalogue = [
         "id": "agua-pedras-limao",
         "lead": true,
         "photo": "media/agua-pedras-limao.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/14468de071ad4f590a84c3e4175861d7f3a6c4a425dce5f3968da12bab86c548"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/14468de071ad4f590a84c3e4175861d7f3a6c4a425dce5f3968da12bab86c548",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10744/products/50388",
+        "counterPrice": 190
       },
       {
         "name": "Água Pedras",
@@ -823,7 +1320,9 @@ window.jujuCatalogue = [
         "id": "agua-pedras",
         "lead": false,
         "photo": "media/agua-pedras.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/ebeaf853a7e267b872309eb3ca826bab8358d282c131b6a4e78f698ac4e5e448"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/ebeaf853a7e267b872309eb3ca826bab8358d282c131b6a4e78f698ac4e5e448",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10744/products/50386",
+        "counterPrice": 170
       },
       {
         "name": "Água Mineral",
@@ -832,77 +1331,99 @@ window.jujuCatalogue = [
         "id": "agua-mineral",
         "lead": false,
         "photo": "media/agua-mineral.webp",
-        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/c5b4e1cb9ea004f5fccb068ddfa2691697fb33ef61020b4ae94bc61aa6b46c9a"
+        "photoSource": "https://glovo.dhmedia.io/image/menus-glovo/products/c5b4e1cb9ea004f5fccb068ddfa2691697fb33ef61020b4ae94bc61aa6b46c9a",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10744/products/50385",
+        "counterPrice": 140
       },
       {
         "id": "espresso",
         "name": "ESPRESSO",
         "price": 120,
         "desc": "Café expresso intenso e concentrado.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/50371",
+        "counterPrice": 120
       },
       {
         "id": "descafeinado",
         "name": "DESCAFEINADO",
         "price": 130,
         "desc": "Café expresso descafeinado.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/50373",
+        "counterPrice": 130
       },
       {
         "id": "espresso-duplo",
         "name": "ESPRESSO DUPLO",
         "price": 220,
         "desc": "Duas doses de expresso para um café mais intenso.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60162",
+        "counterPrice": 220
       },
       {
         "id": "americano",
         "name": "AMERICANO",
         "price": 240,
         "desc": "Expresso diluído em água quente.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/50372",
+        "counterPrice": 240
       },
       {
         "id": "flat-white",
         "name": "FLAT WHITE",
         "price": 320,
         "desc": "Expresso com leite vaporizado e microespuma cremosa.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60163",
+        "counterPrice": 320
       },
       {
         "id": "latte",
         "name": "LATTE",
         "price": 360,
         "desc": "Café expresso com leite vaporizado e fina camada de espuma.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60164",
+        "counterPrice": 360
       },
       {
         "id": "cold-brew",
         "name": "COLD BREW",
         "price": 360,
         "desc": "Café preparado a frio ao longo de várias horas.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60165",
+        "counterPrice": 360
       },
       {
         "id": "capuccino",
         "name": "CAPUCCINO",
         "price": 380,
         "desc": "Café expresso, leite vaporizado e espuma de leite.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60166",
+        "counterPrice": 380
       },
       {
         "id": "cold-brew-latte",
         "name": "COLD BREW LATTE",
         "price": 420,
         "desc": "",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60167",
+        "counterPrice": 420
       },
       {
         "id": "matcha-latte",
         "name": "MATCHA LATTE",
         "price": 480,
         "desc": "Chá verde matcha e leite.",
-        "channel": "Uber Eats"
+        "channel": "Uber Eats",
+        "counterUrl": "https://doleyapp.com/entity/647be2dd-3624-426d-9985-596018fddc2f/juju-juice-bar/menu/4/10741/10743/products/60168",
+        "counterPrice": 480
       }
     ],
     "label": "Café e águas",

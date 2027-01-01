@@ -66,6 +66,9 @@ const server = http.createServer(async (req,res) => {
       await juice.getByRole('button',{name:'Ver seleção',exact:true}).click();
       assert.match(await page.locator('#selection-items').innerText(),/450 ml[\s\S]*6,50/);
       assert.match(await page.locator('#selection-items').innerText(),/350 ml[\s\S]*5,10/);
+      assert.match(await page.locator('#selection-total-value').innerText(),/11,60/);
+      const variantDraft=new URL(await page.locator('#selection-whatsapp').getAttribute('href')).searchParams.get('text');
+      assert.match(variantDraft,/450 ml.*6,50[\s\S]*350 ml.*5,10[\s\S]*11,60/);
       await page.getByRole('button',{name:'Fechar seleção'}).click();
       await stage.focus();
       await page.keyboard.press('ArrowRight');

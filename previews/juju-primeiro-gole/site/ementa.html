@@ -18,6 +18,7 @@
   <script defer src="montra.js"></script>
 </head>
 <body class="direct-menu">
+  <div class="browse-pane">
   <a class="skip" href="#balcao">Saltar para o balcão</a>
   <header class="mast">
     <a href="#inicio" class="brand" aria-label="JUJU Juice Bar, início"><img src="media/juju.svg" alt="" width="68" height="43"></a>
@@ -109,15 +110,15 @@
       </figure>
       <div class="visit-info">
         <address>Av. Duque de Ávila 40A<span>1050-083 Lisboa</span></address>
+        <p class="visit-time">Segunda a sábado · 08h00–19h30</p>
         <div class="visit-actions">
           <a class="add visit-route" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Duque+de+%C3%81vila+40A%2C+1050-083+Lisboa">Como chegar</a>
-          <a class="quiet visit-hours" href="https://www.instagram.com/jujuthejuicebar/">Horário no Instagram</a>
+          <a class="quiet visit-hours" href="https://www.instagram.com/jujuthejuicebar/">Instagram</a>
         </div>
       </div>
     </section>
   </main>
 
-  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><a class="dock-order" href="https://wa.me/351911810973" data-order target="_blank" rel="noopener">Pedir</a></aside>
   <footer id="canais">
     <span>PLUGUZ LIVEON</span>
     <nav aria-label="Contacto da JUJU">
@@ -125,6 +126,9 @@
       <a href="https://wa.me/351911810973" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </footer>
+  </div>
+  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><a class="dock-order" href="https://wa.me/351911810973" data-order target="_blank" rel="noopener"><span>Pedir</span><small id="dock-order-value" hidden></small></a></aside>
+
 
   <dialog id="details" aria-labelledby="details-title">
     <div class="detail-layout">
@@ -139,9 +143,10 @@
   <dialog id="selection" aria-labelledby="selection-title">
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
     <div id="selection-items"></div>
+    <div class="selection-total" id="selection-total" hidden><span id="selection-total-label"></span><strong id="selection-total-value"></strong></div>
     <div id="selection-order" hidden>
       <a class="add" id="selection-whatsapp" target="_blank" rel="noopener">Pedir no WhatsApp</a>
-      <p>Confirma o preço e a disponibilidade com a JUJU.</p>
+      <p id="selection-order-note"></p>
     </div>
     <a id="selection-browse" data-close class="add" href="#ementa">Ver ementa</a>
     <div class="selection-actions" id="selection-tools" hidden><button type="button" id="receipt" class="quiet">Ver talão</button><button type="button" id="copy-selection" class="quiet">Copiar seleção</button></div>

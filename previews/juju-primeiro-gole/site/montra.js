@@ -23,10 +23,6 @@
     {id:'cold-brew-latte',tail:'Latte',tone:'#30211f',light:'#865431',accent:'#f8d3ad',ingredients:['ice']},
     {id:'summer-glow',tail:'Glow',tone:'#4c2516',light:'#d37a29',accent:'#ffe1a3',ingredients:['orange','ice']},
   ];
-  const composition = [
-    ['summer-glow',-47,11,.59,-15,1],['bee-tropical',-38,3,.68,-12,2],['green-please',-28,3,.77,-11,3],['pink-therapy',-15,0,.91,-7,4],
-    ['juju-the-juice',0,-2,1.08,-1,7],['sun-kissed',16,0,.91,9,5],['smart-berry',30,4,.78,11,4],['cold-brew-latte',43,6,.68,13,3],
-  ];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
   let touch;
@@ -55,13 +51,12 @@
     ].join(';');
     return image;
   }
-  const ensemble=composition.map((args,index)=>cup(...args,index));
-  const shared=ingredients.map((id,i)=>asset(id,'montra-fruit fruit-'+i));
+  const ensemble=[...art.children];
 
   function render(index,dir=0) {
     active=(index+scenes.length+1)%(scenes.length+1);
     const scene=scenes[active-1];
-    const artItems=scene?[cup(scene.id,0,-1,1,-5,4),...scene.ingredients.map((id,i)=>asset(id,'montra-fruit fruit-'+i))]:[...ensemble,...shared];
+    const artItems=scene?[cup(scene.id,0,-1,1,-5,4),...scene.ingredients.map((id,i)=>asset(id,'montra-fruit fruit-'+i))]:ensemble;
     art.replaceChildren(...artItems);
     art.dataset.single=String(Boolean(scene));
     for (const [key,value] of Object.entries(scene||scenes[0])) {

@@ -18,6 +18,7 @@
   <script defer src="montra.js"></script>
 </head>
 <body>
+  <div class="browse-pane">
   <a class="skip" href="#balcao">Saltar para o balcão</a>
   <header class="mast">
     <a href="#inicio" class="brand" aria-label="JUJU Juice Bar, início"><img src="media/juju.svg" alt="" width="68" height="43"></a>
@@ -32,7 +33,20 @@
     <section class="film montra" aria-labelledby="film-title">
       <div class="film-frame">
         <div class="montra-stage" id="rev06-stage" tabindex="0" role="region" aria-label="Carrossel de bebidas JUJU" aria-describedby="montra-hint">
-          <div class="montra-art" id="montra-art" aria-hidden="true"></div>
+          <div class="montra-art" id="montra-art" data-single="false" aria-hidden="true">
+            <img class="montra-cup" src="media/alpha/summer-glow.webp" alt="" draggable="false" decoding="async" style="--x:-47%;--y:11%;--scale:0.59;--angle:-15deg;--depth:1;--drift-x:-24px;--drift-y:12px;--tilt:-5deg;--tempo:2.05s;--unfold-delay:220ms">
+            <img class="montra-cup" src="media/alpha/bee-tropical.webp" alt="" draggable="false" decoding="async" style="--x:-38%;--y:3%;--scale:0.68;--angle:-12deg;--depth:2;--drift-x:-23px;--drift-y:19px;--tilt:-5deg;--tempo:2.33s;--unfold-delay:165ms">
+            <img class="montra-cup" src="media/alpha/green-please.webp" alt="" draggable="false" decoding="async" style="--x:-28%;--y:3%;--scale:0.77;--angle:-11deg;--depth:3;--drift-x:-18px;--drift-y:26px;--tilt:-5deg;--tempo:2.61s;--unfold-delay:110ms">
+            <img class="montra-cup" src="media/alpha/pink-therapy.webp" alt="" draggable="false" decoding="async" style="--x:-15%;--y:0%;--scale:0.91;--angle:-7deg;--depth:4;--drift-x:-12px;--drift-y:12px;--tilt:-5deg;--tempo:2.89s;--unfold-delay:55ms">
+            <img class="montra-cup" src="media/alpha/juju-the-juice.webp" alt="" draggable="false" decoding="async" fetchpriority="high" style="--x:0%;--y:-2%;--scale:1.08;--angle:-1deg;--depth:7;--drift-x:5px;--drift-y:19px;--tilt:2deg;--tempo:2.05s;--unfold-delay:0ms">
+            <img class="montra-cup" src="media/alpha/sun-kissed.webp" alt="" draggable="false" decoding="async" style="--x:16%;--y:0%;--scale:0.91;--angle:9deg;--depth:5;--drift-x:13px;--drift-y:26px;--tilt:5deg;--tempo:2.33s;--unfold-delay:55ms">
+            <img class="montra-cup" src="media/alpha/smart-berry.webp" alt="" draggable="false" decoding="async" style="--x:30%;--y:4%;--scale:0.78;--angle:11deg;--depth:4;--drift-x:19px;--drift-y:12px;--tilt:5deg;--tempo:2.61s;--unfold-delay:110ms">
+            <img class="montra-cup" src="media/alpha/cold-brew-latte.webp" alt="" draggable="false" decoding="async" style="--x:43%;--y:6%;--scale:0.68;--angle:13deg;--depth:3;--drift-x:24px;--drift-y:19px;--tilt:5deg;--tempo:2.89s;--unfold-delay:165ms">
+            <img class="montra-fruit fruit-0" src="media/alpha/pomegranate.webp" alt="" draggable="false" decoding="async">
+            <img class="montra-fruit fruit-1" src="media/alpha/orange.webp" alt="" draggable="false" decoding="async">
+            <img class="montra-fruit fruit-2" src="media/alpha/mint.webp" alt="" draggable="false" decoding="async">
+            <img class="montra-fruit fruit-3" src="media/alpha/ice.webp" alt="" draggable="false" decoding="async">
+          </div>
         </div>
         <div class="film-title">
           <h1 id="film-title">Primeiro<br><em>gole.</em></h1>
@@ -110,15 +124,15 @@
       </figure>
       <div class="visit-info">
         <address>Av. Duque de Ávila 40A<span>1050-083 Lisboa</span></address>
+        <p class="visit-time">Segunda a sábado · 08h00–19h30</p>
         <div class="visit-actions">
           <a class="add visit-route" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Duque+de+%C3%81vila+40A%2C+1050-083+Lisboa">Como chegar</a>
-          <a class="quiet visit-hours" href="https://www.instagram.com/jujuthejuicebar/">Horário no Instagram</a>
+          <a class="quiet visit-hours" href="https://www.instagram.com/jujuthejuicebar/">Instagram</a>
         </div>
       </div>
     </section>
   </main>
 
-  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><a class="dock-order" href="https://wa.me/351911810973" data-order target="_blank" rel="noopener">Pedir</a></aside>
   <footer id="canais">
     <span>PLUGUZ LIVEON</span>
     <nav aria-label="Contacto da JUJU">
@@ -126,6 +140,9 @@
       <a href="https://wa.me/351911810973" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </footer>
+  </div>
+  <aside class="commerce-dock" aria-label="Acesso rápido"><a href="#ementa">Ementa</a><button type="button" data-selection>Seleção <span id="dock-count" aria-label="Artigos na seleção">0</span></button><a class="dock-order" href="https://wa.me/351911810973" data-order target="_blank" rel="noopener"><span>Pedir</span><small id="dock-order-value" hidden></small></a></aside>
+
 
   <dialog id="details" aria-labelledby="details-title">
     <div class="detail-layout">
@@ -140,9 +157,10 @@
   <dialog id="selection" aria-labelledby="selection-title">
     <div class="modal-head"><h2 id="selection-title">A minha seleção.</h2><button class="close" type="button" data-close aria-label="Fechar seleção">×</button></div>
     <div id="selection-items"></div>
+    <div class="selection-total" id="selection-total" hidden><span id="selection-total-label"></span><strong id="selection-total-value"></strong></div>
     <div id="selection-order" hidden>
       <a class="add" id="selection-whatsapp" target="_blank" rel="noopener">Pedir no WhatsApp</a>
-      <p>Confirma o preço e a disponibilidade com a JUJU.</p>
+      <p id="selection-order-note"></p>
     </div>
     <a id="selection-browse" data-close class="add" href="#ementa">Ver ementa</a>
     <div class="selection-actions" id="selection-tools" hidden><button type="button" id="receipt" class="quiet">Ver talão</button><button type="button" id="copy-selection" class="quiet">Copiar seleção</button></div>

@@ -50,3 +50,9 @@ A composição de oito bebidas parte da abertura JUJU mais recente em `910dd797a
 ## Pedido direto
 
 O contacto +351 911 810 973 corresponde ao número público da unidade do Saldanha. A ligação click-to-chat foi verificada no endereço público do WhatsApp, sem envio de mensagens. A mensagem leva os artigos, quantidades e tamanhos. A loja confirma disponibilidade, preço e condições de recolha ou entrega. A montra e o talão apresentam valores de balcão apenas quando confirmados. Os dados das plataformas acima documentam a origem histórica do catálogo.
+
+## Preços e extras de balcão
+
+Consulta de 1 de janeiro de 2027 à carta oficial do Saldanha no DoleyApp. 81 dos 88 artigos têm correspondência de preço com a carta de balcão e guardam a ligação individual em `counterUrl`. O pão de queijo de três unidades, dois cookies e quatro chocolates quentes ficam a confirmar. Seis fichas de salada aceitam até três extras publicados. A Thai não tem extras confirmados. Os tamanhos maiores são vendidos apenas quando o respetivo preço foi confirmado. A seleção, o talão e o WhatsApp distinguem total estimado de subtotal confirmado quando há valores pendentes.
+
+Horário habitual de segunda a sábado, 08h00–19h30, conforme o perfil público da unidade no Google Maps e a captura do Instagram da JUJU. O horário de feriados pode variar.

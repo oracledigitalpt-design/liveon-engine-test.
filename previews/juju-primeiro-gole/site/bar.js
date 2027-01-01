@@ -53,12 +53,22 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const money = new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
   const whatsapp = document.querySelector('[data-order]').getAttribute('href');
+  function basketTotals(lines) {
+    return {
+      cents:lines.reduce((sum,line)=>sum+(line.unitCents ?? 0)*line.quantity,0),
+      pending:lines.some(line=>line.unitCents === null),
+    };
+  }
   function requestText(lines) {
+    const {cents,pending}=basketTotals(lines);
     return [
       'Olá, JUJU Saldanha! Gostaria de pedir:',
-      ...lines.map(({name,quantity})=>quantity+' × '+name),
+      ...lines.map(({name,quantity,unitCents})=>quantity+' × '+name+' · '+
+        (unitCents===null?'preço a confirmar':money.format(quantity*unitCents/100))),
       '',
-      'Podem confirmar a disponibilidade e o preço? Obrigado!',
+      pending && !cents ? 'Total a confirmar.' :
+        (pending?'Subtotal dos artigos com preço: ':'Total estimado: ')+money.format(cents/100),
+      pending?'Valor final a confirmar com os restantes artigos.':'Podem confirmar a disponibilidade? Obrigado!',
     ].join('\n');
   }
   function whatsappLink(lines) {
@@ -90,20 +100,26 @@
     return img;
   }
   function lookup(id) { return items.find(item => item.id === id); }
-  function price(item) { return item.counter?.[0]?.price ?? null; }
+  function price(item) { return item.counter?.[0]?.price ?? item.counterPrice ?? null; }
   function hasSizes(item) { return item.counter?.length > 1; }
-  function lineFor(item, size) {
+  function lineFor(item, size, extras=[]) {
     const variant = size ? item.counter?.find(option => option.size === size) : item.counter?.[0];
     if (size && !variant) return;
+    const picked=(item.extras?.items || [])
+      .filter(option=>Array.isArray(extras) && extras.includes(option.name))
+      .slice(0,item.extras?.max);
+    const extraNames=picked.map(option=>option.name);
+    const base=variant?.price ?? item.counterPrice ?? null;
+    const name=[item.name,variant?.size,extraNames.length ? 'Extras: '+extraNames.join(', ') : ''].filter(Boolean).join(' · ');
     return {
-      key:JSON.stringify([item.id,variant?.size]), item, size:variant?.size,
-      name:variant ? item.name+' · '+variant.size : item.name,
-      unitCents:variant?.price ?? null,
+      key:JSON.stringify([item.id,variant?.size,extraNames]), item, size:variant?.size,
+      extras:extraNames, name,
+      unitCents:base === null ? null : base+picked.reduce((sum,option)=>sum+option.price,0),
     };
   }
   function source(item) {
-    if(!item.counter) return '';
-    return item.counter.map(variant=>variant.size).join(' / ')+' · Balcão';
+    if(item.counter) return item.counter.map(variant=>variant.size).join(' / ')+' · Balcão';
+    return item.counterPrice != null ? 'Balcão' : '';
   }
   function neighbors() {
     const index = category.items.findIndex(item => item.id === selected.id);
@@ -185,7 +201,7 @@
     $('product-price').textContent = price(item) === null
       ? 'Preço a confirmar' : (hasSizes(item) ? 'Desde ' : '') + money.format(price(item)/100);
     $('product-price-source').textContent = source(item);
-    $('product-price-source').hidden = !item.counter;
+    $('product-price-source').hidden = !source(item);
     $('scene-credit').hidden = !(illustrative.has(item.id) || item.illustrative);
     renderArt(item,dir);
   }
@@ -248,7 +264,7 @@
         image(item,'',true),node('strong',item.name),node('span',displayedPrice,'menu-item-price'),
         node('span','Escolher','menu-item-action')
       );
-      if(item.counter)open.append(node('small',source(item)));
+      if(source(item))open.append(node('small',source(item)));
       open.setAttribute('aria-label','Escolher '+item.name);
       open.dataset.details=item.id;
       card.append(open);
@@ -299,6 +315,15 @@
     if(item.desc)body.append(node('p',item.desc,'detail-description'));
 
     let size = item.counter?.[0]?.size;
+    const chosenExtras=new Set();
+    function currentLine(){return lineFor(item,size,[...chosenExtras]);}
+    function updateDetailsOrder(){
+      direct.href=whatsappLink([{...currentLine(),quantity:1}]);
+      const cents=currentLine().unitCents;
+      if(cents!==null)priceLabel.textContent=money.format(cents/100)+' · Balcão';
+      feedback.textContent='';
+      review.hidden=true;
+    }
     const add=node('button','Juntar à seleção','add');
     add.type='button';
     const review=node('button','Ver seleção','quiet');
@@ -323,28 +348,46 @@
         input.checked=index===0;
         input.addEventListener('change',()=>{
           size=variant.size;
-          feedback.textContent='';
-          review.hidden=true;
-          direct.href=whatsappLink([{...lineFor(item,size),quantity:1}]);
+          updateDetailsOrder();
         });
         option.append(input,node('span',variant.size),node('strong',money.format(variant.price/100)));
         sizes.append(option);
       });
       body.append(sizes);
-    } else if(size) {
-      body.append(node('p',size+' · '+money.format(price(item)/100)+' ao balcão','detail-single-size'));
     }
-
+    if(item.extras){
+      const extras=node('fieldset','','detail-extras');
+      extras.append(node('legend','Extras · até '+item.extras.max));
+      for(const option of item.extras.items){
+        const label=node('label','','detail-extra');
+        const input=node('input');
+        input.type='checkbox';
+        input.addEventListener('change',()=>{
+          if(input.checked)chosenExtras.add(option.name);
+          else chosenExtras.delete(option.name);
+          for(const checkbox of extras.querySelectorAll('input')){
+            checkbox.disabled=!checkbox.checked && chosenExtras.size>=item.extras.max;
+          }
+          updateDetailsOrder();
+        });
+        label.append(input,node('span',option.name),node('strong','+'+money.format(option.price/100)));
+        extras.append(label);
+      }
+      body.append(extras);
+    }
+    const priceLabel=node('p','Preço a confirmar com a JUJU.','detail-single-size');
+    body.append(priceLabel);
     add.addEventListener('click',()=>{
-      addItems([item],size);
+      addItems([item],size,[...chosenExtras]);
       feedback.textContent=size ? size+' na seleção.' : 'Adicionado à seleção.';
       review.hidden=false;
     });
     const actions=node('div','','details-actions');
     actions.append(add,review);
 
-    const direct=link('Pedir este artigo no WhatsApp',whatsappLink([{...lineFor(item,size),quantity:1}]),'quiet');
-    if(!size)body.append(node('p','Preço a confirmar com a JUJU.','detail-single-size'));
+    const direct=link('Pedir este artigo no WhatsApp',whatsapp,'quiet');
+    updateDetailsOrder();
+    if(size && !hasSizes(item))priceLabel.prepend(size+' · ');
     const share=node('button','Copiar ligação','quiet detail-share');
     share.type='button';
     share.setAttribute('aria-label','Copiar ligação do artigo');
@@ -380,9 +423,9 @@
 
   try {
     const saved=JSON.parse(sessionStorage.getItem('juju-selection') || '[]');
-    for (const [id, quantity, size] of saved) {
+    for (const [id, quantity, size, extras] of saved) {
       const item=lookup(id);
-      const line=item && lineFor(item,size);
+      const line=item && lineFor(item,size,extras);
       if (line && Number.isInteger(quantity) && quantity>0 && quantity<=99) {
         basket.set(line.key,{...line,quantity});
       }
@@ -391,11 +434,21 @@
 
   function updateBasket() {
     try {
-      sessionStorage.setItem('juju-selection',JSON.stringify([...basket.values()].map(({item,quantity,size})=>[item.id,quantity,size])));
+      sessionStorage.setItem('juju-selection',JSON.stringify([...basket.values()].map(({item,quantity,size,extras})=>[item.id,quantity,size,extras])));
     } catch {}
-    const count=[...basket.values()].reduce((sum,entry)=>sum+entry.quantity,0);
+    const lines=[...basket.values()];
+    const count=lines.reduce((sum,entry)=>sum+entry.quantity,0);
+    const {cents,pending}=basketTotals(lines);
     $('selection-count').textContent=count;
     $('dock-count').textContent=count;
+    $('dock-order-value').hidden=!count;
+    $('dock-order-value').textContent=pending ? (cents ? 'Subtotal '+money.format(cents/100) : 'A confirmar') : money.format(cents/100);
+    $('selection-total').hidden=!count;
+    $('selection-total-label').textContent=pending ? 'Subtotal confirmado' : 'Total estimado';
+    $('selection-total-value').textContent=pending&&!cents?'A confirmar':money.format(cents/100);
+    $('selection-order-note').textContent=pending
+      ? 'Confirma o valor dos restantes artigos e a disponibilidade com a JUJU.'
+      : 'A JUJU confirma a disponibilidade ao receber o pedido.';
     $('selection-order').hidden=!count;
     const messageLink=whatsappLink([...basket.values()]);
     $('selection-whatsapp').href=messageLink;
@@ -414,14 +467,14 @@
         updateBasket();
       });
       const description=node('span',name);
-      description.append(node('small',line.size ? money.format(line.unitCents/100)+' · Balcão' : 'Preço a confirmar','selection-unit'));
+      description.append(node('small',line.unitCents===null ? 'Preço a confirmar' : money.format(line.unitCents*quantity/100),'selection-unit'));
       row.append(description,node('strong','× '+quantity),remove);
       return row;
     }));
     if(!basket.size)$('selection-items').append(node('p','Ainda não juntaste produtos.'));
   }
-  function addItems(products, size) {
-    const chosen=products.filter(Boolean).map(item=>lineFor(item,size)).filter(Boolean);
+  function addItems(products, size, extras) {
+    const chosen=products.filter(Boolean).map(item=>lineFor(item,size,extras)).filter(Boolean);
     if(!chosen.length)return;
     for(const line of chosen){
       const quantity=Math.min(99,(basket.get(line.key)?.quantity||0)+1);
@@ -496,8 +549,12 @@
   $('receipt').addEventListener('click',()=>{
     if(!basket.size)return;
     selection.close();
-    receiptWhatsApp.href=whatsappLink([...basket.values()]);
-    receipt.open({items:[...basket.values()].map(({name,quantity,unitCents})=>({name,quantity,unitCents}))});
+    const lines=[...basket.values()];
+    const {cents,pending}=basketTotals(lines);
+    receiptWhatsApp.href=whatsappLink(lines);
+    receipt.open({items:lines});
+    paper.querySelector('.lr-total span').textContent=pending ? 'Subtotal confirmado' : 'Total estimado';
+    paper.querySelector('.lr-total strong').textContent=pending&&!cents?'A confirmar':money.format(cents/100);
   });
 
   const params=new URLSearchParams(location.search);
