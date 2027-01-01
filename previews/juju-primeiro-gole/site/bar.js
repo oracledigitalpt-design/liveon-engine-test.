@@ -234,7 +234,7 @@
       open.append(image(item,'',true),node('strong',item.name),node('span',displayedPrice));
       open.setAttribute('aria-label','Ver ficha de '+item.name);
       open.dataset.details=item.id;
-      const add=node('button','+','quick-add');
+      const add=node('button',hasSizes(item) ? 'Tamanho' : 'Juntar','quick-add');
       add.type='button';
       add.dataset.addProduct=item.id;
       add.setAttribute('aria-label',hasSizes(item)
@@ -416,9 +416,9 @@
     updateBasket();
     $('notice').textContent=chosen.map(line=>line.name).join(' e ')+' na seleção';
     if(trigger?.classList.contains('quick-add')){
-      trigger.textContent='✓';
+      trigger.textContent='Adicionado';
       if(trigger.feedback)clearTimeout(trigger.feedback);
-      trigger.feedback=setTimeout(()=>{trigger.textContent='+';},1000);
+      trigger.feedback=setTimeout(()=>{trigger.textContent='Juntar';},1250);
     }
     if(!reduced.matches)$('selection-count').animate([{scale:1.35},{scale:1}],{duration:280});
   }

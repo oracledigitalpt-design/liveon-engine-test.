@@ -97,13 +97,17 @@ main{overflow-x:clip}
 .visual-menu .gallery-controls label{width:min(270px,100%);font-weight:680}
 .visual-menu .gallery-controls input,.visual-menu .gallery-controls select{border:0;border-bottom:1px solid #875278;background:transparent;padding-inline:0;color:var(--ink)}
 .visual-menu #all-products{grid-template-columns:repeat(auto-fill,minmax(min(153px,45%),1fr));gap:22px 18px}
-.menu-item{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) 44px;gap:4px 8px;padding:0 0 13px;border-bottom:1px solid #71465d3a}
+.menu-item{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;padding:0 0 8px;border-bottom:1px solid #71465d20}
 .menu-item .gallery-item{grid-column:1/-1;text-align:left;padding:0;min-width:0}
 .menu-item .gallery-item img{height:clamp(94px,12vw,166px);width:100%;object-fit:contain;margin-bottom:6px}
-.menu-item strong{font-size:1rem}
+.menu-item strong{font-size:1rem;font-weight:690}
 .menu-item > small{grid-column:1;color:#755366;font-size:.7rem;align-self:center}
-.menu-item .quick-add{grid-column:2;grid-row:2;min-height:40px;background:#edd9df;border-radius:50%;font-size:1.3rem;font-weight:700}
-.menu-item .quick-add:hover{background:#dcb4c5}
+.menu-item .quick-add{
+  grid-column:2;grid-row:2;min-height:44px;min-width:44px;padding:0 0 0 4px;
+  justify-self:end;text-align:right;font-size:.74rem;font-weight:730;
+  text-decoration:underline;text-decoration-color:#8f5a78;text-underline-offset:.2em
+}
+.menu-item .quick-add:hover{text-decoration-thickness:2px}
 #show-more{margin-top:22px}
 .commerce-dock{display:none}
 .selection-actions{display:flex;flex-wrap:wrap;gap:12px 24px}
