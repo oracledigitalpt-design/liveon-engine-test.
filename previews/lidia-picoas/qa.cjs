@@ -27,6 +27,10 @@ const dir=process.env.LIDIA_QA||'lidia/qa-output';
   await page.waitForTimeout(380);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
   assert.equal(await own('.dish').count(),44);
+  assert.equal(await own('.dish-description').count(),44);
+  assert.equal(await own('.lettering').count(),0);
+  assert.equal(await own('.rooms .room').count(),3);
+  await own('.room-jardim img').evaluate(img=>img.decode());
   assert.equal(await own('.plate-one').evaluate(img=>img.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))),false);
   if(mode!=='small')await page.screenshot({path:dir+'/'+mode+'-jardim.jpg',quality:90});
   for(const beat of [1,2]){
@@ -35,6 +39,8 @@ const dir=process.env.LIDIA_QA||'lidia/qa-output';
    await page.waitForTimeout(460);
    const className=beat===1?'.room-sala':'.room-esplanada';
    await own(className).evaluate(img=>img.decode());
+   await page.waitForFunction(selector=>Number(getComputedStyle(document.querySelector(selector)).opacity)>.98,className);
+   assert.equal(await own('.rooms').evaluate(el=>Number(getComputedStyle(el).zIndex)>=0),true);
    if(mode!=='small')await page.screenshot({path:dir+'/'+mode+'-scene-'+beat+'.jpg',quality:90});
   }
   await own('.top a[href="#ementa"]').click();

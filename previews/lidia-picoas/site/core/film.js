@@ -60,7 +60,11 @@ export function mountFilm() {
     stage.style.setProperty('--y',y+'px');
     stage.style.setProperty('--p',p);
     const opacity=index=>index===from ? 1-t : index===from+1 ? t : 0;
-    rooms.forEach((room,i)=>room.style.opacity=opacity(i));
+    // Keep an opaque base during a crossfade, rather than fading both photos into the stage background.
+    rooms.forEach((room,i)=>{
+      room.style.zIndex=String(i===from+1?2:i===from?1:0);
+      room.style.opacity=String(i===from?1:i===from+1?t:0);
+    });
     plates.forEach((plate,i)=>{
       const alpha=opacity(i);
       plate.style.opacity=alpha;

@@ -54,3 +54,18 @@ for name in sorted(names):
     changed += 1
     print(f"{name}: removed {len(remove)} isolated edge component(s)")
 print(f"Lidia cutout cleanup: {changed} assets modified")
+
+# The prawn plate source has a visible neighbouring-object sliver on its
+# rightmost edge (inspected at source resolution). Clear this narrow strip
+# explicitly, independently of the generic fragment heuristic. The bowl's
+# right edge ends before the strip; preserve the full plate and antennae.
+path = root / "tiger-prawns.webp"
+with Image.open(path) as source:
+    a = np.array(source.convert("RGBA"))
+height, width = a.shape[:2]
+cut = int(round(width * 0.959))
+a[:, cut:] = 0
+Image.fromarray(a, "RGBA").save(path, "WEBP", quality=90, method=4)
+with Image.open(path) as cleaned:
+    assert np.asarray(cleaned.convert("RGBA"))[:, cut:, 3].max() == 0
+print("tiger-prawns: inspected right-edge sliver cleared")

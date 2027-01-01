@@ -1,7 +1,7 @@
-import { items, categories, venue } from './menu.js?v=2.1';
-import { mountFilm } from './core/film.js';
+import { items, categories, venue } from './menu.js?v=2.2';
+import { mountFilm } from './core/film.js?v=2.2';
 import { mountReceipt } from './core/receipt.js';
-import { mountReservation } from './core/reservation.js?v=2.1';
+import { mountReservation } from './core/reservation.js?v=2.2';
 
 const $ = query => document.querySelector(query);
 const menu = $('#menu-grid');
@@ -66,7 +66,10 @@ function menuCard(item,index) {
   const price=document.createElement('span');
   price.className='dish-price';
   price.textContent=item.cents===null?'Confirmar na casa':money(item.cents);
-  button.append(art,name,price);
+  const description=document.createElement('span');
+  description.className='dish-description';
+  description.textContent=item.description;
+  button.append(art,name,description,price);
   return button;
 }
 

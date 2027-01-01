@@ -9,10 +9,10 @@
   <title>Lídia Restaurante & Bar · Picoas | LIVEON</title>
   <link rel="icon" href="media/lidia-logo.webp">
   <link rel="preload" href="media/jardim-mobile.webp" as="image" media="(max-width: 700px)">
-  <link rel="stylesheet" href="style.css?v=2.1">
+  <link rel="stylesheet" href="style.css?v=2.2">
   <link rel="stylesheet" href="core/receipt.css">
   <script defer src="core/liveon-sensory.js"></script>
-  <script type="module" src="app.js?v=2.1"></script>
+  <script type="module" src="app.js?v=2.2"></script>
 </head>
 <body>
   <a class="skip" href="#ementa">Saltar para a carta</a>
@@ -34,12 +34,11 @@
             <source media="(max-width:700px)" srcset="media/jardim-mobile.webp">
             <img src="media/jardim.webp" alt="" width="1400" height="840" draggable="false" fetchpriority="high">
           </picture>
-          <img class="room room-sala" src="media/sala.webp" alt="" width="1400" height="840" draggable="false" loading="lazy">
-          <img class="room room-esplanada" src="media/esplanada.webp" alt="" width="1400" height="840" draggable="false" loading="lazy">
+          <img class="room room-sala" src="media/sala.webp" alt="" width="667" height="1000" draggable="false" loading="eager" decoding="async">
+          <img class="room room-esplanada" src="media/esplanada.webp" alt="" width="885" height="900" draggable="false" loading="eager" decoding="async">
         </div>
         <div class="room-veil"></div>
         <canvas id="atmosphere" aria-hidden="true"></canvas>
-        <div class="lettering" aria-hidden="true">Lídia</div>
         <div class="table-art" aria-hidden="true">
           <img class="plate plate-one" src="media/polvo-cinema.webp" srcset="media/polvo-mobile.webp 720w, media/polvo-cinema.webp 1130w" sizes="(max-width: 700px) 100vw, 65vw" alt="" width="1130" height="761" draggable="false" fetchpriority="high">
           <img class="plate plate-two" src="media/steak.webp" alt="" width="380" height="300" draggable="false" loading="lazy">
@@ -68,9 +67,9 @@
         <div class="film-bottom">
           <a id="film-next" href="#ementa" class="swipe-cue"><i aria-hidden="true"></i>Desliza para cima</a>
           <div id="film-controls" role="group" aria-label="Ambientes do Lídia">
-            <button type="button" data-scene="0" aria-label="Jardim interior" aria-pressed="true">01</button>
-            <button type="button" data-scene="1" aria-label="Sala" aria-pressed="false">02</button>
-            <button type="button" data-scene="2" aria-label="Esplanada" aria-pressed="false">03</button>
+            <button type="button" data-scene="0" aria-label="Jardim interior" aria-pressed="true">Jardim</button>
+            <button type="button" data-scene="1" aria-label="Sala" aria-pressed="false">Sala</button>
+            <button type="button" data-scene="2" aria-label="Esplanada" aria-pressed="false">Esplanada</button>
           </div>
         </div>
       </div>
