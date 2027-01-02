@@ -23,3 +23,11 @@ html,body{background:var(--paper)}.shell{overflow-x:clip}.logo-wrap{min-width:0}
   .elite-visit{order:6}
   .shell>.footer{order:7}
 }
+
+/* Elite only: reserve separate layout rows for image and readable product copy. */
+.rail .tile{display:grid!important;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto 1fr;align-items:start;gap:8px 4px!important;min-height:0!important;height:auto!important;padding:8px 4px 14px!important}
+.rail .tile .thumb{position:relative!important;inset:auto!important;grid-column:1/-1;grid-row:1;width:100%!important;height:clamp(110px,15vw,180px)!important;display:block;object-fit:contain!important;margin:0!important;transform:none!important}
+.rail .tile .tile-copy{grid-column:1;grid-row:2;position:relative!important;align-self:start;justify-content:start;min-width:0!important;padding:0!important;overflow-wrap:anywhere;z-index:2}
+.rail .tile .tile-add{position:relative!important;inset:auto!important;grid-column:2;grid-row:2;align-self:start;justify-self:end;width:44px!important;height:44px!important;z-index:4}
+.rail .tile .tile-copy strong,.rail .tile .elite-card-desc{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+@media(max-width:620px){.rail .tile .thumb{height:clamp(100px,32vw,150px)!important}.rail .tile{gap:7px 3px!important}.rail .tile .tile-copy strong{font-size:12px!important}}
