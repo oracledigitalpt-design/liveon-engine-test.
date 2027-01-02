@@ -4,3 +4,6 @@ Independent branded copy of approved LIVEON Generic. Menu from public Eatbu (wee
 ## 2027-01-02 · Recuperação do lote 01
 Base verificada: 9065459c484e6da8ceb5fa7d4ebc4ba417365cea. Os nove recortes vieram do mesmo original, verificado por SHA-256. A opacidade de alguns produtos tinha sido quantizada abaixo de 254. A extração agora calibra a opacidade pelo interior do objeto e verifica dimensões, margens transparentes e foreground opaco antes e depois do WebP.
 Comando local: `python previews/mercearia-elite/package.py`. Resultado: 94 artigos, 14 categorias e 32 ilustrações, sintaxe JavaScript verificada. Próximo passo: integrar a cobertura em falta na mesma implementação.
+
+## Cobertura completa
+A demo preserva o motor LIVEON, os 94 artigos configurados e as 14 categorias. As 62 novas associações apontam para WebP alpha em `imported/release/`. As imagens de referência e os IDs exatos dos seis lotes, respectivos SHA-256 e atribuições estão em `asset-sources.json`. Os originais e recortes PNG foram preparados no arquivo `Mercearia_Elite_Assets.zip`. A página liga à ementa oficial da casa e distingue preços da casa e referências de delivery. O preço e título da empada familiar seguem o PDF oficial, que não especifica o recheio. O talão apenas simula o envio.

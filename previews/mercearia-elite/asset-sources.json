@@ -1,0 +1,137 @@
+{
+  "photos": {
+    "arroz": {
+      "url": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+      "attribution": "Douglas Perkins (CC0 1.0); recorte PLUGUZ",
+      "kind": "foto ilustrativa"
+    },
+    "leite-choc": {
+      "url": "https://commons.wikimedia.org/wiki/File:Chocolate_milk.jpg",
+      "attribution": "Sugar Bear (domínio público); recorte PLUGUZ",
+      "kind": "foto ilustrativa"
+    },
+    "compal-frutos": {
+      "url": "https://www.compal.pt/frutologia/produtos/sumos-nectares/vital/frutos-vermelhos/",
+      "attribution": "Imagem oficial Compal; recorte da embalagem individual pela PLUGUZ",
+      "kind": "referência de embalagem"
+    },
+    "esparguete": {
+      "url": "https://commons.wikimedia.org/wiki/File:Spaghetti,_cooked,_in_bowl.jpg",
+      "attribution": "Bodhi Peace (CC BY-SA 4.0); recorte e ajuste de luminosidade PLUGUZ; imagem derivada sob CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kind": "foto ilustrativa"
+    },
+    "compal-pessego": {
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/85f4019202a40c7fa65eb54c070b2c5b/4218ca1d09174218364162cd0b1a8cc1.jpeg",
+      "attribution": "Packshot publicado na carta Uber Eats da Mercearia Elite. Recorte PLUGUZ.",
+      "kind": "referência de embalagem"
+    },
+    "compal-pera": {
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/2bbcffaa9412b3135cd06a8ed941b560/4218ca1d09174218364162cd0b1a8cc1.jpeg",
+      "attribution": "Packshot publicado na carta Uber Eats da Mercearia Elite. Recorte PLUGUZ.",
+      "kind": "referência de embalagem"
+    },
+    "compal-manga": {
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/6c154369373b7197766a76c600285b88/4218ca1d09174218364162cd0b1a8cc1.jpeg",
+      "attribution": "Packshot publicado na carta Uber Eats da Mercearia Elite. Recorte PLUGUZ.",
+      "kind": "referência de embalagem"
+    },
+    "compal-maracuja": {
+      "url": "https://tb-static.uber.com/prod/image-proc/processed_images/eac1884e7857c472e7469098223fd100/4218ca1d09174218364162cd0b1a8cc1.jpeg",
+      "attribution": "Packshot publicado na carta Uber Eats da Mercearia Elite. Recorte PLUGUZ.",
+      "kind": "referência de embalagem"
+    }
+  },
+  "generatedSheets": [
+    {
+      "file": "lote-02.png",
+      "sha256": "297987dc85fd2e78a5cc109a7c97625f89e4fc3ff2893d0bdd997ff23db00f89",
+      "items": [
+        "farofias",
+        "farofias-bowl",
+        "farinheira",
+        "croquete-alheira",
+        "empada-familiar",
+        "bola",
+        "hamb-prato",
+        "maminha",
+        "bife-peru"
+      ]
+    },
+    {
+      "file": "lote-03.png",
+      "sha256": "3b98efecde45aa7244d1050f82df571de947f950d14dc797e0d95957a49a1c84",
+      "items": [
+        "crumble",
+        "muffin-maca",
+        "muffin-choc",
+        "muffin-frutos",
+        "bolo-mousse-fatia",
+        "maracuja-fatia",
+        "bolo-limao",
+        "bolo-cenoura",
+        "baby-iogurte"
+      ]
+    },
+    {
+      "file": "lote-04.png",
+      "sha256": "0eafcbffb36d47b64608f27a16335eff415fb784d96c382f37483d76b02c8b5d",
+      "items": [
+        "cheesecake",
+        "bolo-mousse",
+        "semifrio",
+        "torrada",
+        "rissol",
+        "coxinha",
+        "croquete",
+        "choco",
+        "empada"
+      ]
+    },
+    {
+      "file": "lote-05.png",
+      "sha256": "a4176492e284b9b88060fe290238a01c3d12afd3e4198e1c37f25f75235a57ff",
+      "items": [
+        "tosta-mista",
+        "tosta-cabra",
+        "tosta-frango",
+        "tosta-mozarela",
+        "tosta-queijo",
+        "rissois-arroz",
+        "bac-natas",
+        "lasanha",
+        "caril-gambas"
+      ]
+    },
+    {
+      "file": "lote-06.png",
+      "sha256": "255c4d46dd354ec7ed329e1b0c8b77e4743e2d2dc4413067e5dc264a922714fc",
+      "items": [
+        "prego",
+        "hamb-elite",
+        "bife-frango",
+        "carbonara",
+        "penne",
+        "fusilli",
+        "camponesa",
+        "pastor",
+        "grega"
+      ]
+    },
+    {
+      "file": "lote-07.png",
+      "sha256": "c40c48c24cbb442f8bb3e6fb8371289dc456a2b72af07e5809990f36d56eb291",
+      "items": [
+        "crepe-camarao",
+        "crepe-frango",
+        "crepe-misto",
+        "crepe-cogumelos",
+        "om-mista",
+        "om-frango",
+        "om-simples",
+        "om-cogumelos",
+        "om-camarao"
+      ]
+    }
+  ]
+}

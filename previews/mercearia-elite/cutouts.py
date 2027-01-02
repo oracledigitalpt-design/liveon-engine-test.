@@ -3,7 +3,7 @@ from io import BytesIO
 
 import numpy as np
 from PIL import Image, ImageOps
-from scipy.ndimage import binary_fill_holes, label
+from scipy.ndimage import binary_dilation, binary_fill_holes, label
 
 
 def extract_sheet(original, ids, output, *, legacy=False, png_directory=None):
@@ -14,9 +14,14 @@ def extract_sheet(original, ids, output, *, legacy=False, png_directory=None):
             raise ValueError("The original sheet has no transparency channel")
         pixels = np.array(image.convert("RGBA"))
     alpha = pixels[:, :, 3]
-    labels, _ = label(alpha > 10, structure=np.ones((3, 3), dtype=bool))
-    counts = np.bincount(labels.ravel())
-    counts[0] = 0
+    for threshold in ([10] if legacy else [10, 64, 128, 180]):
+        labels, _ = label(alpha > threshold, structure=np.ones((3, 3), dtype=bool))
+        counts = np.bincount(labels.ravel())
+        counts[0] = 0
+        if np.count_nonzero(counts > alpha.size * .007) == 9:
+            break
+    else:
+        raise ValueError("The original sheet does not contain nine separate products")
     components = []
     for component in np.argsort(counts)[-9:]:
         if not counts[component]:
@@ -32,11 +37,20 @@ def extract_sheet(original, ids, output, *, legacy=False, png_directory=None):
     for index, (id_, (component, left, top, right, bottom)) in enumerate(zip(ids, ordered)):
         if not legacy:
             row, column = divmod(index, 3)
-            cell = (column * width / 3, row * height / 3, (column + 1) * width / 3, (row + 1) * height / 3)
-            if left <= cell[0] or top <= cell[1] or right >= cell[2] or bottom >= cell[3]:
-                raise ValueError(f"{id_}: product reaches outside its cell {cell}")
+            center_x = (left + right) / 2
+            center_y = (top + bottom) / 2
+            if int(center_x * 3 / width) != column or int(center_y * 3 / height) != row:
+                raise ValueError(f"{id_}: product is not centered in its assigned cell")
+            if min(left, top, width - right, height - bottom) < 1:
+                raise ValueError(f"{id_}: product touches the original canvas edge")
+        if threshold > 10:
+            left, top = max(0, left - 2), max(0, top - 2)
+            right, bottom = min(width, right + 2), min(height, bottom + 2)
         crop = pixels[top:bottom, left:right].copy()
-        mask = binary_fill_holes(labels[top:bottom, left:right] == component)
+        local_labels = labels[top:bottom, left:right]
+        mask = binary_fill_holes(local_labels == component)
+        if threshold > 10:
+            mask |= binary_dilation(mask, iterations=2) & (local_labels == 0)
         # Some transparent exports quantize opaque pixels to 252–254. Use the
         # solid interior plateau, keeping proportional coverage on soft edges.
         solid_alpha = int(round(np.percentile(crop[:, :, 3][mask], 90)))
