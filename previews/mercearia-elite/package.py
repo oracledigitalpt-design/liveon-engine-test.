@@ -5,32 +5,19 @@ src=Path(__file__).parent
 dst=root/'dist/mercearia-elite'
 dst.mkdir(parents=True,exist_ok=True)
 media=dst/'media';media.mkdir(exist_ok=True)
-from PIL import Image,ImageOps
-import numpy as np
-from scipy.ndimage import label,binary_fill_holes
-from io import BytesIO
+from PIL import Image
 from hashlib import sha256
+from cutouts import extract_sheet
+
 generated=media/'generated'
 generated.mkdir(exist_ok=True)
 original=b''.join((src/'batches/lote-01'/f'{i:02d}.part').read_bytes() for i in range(13))
 assert sha256(original).hexdigest()=='e53e0da8f914d7961ea0b0747b58909428b711c911566166b0187e1294bf8f5e'
-a=np.asarray(Image.open(BytesIO(original)).convert('RGBA')).copy()
-labels,n=label(a[:,:,3]>10)
-counts=np.bincount(labels.ravel());counts[0]=0
-objects=[]
-for j in np.argsort(counts)[-9:]:
-    yy,xx=np.where(labels==j)
-    objects.append((int(j),int(xx.min()),int(yy.min()),int(xx.max()+1),int(yy.max()+1)))
-objects.sort(key=lambda t:(t[2]+t[4])/2)
-objects=sum([sorted(objects[i:i+3],key=lambda t:t[1]) for i in range(0,9,3)],[])
-for name,(j,x0,y0,x1,y1) in zip(["arroz-pato","bac-bras","alheira","pudim","mousse","quiche","caril-frango","tosta-atum","cheesecake-fatia"],objects):
-    c=a[y0:y1,x0:x1].copy()
-    mask=binary_fill_holes(labels[y0:y1,x0:x1]==j)
-    c[:,:,3]=np.where(mask,c[:,:,3],0)
-    c[:,:,3]=np.minimum(c[:,:,3].astype(np.uint16)*255//254,255).astype(np.uint8)
-    im=ImageOps.expand(Image.fromarray(c),border=12,fill=(0,0,0,0))
-    assert im.getchannel('A').getextrema()==(0,255)
-    im.save(generated/(name+'.webp'),quality=92,method=4)
+extract_sheet(original, [
+    'arroz-pato', 'bac-bras', 'alheira',
+    'pudim', 'mousse', 'quiche',
+    'caril-frango', 'tosta-atum', 'cheesecake-fatia',
+], generated, legacy=True)
 # Reuse approved library images without new generations.
 from PIL import ImageDraw,ImageFilter,ImageChops
 scone=Image.open(root/'previews/juju-primeiro-gole/site/media/alpha/scone-de-compota-e-manteiga.webp').convert('RGBA')

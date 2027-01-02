@@ -1,2 +1,6 @@
 # Mercearia Elite · LIVEON
 Independent branded copy of approved LIVEON Generic. Menu from public Eatbu (weekday lunch menu) and Uber Eats; delivery reference prices, no assertion of in-store prices. No seasonal Mother's Day item. No generated photography; reused matching illustrative assets, with honest placeholders for unverified images. Demo order and receipt only; no real messages or payments. Official reservation link and phone. Source URLs: https://merceariaelite.eatbu.com/?lang=pt and https://www.ubereats.com/pt/store/mercearia-elite/DxPa6D-HTR6nqDazkNUBww. Build verifies sources, product counts and JS syntax; visual browser QA separate.
+
+## 2027-01-02 · Recuperação do lote 01
+Base verificada: 9065459c484e6da8ceb5fa7d4ebc4ba417365cea. Os nove recortes vieram do mesmo original, verificado por SHA-256. A opacidade de alguns produtos tinha sido quantizada abaixo de 254. A extração agora calibra a opacidade pelo interior do objeto e verifica dimensões, margens transparentes e foreground opaco antes e depois do WebP.
+Comando local: `python previews/mercearia-elite/package.py`. Resultado: 94 artigos, 14 categorias e 32 ilustrações, sintaxe JavaScript verificada. Próximo passo: integrar a cobertura em falta na mesma implementação.
